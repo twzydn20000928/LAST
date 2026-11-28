@@ -211,6 +211,8 @@ done
 
 首次生成时若同时导出了无水印参考视频，还可在上述循环内运行 `python -m last.quality --run "$out" --output "$out/quality.json"` 比较两档强度的画质。每一档都需要重新解码和提取。复算论文已有的五档强度曲线只需读取归档数据，见[强度扫描实验](ABLATIONS.md#completed-development-margin-sweep)。
 
+同终点回写在 Hunyuan 图生样本 `paper-003` 上也做了实测。在相同的 35 帧随机删除结果上，0.25 档读对 278/512 位，0.5 档读对 334/512 位，两档都未完整恢复。两档 PSNR 分别为 31.695 和 30.169 dB，SSIM 为 0.94581 和 0.93209。两档逐帧核对均匹配同一组保留位置。[同终点 CPU 回写与盲读记录](../results/hunyuan_i2v_cpu_margin_pair_paper003.json)
+
 ## 在 CPU 上核对已有结果
 
 仓库里有 Hunyuan 和 Wan-2.2 的逐样本记录。以下命令只需 Python 3.10，可直接在仓库根目录运行。每张表都取冻结清单的前三个样本，列出 LAST 和 LFG 在原片及六项攻击下分别读对多少位。每格分母为 3 × 512 = 1536 位，括号内给出完整恢复的消息数。
