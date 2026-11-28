@@ -1,0 +1,78 @@
+{
+  "family": "hunyuan",
+  "mode": "i2v",
+  "sample_ids": [
+    "paper-047"
+  ],
+  "plan_sha256": {
+    "last": "510122dc3c5f460f99a71bc4a823dea950e550dbc57b5bd636bc8394d9dcd8fb",
+    "lfg": "27f49c6e3a1757d99b57a8d67c9930042c35a6c5d5f56fefa470487cbbc8f7e2"
+  },
+  "manifest_sha256": "348a52a3d122da7d5895e99246b2cc1bd344133b770f32af3363b73249447b58",
+  "identical_reference_files": 0,
+  "observations": {
+    "last": [
+      {
+        "video_id": "paper-047",
+        "quality_receipt_sha256": "0f88995f9994b1c2dd6c52d8cd2fb61897eb67c6cd44291d27538154d252aa76",
+        "definition": "PSNR from global RGB MSE in[0,1]; SSIM11x11 Gaussian sigma1.5 population covariance valid centers, mean RGB and frames; identical PSNR is +infinity represented by null+identical=true",
+        "frames": 65,
+        "rgb_mse": 0.0004119424352223842,
+        "ssim": 0.9377362268402547,
+        "psnr_db": 33.85163467976433,
+        "identical": false,
+        "marked_sha256": "407205307750ad73eafe11b995e6c0c1c9669beb8571c88f1571e129e9f85ab3",
+        "reference_sha256": "f1b73859d5eff4678f4606ba82b48d5d0df073f6f4a3158c013e98464b3f5bb4"
+      }
+    ],
+    "lfg": [
+      {
+        "video_id": "paper-047",
+        "quality_receipt_sha256": "55adeae1916ddafb843abfa285ccfcf202b3457326dd388ffd512bd93f722ad1",
+        "definition": "PSNR from global RGB MSE in[0,1]; SSIM11x11 Gaussian sigma1.5 population covariance valid centers, mean RGB and frames; identical PSNR is +infinity represented by null+identical=true",
+        "frames": 65,
+        "rgb_mse": 0.0032357807282958964,
+        "ssim": 0.760330519671838,
+        "psnr_db": 24.90020915897102,
+        "identical": false,
+        "marked_sha256": "53d431ad6b7ecdb0b88f0f16ebf355a054f382b92f6c1d100a1560ca11f51a7d",
+        "reference_sha256": "e4ac3dd6aae2b0828d745abefb2bd536cdb507ddefef94ba63d9332a62712340"
+      }
+    ]
+  },
+  "cells": {
+    "last": {
+      "expected": 1,
+      "completed": 1,
+      "missing": [],
+      "complete": true,
+      "identical_pairs": 0,
+      "observed_mean_video_psnr_db": 33.85163467976433,
+      "observed_mean_video_psnr_is_infinite": false,
+      "observed_mean_ssim": 0.9377362268402547,
+      "observed_mean_mse": 0.0004119424352223842,
+      "observed_psnr_from_mean_mse_db": 33.85163467976433,
+      "final_mean_video_psnr_db": 33.85163467976433,
+      "final_mean_video_psnr_is_infinite": false,
+      "final_mean_ssim": 0.9377362268402547,
+      "metric_definition": "PSNR from global RGB MSE in[0,1]; SSIM11x11 Gaussian sigma1.5 population covariance valid centers, mean RGB and frames; identical PSNR is +infinity represented by null+identical=true"
+    },
+    "lfg": {
+      "expected": 1,
+      "completed": 1,
+      "missing": [],
+      "complete": true,
+      "identical_pairs": 0,
+      "observed_mean_video_psnr_db": 24.90020915897102,
+      "observed_mean_video_psnr_is_infinite": false,
+      "observed_mean_ssim": 0.760330519671838,
+      "observed_mean_mse": 0.0032357807282958964,
+      "observed_psnr_from_mean_mse_db": 24.90020915897102,
+      "final_mean_video_psnr_db": 24.90020915897102,
+      "final_mean_video_psnr_is_infinite": false,
+      "final_mean_ssim": 0.760330519671838,
+      "metric_definition": "PSNR from global RGB MSE in[0,1]; SSIM11x11 Gaussian sigma1.5 population covariance valid centers, mean RGB and frames; identical PSNR is +infinity represented by null+identical=true"
+    }
+  },
+  "scope": "Paired prefix; each method uses its own reference"
+}
