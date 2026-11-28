@@ -772,24 +772,25 @@ Each number counts correct information bits out of 512 on the same manifest case
 | compression | 474 | 491 | 254 | 237 | 510 |
 | blur | 512 | 493 | 248 | 255 | 512 |
 | drop | 250 | 320 | 241 | 237 | 512 |
-| insert | 370 | 286 | Failed | Failed | 499 |
+| insert | 370 | 286 | Failed | 237 | 499 |
 | clip | 466 | 349 | Failed | 237 | 505 |
 
-The SIGMark clip and VideoMark insertion attempts exhausted GPU memory during extraction. Both traces reported 18.31 MiB free on the shared L40. Neither produced a payload, so each contributes zero evaluated bits. The [attempt records](../results/paper291_native_temporal_oom.json) identify the received MP4 and both receipts for each run.
+The original SIGMark clip and VideoMark insertion attempts exhausted GPU memory during extraction. The [original attempt records](../results/paper291_native_temporal_oom.json) identify the received MP4 and receipts. A VideoMark retry on the same 95-frame insertion MP4 completed and recovered 237/512 bits. Its 64 prediction bytes matched those from random deletion and contiguous deletion on this sample. SIGMark insertion and clip remain unscored.
 
 VideoMark blur on paper-291 completed on the original blurred MP4 after an out-of-memory failure. The audit links the retry to the failed receipt by SHA256. Both attempts count as one video.
 
 To rebuild the VideoMark column from private run files, point `BLUR_RETRY`
-at the directory containing the completed `blur.json`. The acquisition
-directory still holds the original failed receipt, so scanning it alone gives
-five scored conditions. The following CPU recount includes all six archived
-predictions and verifies the link between the failed and successful attempts:
+and `INSERT_RETRY` at the directories containing the completed `blur.json`
+and `insert.json`, respectively. The acquisition directory holds both original
+failed receipts. The following CPU recount includes all seven predictions
+and verifies the link to the original receipt for each retry:
 
 ```bash
 python tools/audit_videomark_prefix.py --root "$PRIMARY_RUNS" \
   --manifest configs/primary_manifest.json --plan "$NATIVE_PLAN" \
   --method videomark --family hunyuan --mode i2v --start-index 291 --count 1 \
-  --allow-incomplete --retry paper-291 blur "$BLUR_RETRY" --output videomark-paper291.json
+  --retry paper-291 blur "$BLUR_RETRY" --retry paper-291 insert "$INSERT_RETRY" \
+  --output videomark-paper291.json
 ```
 
 ### Compare the same fourteen samples across generators

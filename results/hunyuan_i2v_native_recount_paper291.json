@@ -205,11 +205,28 @@
       "extraction_receipt_sha256": "1a34e276b8f50c12c91f99b88db17ddaa9d7c31d272111765e8296289ce6eaf6"
     },
     "insert": {
-      "status": "failed",
-      "reason": "CUDA out of memory",
+      "status": "completed",
+      "video_id": "paper-291",
+      "method": "videomark",
+      "family": "hunyuan",
+      "mode": "i2v",
+      "condition": "insert",
+      "correct_bits": 237,
+      "total_bits": 512,
+      "exact_message": false,
+      "source_sha256": "f5cd1f136dffae7ae0f6df3bd3fa3c7ea1ed7c2d97d3c8dc81c7e446c1990aac",
       "received_sha256": "2d5fa2fc58ba9527c28d619c2aeecac927d7de52bb4f99ceb8b27d5b71c646fe",
-      "attack_receipt_sha256": "4cab7ba1ac8dd416143a61506a61b607a71424f2182cb76117dec28cd37fae2c",
-      "extraction_receipt_sha256": "d46745c666308bbb6d0ee4a1ea415e86b862b599b3f1c061a5e24934fdb2075f"
+      "attack_receipt_sha256": "b6457154a7e79240857b3e27764837fcd63b277701ae02969c69f5e5e98dc630",
+      "extraction_receipt_sha256": "e27eba18248667816403b99b9516f1832ba415c5d3c8f5c6c0774524a46c2ae3",
+      "missing_historical_digests": [],
+      "retry_of_sha256": "4cab7ba1ac8dd416143a61506a61b607a71424f2182cb76117dec28cd37fae2c",
+      "original_failure": {
+        "status": "failed",
+        "reason": "CUDA out of memory",
+        "received_sha256": "2d5fa2fc58ba9527c28d619c2aeecac927d7de52bb4f99ceb8b27d5b71c646fe",
+        "attack_receipt_sha256": "4cab7ba1ac8dd416143a61506a61b607a71424f2182cb76117dec28cd37fae2c",
+        "extraction_receipt_sha256": "d46745c666308bbb6d0ee4a1ea415e86b862b599b3f1c061a5e24934fdb2075f"
+      }
     },
     "clip": {
       "status": "completed",
