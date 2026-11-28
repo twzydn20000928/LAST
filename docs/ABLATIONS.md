@@ -1066,6 +1066,18 @@ exact-message counts, and SSIM.
 
 ### Paired temporal profile on a saved endpoint
 
+On Hunyuan I2V paper-003, both minimum-margin profiles recovered **334/512**
+information bits after the same 30-frame random deletion (map 0). Their
+predictions differed at 28 positions: each profile corrected 14 bits missed
+by the other. With the original time profile, PSNR was 30.169 dB and SSIM
+0.93209. With uniform margins they were 30.349 dB and 0.93384. Both writers
+used the same saved endpoint, key, payload and mean margin 0.5. A frame-by-frame
+comparison against each marked source matched all 35 retained frames to the
+specified map. This paired CPU replay measures one development sample;
+the full supplement cohort is pending.
+[Paired results and receipt digests](../results/hunyuan_i2v_temporal_profile_paper003_cpu.json)
+
+
 To change the temporal margin profile while retaining the minimum-margin
 writer, reuse the same saved endpoint, codebook, message and reference video:
 
