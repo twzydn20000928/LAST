@@ -151,6 +151,13 @@ For the recorded deletion, this gives 471 correct bits and 41 wrong bit
 positions. For the recorded insertion, it gives 408 correct bits and 104
 wrong positions. Both predictions differ from the original message.
 
+For a message embedded with `prepare-video --text`, add `--padded-text`
+to either scoring command. The public demo text occupies 35 bytes (280
+bits), with 232 zero-padding bits. In a four-thread CPU read after 30 frame
+duplications, 497/512 bits were correct: 272/280 text bits and 225/232
+padding bits. The recovered bytes failed UTF-8 decoding. After removing
+30 consecutive frames, all 280 text bits and all 232 padding bits matched.
+
 
 If you already have the pinned T2V checkpoint, point `LAST_DEMO_VAE` to
 that directory and omit `--download` to verify it offline. The Wan-2.2
