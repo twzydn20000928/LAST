@@ -1,0 +1,21 @@
+{
+  "family": "hunyuan",
+  "mode": "i2v",
+  "manifest_sha256": "348a52a3d122da7d5895e99246b2cc1bd344133b770f32af3363b73249447b58",
+  "observations": [
+    {
+      "video_id": "paper-048",
+      "reference_rmse_8bit": 1.8853923423701415,
+      "psnr_db_by_reference": {
+        "last": {
+          "last": 33.27424909008814,
+          "lfg": 24.148456386498857
+        },
+        "lfg": {
+          "last": 33.27284966041317,
+          "lfg": 24.147844614858926
+        }
+      }
+    }
+  ]
+}

@@ -500,21 +500,21 @@ uses the same marked videos after 30 randomly selected frames were removed.
 
 | Pipeline | Paired videos | Mean PSNR (dB) | Mean SSIM | Correct bits after deletion (LAST / LFG) | Exact messages (LAST / LFG) |
 |---|---:|---:|---:|---:|---:|
-| Hunyuan I2V | 45 | 32.07 / 23.11 | 0.9353 / 0.7315 | 17,891 / 15,000 of 23,040 each | 1 / 0 |
-| Hunyuan T2V | 15 | 31.82 / 22.49 | 0.9349 / 0.7289 | 5,823 / 4,982 of 7,680 each | 0 / 0 |
-| Wan-2.2 I2V | 14 | 30.18 / 23.53 | 0.9382 / 0.8163 | 4,704 / 4,733 of 7,168 each | 0 / 0 |
-| Wan-2.2 T2V | 14 | 31.47 / 25.21 | 0.9480 / 0.8436 | 5,109 / 4,679 of 7,168 each | 0 / 0 |
+| Hunyuan I2V | 50 | 32.23 / 23.23 | 0.9357 / 0.7336 | 19,871 / 16,777 of 25,600 each | 1 / 0 |
+| Hunyuan T2V | 16 | 31.85 / 22.51 | 0.9364 / 0.7322 | 6,288 / 5,297 of 8,192 each | 0 / 0 |
+| Wan-2.2 I2V | 15 | 30.53 / 23.76 | 0.9401 / 0.8217 | 5,076 / 5,016 of 7,680 each | 0 / 0 |
+| Wan-2.2 T2V | 15 | 31.51 / 25.11 | 0.9477 / 0.8387 | 5,544 / 5,015 of 7,680 each | 0 / 0 |
 
-Across methods, the unmarked reference files matched byte for byte in 3/45,
-0/15, 14/14 and 14/14 cases respectively. The Hunyuan distortion values use
+Across methods, the unmarked reference files matched byte for byte in 3/50,
+0/16, 15/15 and 15/15 cases respectively. The Hunyuan distortion values use
 method-specific references. These pixel-based measures describe fidelity to
 those references. For the official perceptual dimensions see [Quality](QUALITY.md).
 
 **Sensitivity to the reference video.** We also decoded every frame and
 rescored both marked outputs against the same reference, first using LAST's
-reference and then LFG's. Across 49 Hunyuan I2V pairs ([48 pairs](../results/hunyuan_i2v_shared_reference_psnr48.json) and [paper-047](../results/hunyuan_i2v_shared_reference_psnr_047.json)),
-the mean PSNRs for LAST / LFG were 32.212 / 23.210 dB using
-LAST's reference and 32.211 / 23.210 dB using LFG's. In
+reference and then LFG's. Across 50 Hunyuan I2V pairs ([48 pairs](../results/hunyuan_i2v_shared_reference_psnr48.json), [paper-047](../results/hunyuan_i2v_shared_reference_psnr_047.json) and [paper-048](../results/hunyuan_i2v_shared_reference_psnr_048.json)),
+the mean PSNRs for LAST / LFG were 32.233 / 23.229 dB using
+LAST's reference and 32.232 / 23.228 dB using LFG's. In
 [15 Hunyuan T2V pairs](../results/hunyuan_t2v_shared_reference_psnr15.json),
 both choices gave 31.823 / 22.492 dB to three decimals. LAST had higher
 PSNR on every case under either choice. Across individual marked videos,
@@ -531,6 +531,8 @@ python tools/paired_deletion_fidelity.py \
   --pair results/hunyuan_i2v_primary40.json results/hunyuan_i2v_fidelity40.json \
   --pair results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_fidelity_044_045.json \
   --pair results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_fidelity_046.json \
+  --pair results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_fidelity_047.json \
+  --pair results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_fidelity_048.json \
   --pair results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_fidelity_040_043.json \
   --pair results/hunyuan_i2v_primary_slice291.json results/hunyuan_i2v_paired_fidelity_slice291.json
 ```
