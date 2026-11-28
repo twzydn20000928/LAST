@@ -108,11 +108,10 @@ python -m last.score_message --summary "$mine/attacks/summary.json" \
 如果想同时测量画质，首次执行上面的 `last.smoke` 命令时去掉 `--marked-only`。程序运行一次扩散采样，再分别解码写入前后的潜变量，在同一输出目录生成 `reference.mp4` 和 `marked.mp4`。在 CPU 上比较这两个成片：
 
 ```bash
-python -m last.quality --reference "$mine/run/reference.mp4" \
-  --marked "$mine/run/marked.mp4" --output "$mine/paired-quality.json"
+python -m last.quality --run "$mine/run" --output "$mine/paired-quality.json"
 ```
 
-输出记录两条 MP4 的 SHA-256 摘要，便于确认评分对应同一次生成。PSNR 衡量像素误差，SSIM 衡量局部结构相似度，两者越高表示越接近参考画面。下面的中文消息回写样例使用回写目录里的配对参考，逐帧复算得到 PSNR 30.049 dB、SSIM 0.93070。这两项衡量画面保真度，闪烁等动态变化还需单独评价。
+程序在评分前用生成记录核对两条 MP4 的 SHA-256 摘要。如果只有两条视频文件，仍可用 `--reference` 和 `--marked` 分别指定路径，自行确认配对关系。PSNR 衡量像素误差，SSIM 衡量局部结构相似度，两者越高表示越接近参考画面。下面的中文消息回写样例使用回写目录里的配对参考，逐帧复算得到 PSNR 30.049 dB、SSIM 0.93070。这两项衡量画面保真度，闪烁等动态变化还需单独评价。
 
 ### 在同一段生成内容上更换消息
 

@@ -20,8 +20,31 @@ def fidelity(reference,marked):
     return dict(frames=len(errors),rgb_mse=mse,psnr_db=-10*math.log10(mse) if mse else None,identical=mse==0,ssim=float(np.mean(ssims)),definition='PSNR from global RGB MSE in[0,1]; SSIM11x11 Gaussian sigma1.5 population covariance valid centers, mean RGB and frames; identical PSNR is +infinity represented by null+identical=true')
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--reference',type=Path,required=True);p.add_argument('--marked',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    result=fidelity(load_mp4(a.reference),load_mp4(a.marked))
-    result.update(reference_sha256=hashlib.sha256(a.reference.read_bytes()).hexdigest(),marked_sha256=hashlib.sha256(a.marked.read_bytes()).hexdigest(),scope='paired fidelity, not V-score or temporal perceptual quality')
+    p = argparse.ArgumentParser(description=__doc__)
+    selection = p.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--run', type=Path, help='Generation directory with a completed receipt and both MP4 hashes')
+    selection.add_argument('--reference', type=Path)
+    p.add_argument('--marked', type=Path)
+    p.add_argument('--output', type=Path, required=True)
+    a = p.parse_args()
+    if (a.reference is None) != (a.marked is None):
+        p.error('Use --run alone or supply both --reference and --marked')
+    paths = {'reference': a.reference, 'marked': a.marked}
+    receipt = None
+    if a.run is not None:
+        receipt_path = a.run / 'receipt.json'
+        receipt = json.loads(receipt_path.read_bytes())
+        if receipt.get('status') != 'completed' or not all(receipt.get(k + '_sha256') for k in paths):
+            p.error('Expected a completed run with reference and marked MP4 fingerprints')
+        if a.output.resolve() == receipt_path.resolve():
+            p.error('Choose an output separate from the generation receipt')
+        paths = {k: a.run / (k + '.mp4') for k in paths}
+    if any(a.output.resolve() == path.resolve() for path in paths.values()):
+        p.error('Choose an output separate from the input videos')
+    hashes = {k + '_sha256': hashlib.sha256(path.read_bytes()).hexdigest() for k, path in paths.items()}
+    if receipt is not None and any(receipt[k] != v for k, v in hashes.items()):
+        p.error('An MP4 differs from the generation receipt')
+    result = fidelity(load_mp4(paths['reference']), load_mp4(paths['marked']))
+    result.update(**hashes, scope='paired fidelity, not V-score or temporal perceptual quality')
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2));print(json.dumps(result))
 if __name__=='__main__':main()
