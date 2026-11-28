@@ -1,0 +1,19 @@
+{
+  "sample": "paper-000",
+  "family": "wan22",
+  "mode": "i2v",
+  "method": "last",
+  "torch_cpu_threads": 4,
+  "checkpoint": "wan22_i2v VAE only",
+  "archived_prediction_bit_differences": 0,
+  "condition": "clean",
+  "cpu_correct": 512,
+  "archived_correct": 512,
+  "total_bits": 512,
+  "frames": 65,
+  "received_sha256": "0ec5dc0b755d8b425cadc31794c2f3d20eec3c64c75db3340d60ebc9f3951b0e",
+  "bch_success": true,
+  "route": "ccta",
+  "candidate_windows": 62,
+  "seconds": 1613.880398273468
+}

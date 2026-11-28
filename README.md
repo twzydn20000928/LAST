@@ -189,6 +189,9 @@ For Wan-2.2 image-to-video, download `--name wan22_i2v` and select
 reader recovered 487/512 bits on paper-000 in about 12.2 minutes using four
 threads. BCH decoding failed. The archived evaluation reports the same bit count.
 [Wan I2V clip result](results/wan22_i2v_cpu_clip.json)
+On the [original 65-frame video](results/wan22_i2v_cpu_clean.json), the same
+CPU reader recovered all 512 bits in 26.9 minutes. Its prediction matched
+the archived prediction at every bit. Both times were measured under shared load.
 
 ```bash
 python -m last.extract --family hunyuan --model-dir /path/to/checkpoint \
