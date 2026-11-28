@@ -58,6 +58,9 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
     assert row["status"] == "completed" and (output / row["prediction"]).is_file()
     assert ("correct_bits" in row) == scored
     table = (output / "summary.md").read_text(encoding="utf-8")
+    assert (output / row["received_video"]).read_bytes() == b"edited"
+    assert f"[MP4]({row['received_video']})" in table
+    assert f"[prediction]({row['prediction']})" in table
     assert ("500/512 | 97.66% | no" if scored else "extracted, unscored") in table
 
 

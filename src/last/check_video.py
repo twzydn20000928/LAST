@@ -21,8 +21,8 @@ def run_module(module, *args, capture=False):
 
 def render_attack_table(summary):
     lines = [
-        "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message |",
-        "|---|---|---:|---:|---:|---|",
+        "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message | Files |",
+        "|---|---|---:|---:|---:|---|---|",
     ]
     for condition in summary["requested"]:
         row = summary["results"].get(condition, {})
@@ -36,7 +36,14 @@ def render_attack_table(summary):
             exact = "yes" if row["exact_message"] else "no"
         elif status == "completed":
             status = "extracted, unscored"
-        lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} |")
+        files = []
+        if row.get("received_video"):
+            files.append(f"[MP4]({row['received_video']})")
+        elif condition == "clean" and row.get("prediction"):
+            files.append("input MP4")
+        if row.get("prediction"):
+            files.append(f"[prediction]({row['prediction']})")
+        lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {', '.join(files) or '—'} |")
     return "\n".join(lines) + "\n"
 
 
@@ -143,6 +150,8 @@ def main():
                 run_module("attack_video", "--video", args.video, "--video-id", args.video_id,
                            "--condition", condition, "--map-seed", args.map_seed, "--output", received,
                            *(["--demo-codec-threads"] if args.demo_codec_threads else []))
+            if condition != "clean":
+                row["received_video"] = received.relative_to(args.output).as_posix()
             prediction = args.output / (condition + "-prediction.json")
             run_module("extract", "--video", received, "--key", args.key, "--family", args.family,
                        "--model-dir", args.model_dir, "--device", args.device, "--output", prediction,

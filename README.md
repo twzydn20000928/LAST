@@ -325,7 +325,8 @@ python -m last.check_video --video received.mp4 --video-id cyclist-example \
 ```
 
 For blind extraction across attacks, omit `--message /private/message.bin`.
-Each completed row links its prediction by filename. Bit accuracy and whole-message
+Open `summary.md` to view the scores and follow links to the edited MP4 and
+blind prediction for each completed attack. The clean condition uses the original input MP4. Bit accuracy and whole-message
 recovery are available when you supply the original payload for scoring.
 
 Omit `--condition drop` to run the original and all six edits. Each
