@@ -557,3 +557,10 @@ original groups (1–4, 5–8, …, 61–64) whose members remain consecutive.
 This count measures what survives the edit before extraction. Both frame
 content and placement differ between these protocols, so this comparison
 cannot isolate the effect of either factor.
+
+For these 64 sources, the archive audit also covered donor maps 0–4.
+All 320 edited MP4 hashes matched the public stress records. Each assigned
+donor matched the frozen plan and the SHA-256 of its separately generated
+unmarked reference MP4 in the paired quality record. The audit found 64
+distinct donor IDs. In every trial the donor bytes differed from both the
+marked source and the marked version of the donor.
