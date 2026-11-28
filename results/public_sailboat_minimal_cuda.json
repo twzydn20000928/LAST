@@ -1,0 +1,28 @@
+{
+  "sample": "sailboat-demo-v1",
+  "condition": "clean",
+  "family": "hunyuan",
+  "mode": "t2v",
+  "device": "cuda",
+  "gpu": "NVIDIA L40",
+  "source_revision": "7cf772f",
+  "reader_lock_sha256": "39651d7ff40853c56b3acdea97ee11fbba1902f0cf335e3ea72cc6da00436efe",
+  "isolated_distributions": 46,
+  "model_files": [
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "offline": true,
+  "frames": 65,
+  "candidate_windows": 62,
+  "video_sha256": "e1dd2c7554c903a85ae827d94320695f87cef7687fb4b32e494daa94576c5fe3",
+  "prediction_receipt_sha256": "d953bf3b7ec837c40f1ff255ea8817ce2ba41390711d81b8155a1ff7fdce7e00",
+  "route": "ccta",
+  "correct_bits": 512,
+  "total_bits": 512,
+  "exact_message": true,
+  "matches_cpu_prediction": true,
+  "seconds": 86.42316341400146,
+  "memory_fraction": 0.16,
+  "scope": "One public MP4 under shared GPU load. Time spans MP4 decoding through message recovery."
+}

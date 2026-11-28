@@ -626,7 +626,12 @@ python -m pip check
 This set was checked by isolating the 46 installed distributions, importing
 the reader, decoding all 65 sailboat frames and encoding its first candidate
 window at full resolution with the pinned Hunyuan VAE on CPU. The six CPU
-attack commands reproduced all recorded demo MP4 hashes. A full MP4 extraction on CUDA with this smaller set is pending.
+attack commands reproduced all recorded demo MP4 hashes. On a shared L40, the
+same 46 reader dependencies and just the Hunyuan VAE configuration and weights
+recovered 512/512 bits offline from the bundled 65-frame video. The reader
+evaluated 62 windows in 86.4 seconds. Its prediction matched the CPU read byte
+for byte. [Single-video CUDA measurement](results/public_sailboat_minimal_cuda.json)
+
 **For generation and embedding**, install the full video environment in the activated environment.
 
 ```bash
