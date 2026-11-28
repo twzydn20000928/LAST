@@ -71,6 +71,8 @@ def main():
         p.error('--donor-reference applies only to natural30')
     donor_hash = hashlib.sha256(a.donor_reference.read_bytes()).hexdigest() if a.donor_reference else None
     source_hash = hashlib.sha256(a.video.read_bytes()).hexdigest()
+    if donor_hash == source_hash:
+        p.error("natural30 requires a separate unmarked donor; source and donor MP4s are identical")
     frames=load_mp4(a.video);donor=load_mp4(a.donor_reference) if a.donor_reference else None
     if len(frames) != 65:
         p.error('The input video must contain 65 frames')

@@ -114,6 +114,8 @@ def main():
     if ("natural30" in conditions) != (args.donor_reference is not None):
         parser.error("Select natural30 together with --donor-reference")
     donor_hash = file_hash(args.donor_reference) if args.donor_reference else None
+    if donor_hash == source_hash:
+        parser.error("natural30 requires a separate unmarked donor; source and donor MP4s are identical")
     if donor_hash and args.retry_from and previous.get("donor_sha256", donor_hash) != donor_hash:
         parser.error("Retry donor differs from the original natural30 donor")
     os.umask(0o077)
