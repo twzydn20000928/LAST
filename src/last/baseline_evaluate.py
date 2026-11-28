@@ -49,7 +49,8 @@ def main():
         if field in generation and generation[field] != actual:
             raise ValueError(f'Generation {field} differs from evaluation inputs')
     truth = np.unpackbits(np.frombuffer(truth_bytes, dtype=np.uint8))
-    frames=load_mp4(video);directory=evaluation_directory(run,a.map_seed);directory.mkdir(exist_ok=True)
+    frames = None
+    directory=evaluation_directory(run,a.map_seed);directory.mkdir(exist_ok=True)
     original_directory = directory
     if a.retry_condition:
         original = json.loads((directory / (a.retry_condition + '.json')).read_bytes())
@@ -93,6 +94,8 @@ def main():
                     verify_received(original, received)
                     row['codec_command'] = original['codec_command']
             else:
+                if frames is None:
+                    frames = load_mp4(video)
                 edited,mapping=attacked(frames,name,a.video_id,seed=a.map_seed if temporal else 0)
                 if name!='clean':row['codec_command']=export_mp4(edited,received,crf=28 if name=='compression' else 18)
             received_sha=hashlib.sha256(received.read_bytes()).hexdigest()

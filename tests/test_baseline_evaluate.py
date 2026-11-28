@@ -55,7 +55,10 @@ def test_single_retry_recounts_saved_prediction_without_inversion(tmp_path, monk
     (prior / 'receipt.json').write_text(json.dumps(extracted))
     (prior / 'decoded.bin').write_bytes(decoded)
     monkeypatch.setattr(evaluator.os, 'umask', lambda mode: 0)
-    monkeypatch.setattr(evaluator, 'load_mp4', lambda path: [None] * 65)
+    def load_received(path):
+        assert path == out / 'noise.mp4'
+        return [None] * 65
+    monkeypatch.setattr(evaluator, 'load_mp4', load_received)
     monkeypatch.setattr(evaluator.subprocess, 'run', lambda *a, **kw: pytest.fail('unexpected inversion'))
     monkeypatch.setattr(sys, 'argv', ['evaluate', '--run', str(run), '--model-dir', '.', '--upstream', '.',
                         '--video-id', 'paper-000', '--retry-condition', 'noise', '--retry-output', str(out),
