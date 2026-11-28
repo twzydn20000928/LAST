@@ -1477,7 +1477,32 @@ for label, values in gains.items():
           "worse", sum(n < 0 for n in values), "median gain in bits", median(values))
 ```
 
-On the same deletion videos, the true-map reader recovered complete messages on 19/20 Camera Motion, 20/20 Complex Landscape, 15/20 Complex Plot, 12/20 Composition and 2/20 Diversity samples. For each dimension, count deletion rows with `reader == "oracle"` and `exact_message == true`, joining the video ID to `configs/primary_manifest.json`. All 20 Diversity samples share one prompt, whereas each other dimension here covers five prompts. The counts describe this frozen prefix; the category and prompt effects cannot be separated for Diversity.
+Across these 180 deletion videos, the true-map reader recovered 104 complete
+messages. Joining each video ID to `configs/primary_manifest.json` gives
+19/20 for Camera Motion, 20/20 for Complex Landscape, 15/20 for Complex
+Plot, 12/20 for Composition, 23/60 for Diversity, 8/20 for Dynamic Attribute
+and 7/20 for Dynamic Spatial Relationship. Diversity covers three prompts
+with 20 seeds per prompt. Each other dimension covers five prompts with
+four seeds per prompt.
+
+In 36 of the 180 deletion trials, **no original four-frame group survived
+intact**. On these same 36 MP4s, received-order grouping recovered
+9,542/18,432 bits, blind CCTA recovered 13,002/18,432 and the true-map
+reader recovered 18,208/18,432. The corresponding exact-message counts
+were 0/36, 0/36 and 20/36. This diagnostic shows that partial groups can
+contain recoverable evidence when original frame identities are supplied.
+For this subset, retain the cases in the loop above for which the following
+test is true (run with LAST installed):
+
+```python
+from last.temporal import attack_map
+
+kept = set(attack_map(case["video_id"], "drop", seed=0))
+no_intact_groups = all(
+    not set(range(start, start + 4)).issubset(kept)
+    for start in range(1, 65, 4)
+)
+```
 
 Across the 13 matched Table 4 writer pairs ending with paper-291, the minimum-margin writer increased both PSNR and SSIM on every video relative to the fixed-target writer. Within each pair both arms share an unmarked reference. The mean paired gains were 0.682 dB and 0.00263 SSIM. The PSNR gains ranged from 0.201 to 1.119 dB. For deletion, insertion and clipping the respective counts of videos with more / equal / fewer correct bits were 7/0/6, 7/1/5 and 7/3/3. These comparisons use the paired writer exports and the same full reader on each arm.
 
