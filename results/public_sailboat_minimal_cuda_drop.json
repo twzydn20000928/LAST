@@ -1,0 +1,18 @@
+{
+  "sample": "sailboat-demo-v1",
+  "condition": "drop",
+  "map_seed": 0,
+  "frames": 35,
+  "candidate_windows": 32,
+  "received_sha256": "355e680d6a82ff9c8b10de34aac21ced4a3d2ed2baeff48a1f3ac85d58475b6d",
+  "source_sha256": "e1dd2c7554c903a85ae827d94320695f87cef7687fb4b32e494daa94576c5fe3",
+  "prediction_receipt_sha256": "7c96db2512b354d1f0bd2c0fb1f0522999a6abdf7ff13397b6e0368b3ca9199d",
+  "correct_bits": 471,
+  "total_bits": 512,
+  "exact_message": false,
+  "seconds": 49.35293621569872,
+  "device": "cuda",
+  "memory_fraction": 0.16,
+  "isolated_distributions": 46,
+  "scope": "Shared L40. Offline standalone attack and blind extraction, followed by separate CPU scoring."
+}

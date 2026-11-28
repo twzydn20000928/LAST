@@ -632,6 +632,12 @@ recovered 512/512 bits offline from the bundled 65-frame video. The reader
 evaluated 62 windows in 86.4 seconds. Its prediction matched the CPU read byte
 for byte. [Single-video CUDA measurement](results/public_sailboat_minimal_cuda.json)
 
+Using the same dependencies, `last.check_video --condition drop` recreated the
+archived 35-frame MP4 byte for byte and read it blind in a combined 49.4 seconds
+on the shared L40. A separate CPU scoring command compared the prediction with
+the original message and found 471/512 correct bits (41 errors).
+[Random-deletion replay](results/public_sailboat_minimal_cuda_drop.json)
+
 **For generation and embedding**, install the full video environment in the activated environment.
 
 ```bash
