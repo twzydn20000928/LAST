@@ -17,9 +17,9 @@ and 64 wrong keys per candidate, each evaluated at all 16 group positions. It
 records groups with zero dispersion. Acquisition must verify 64 distinct wrong
 keys, bind energies to actual candidate features and their video/source hashes,
 and preserve private keys. These requirements are **not** proved by array shape
-or the algebra tests. Real development acquisition, video-CLI integration,
-shared normalization across all crossed readers and the calibrated energy rows
-remain pending. The measured clean-chain consistency row of Table 13 is documented
+or the algebra tests. The full development fit and measured calibrated-energy
+rows are pending. Received-order, CCTA and true-map readers already share
+the controlled fusion described below. The measured clean-chain consistency row of Table 13 is documented
 below. Its AUROC compares correct and incorrect group assignments on marked clips.
 A video-level false-acceptance rate requires a separate decision threshold and
 counts of accepted and tested negative videos.
@@ -47,7 +47,7 @@ records selected window/group identities for alignment auditing. This is still
 an explicit reconstruction; it is not exhaustive joint search over every group
 hypothesis, nor authentication. Primary CCTA and default raw-energy fusion keep
 their existing behavior. Synthetic bias/spacing tests verify this API only;
-real calibrated-reader results and shared-fusion crossed comparisons are pending.
+the measured comparison with the calibrated reader still requires the full development fit.
 
 `last.controlled_fusion.readout` supplies a separate shared readout primitive for
 those controlled comparisons: one592-coefficient vector per unique recovered
@@ -90,8 +90,12 @@ CCTA extraction, selecting groups7 and8. An independent CPU comparison using
 public revision `41dfb73` found primary/controlled readouts both252/512, identical
 decoded bits and maximum soft-response difference3.73e-9. This one local chain
 does not establish equivalence across temporal edits or multiple segments.
-Received-order, calibrated-energy and full video-level crossed experiments are
-still pending. Neither primary results nor existing frozen workers use these controls.
+For a measured comparison on the LAST writer, the first 180 frozen Hunyuan I2V
+samples each have three reader predictions for the same random-deletion MP4.
+Received-order recovered 47,775/92,160 bits, blind CCTA recovered 66,807/92,160,
+and the reader given the true edit map recovered 91,068/92,160. Rebuild the
+table with the [controlled reader comparison script](../tools/controlled_reader_table.py).
+The calibrated-energy and full crossed-writer comparisons remain open.
 
 Acquire candidate features once, using the same frozen VAE, segmentation, window
 construction and feature normalization as `last.evaluate.extract`:
