@@ -1,6 +1,14 @@
 # Baseline contracts and implementation provenance
 
-The primary comparison fixes the generation settings and the 512 information bits. Each method uses its own redundancy mechanism. For a quick comparison on one Hunyuan I2V input, the [five-method results](../results/five-method-paper291.md) report correct bits and exact messages for conditions with five completed reads.
+The primary comparison fixes the generation settings and the 512 information bits. Each method uses its own redundancy mechanism. The [five-method comparison on Hunyuan I2V paper-291](../results/five-method-paper291.md) shows each completed read, including conditions where another method failed. An unscored cell has no predicted message to compare.
+
+For this case, the original SIGMark insertion run exhausted GPU memory
+during its 22nd local inversion in segment group ordering. On contiguous
+deletion, two local inversions completed before the VAE ran out of memory
+encoding another candidate. The original VideoMark insertion run reached
+the final 65-frame inversion before exhausting GPU memory. All three
+received MP4s were retained and their digests verified. These failure stages
+describe runs on a shared L40. They do not measure the methods' bit accuracy.
 
 One historical native VideoShield Hunyuan I2V integration video has completed all
 seven actual MP4 conditions. `results/videoshield_seven_conditions_verified.json`
