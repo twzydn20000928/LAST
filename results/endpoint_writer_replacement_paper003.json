@@ -1,0 +1,18 @@
+{
+  "video_id": "paper-003",
+  "family": "hunyuan",
+  "mode": "i2v",
+  "input": "archived diffusion endpoint",
+  "message_change": "complement all 512 information bits",
+  "frames": 65,
+  "route": "ccta",
+  "original_vs_replacement_matching_bits": 0,
+  "correct_replacement_bits": 512,
+  "correct_original_bits": 0,
+  "total_bits": 512,
+  "exact_replacement": true,
+  "endpoint_sha256": "e84be4be31f1682feddd15834f33e14cd4d0bf8edbf946e64f62ea6bbf42706c",
+  "marked_sha256": "03bedd33e848e2abeb879ef1b5de84f49fa44dc324c726af55a7f8ffb11b25f7",
+  "prediction_receipt_sha256": "a7284770726b8a37a30142392067ea7d39a6a36171a10921ea56ed6e867c767c",
+  "writer_example_sha256": "192ebdb23e80c23047dfec7bbb23a33262d7cc792899abf9b01e595aadd1bf77"
+}

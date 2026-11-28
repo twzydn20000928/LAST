@@ -526,6 +526,9 @@ for one 65-frame, 512 × 512 video. Hunyuan and Wan use different VAE rescaling
 rules. The [generation runner](src/last/smoke.py) shows both. On the archived
 Hunyuan I2V endpoint for paper-003 the example reproduced the marked tensor
 element for element using the original message and a regenerated codebook.
+As an end-to-end check, we flipped every payload bit and marked the same
+endpoint again. After VAE decoding and MP4 export, a separate blind reader
+recovered all 512 replacement bits. [Replacement-message check](results/endpoint_writer_replacement_paper003.json)
 
 At extraction, candidate short windows are encoded directly by the frozen VAE.
 CCTA combines keyed responses with temporal and cross-group message consistency,
