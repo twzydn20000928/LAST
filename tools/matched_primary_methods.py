@@ -8,7 +8,7 @@ from last.report import CONDITIONS
 from last.robustness_table import collect
 
 
-def render(reports, manifest, family, mode, methods, first=None):
+def render(reports, manifest, family, mode, methods, first=None, video_id=None):
     if len(methods) < 2 or len(set(methods)) != len(methods):
         raise ValueError("Supply at least two distinct methods")
     digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
@@ -16,6 +16,8 @@ def render(reports, manifest, family, mode, methods, first=None):
     valid_ids = set(ordered_ids)
     if first is not None and not 1 <= first <= len(ordered_ids):
         raise ValueError("Prefix size must be within the frozen manifest")
+    if video_id is not None and (video_id not in valid_ids or first is not None):
+        raise ValueError("Choose one frozen video ID or a prefix")
     rows = {m: {c: {} for c in CONDITIONS} for m in methods}
     for path in reports:
         report = json.loads(path.read_bytes())
@@ -40,12 +42,20 @@ def render(reports, manifest, family, mode, methods, first=None):
                 missing = set(prefix) - observations.keys()
                 if missing:
                     raise ValueError(f"Missing frozen sample(s) for {method}/{condition}: {sorted(missing)}")
-    print("| Condition | Common samples | " + " | ".join(methods) + " |")
+    if video_id is not None and not any(video_id in cell for m in methods for cell in rows[m].values()):
+        raise ValueError(f"No verified observations for {video_id}")
+    id_column = "Frozen sample" if video_id is not None else "Common samples"
+    print(f"| Condition | {id_column} | " + " | ".join(methods) + " |")
     print("|---|---|" + "---:|" * len(methods))
     for cond in CONDITIONS:
         ids = prefix if first is not None else sorted(set.intersection(*(set(rows[m][cond]) for m in methods)))
+        if video_id is not None:
+            ids = [video_id]
         values = []
         for method in methods:
+            if video_id is not None and video_id not in rows[method][cond]:
+                values.append("unscored")
+                continue
             bits = [rows[method][cond][i] for i in ids]
             values.append(f"{sum(bits)}/{512 * len(bits)} ({bits.count(512)}/{len(bits)})" if bits else "—")
         print("| " + " | ".join([cond, ", ".join(ids) or "—", *values]) + " |")
@@ -58,6 +68,8 @@ if __name__ == "__main__":
     p.add_argument("--family", required=True, choices=("hunyuan", "wan22"))
     p.add_argument("--mode", required=True, choices=("i2v", "t2v"))
     p.add_argument("--methods", nargs="+", required=True)
-    p.add_argument("--first", type=int, help="Require all seven conditions for the first N manifest samples")
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument("--video-id", help="Show verified scores for one manifest sample, marking missing method cells")
+    selection.add_argument("--first", type=int, help="Require all seven conditions for the first N manifest samples")
     a = p.parse_args()
-    render(a.reports, a.manifest, a.family, a.mode, a.methods, a.first)
+    render(a.reports, a.manifest, a.family, a.mode, a.methods, a.first, a.video_id)
