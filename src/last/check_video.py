@@ -21,8 +21,8 @@ def run_module(module, *args, capture=False):
 
 def render_attack_table(summary):
     lines = [
-        "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message | Files |",
-        "|---|---|---:|---:|---:|---|---|",
+        "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message | BCH decoding | Files |",
+        "|---|---|---:|---:|---:|---|---|---|",
     ]
     for condition in summary["requested"]:
         row = summary["results"].get(condition, {})
@@ -36,6 +36,7 @@ def render_attack_table(summary):
             exact = "yes" if row["exact_message"] else "no"
         elif status == "completed":
             status = "extracted, unscored"
+        decoding = {True: "succeeded", False: "failed"}.get(row.get("bch_success"), "—")
         files = []
         if row.get("received_video"):
             files.append(f"[MP4]({row['received_video']})")
@@ -43,7 +44,7 @@ def render_attack_table(summary):
             files.append("input MP4")
         if row.get("prediction"):
             files.append(f"[prediction]({row['prediction']})")
-        lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {', '.join(files) or '—'} |")
+        lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {decoding} | {', '.join(files) or '—'} |")
     return "\n".join(lines) + "\n"
 
 
@@ -159,6 +160,8 @@ def main():
             receipt = json.loads(prediction.read_bytes())
             row.update(frames=receipt["frames"], received_sha256=receipt["video_sha256"],
                        prediction=prediction.name)
+            if "bch_success" in receipt:
+                row["bch_success"] = receipt["bch_success"]
             if args.message is not None:
                 score = run_module("score_message", "--message", args.message,
                                    "--prediction", prediction, capture=True)

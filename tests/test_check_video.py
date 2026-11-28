@@ -45,7 +45,7 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
         else:
             assert args[args.index("--device") + 1] == "cpu"
             assert Path(args[args.index("--video") + 1]).read_bytes() == b"edited"
-            dest.write_text(json.dumps(dict(frames=35, video_sha256="digest")))
+            dest.write_text(json.dumps(dict(frames=35, video_sha256="digest", bch_success=condition == "natural30")))
 
     monkeypatch.setattr(sys, "argv", argv)
     monkeypatch.setattr(check_video, "run_module", run)
@@ -61,6 +61,9 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
     assert (output / row["received_video"]).read_bytes() == b"edited"
     assert f"[MP4]({row['received_video']})" in table
     assert f"[prediction]({row['prediction']})" in table
+    expected_bch = condition == "natural30"
+    assert row["bch_success"] is expected_bch
+    assert ("| succeeded | [MP4]" if expected_bch else "| failed | [MP4]") in table
     assert ("500/512 | 97.66% | no" if scored else "extracted, unscored") in table
 
 

@@ -114,7 +114,7 @@ python -m last.check_video --video "$mine/run/marked.mp4" --video-id kayak-42 \
 cat "$mine/attacks/summary.md"
 ```
 
-接收方此时只有预测结果。发送方拿到评测目录后，可以在 CPU 上与原消息核对。以下命令复用已保存的预测，输出每项攻击的正确位数、错误位置和整串恢复结果。
+接收方可以在 `summary.md` 的 `BCH decoding` 列看到纠错结果。`failed` 表示译码器未能纠错，预测文件仍保留 512 位候选消息。`succeeded` 表示译码器找到了码字；要判断这 512 位是否与发送内容一致，仍需核对原消息。发送方拿到评测目录后，可以在 CPU 上与原消息核对。以下命令复用已保存的预测，输出每项攻击的正确位数、错误位置和整串恢复结果。
 
 ```bash
 python -m last.score_message --summary "$mine/attacks/summary.json" \
