@@ -1,0 +1,270 @@
+{
+  "family": "hunyuan",
+  "mode": "i2v",
+  "videos": 55,
+  "planned_videos": 400,
+  "full_benchmark": false,
+  "manifest_sha256": "348a52a3d122da7d5895e99246b2cc1bd344133b770f32af3363b73249447b58",
+  "difference": "LAST minus LFG, in units of proportion",
+  "conditions": [
+    {
+      "condition": "clean",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.024644886363636365,
+      "message_recovery": 0.4727272727272727,
+      "bit_accuracy_ci95": [
+        0.007052593111242139,
+        0.050746388064888785
+      ],
+      "message_recovery_ci95": [
+        0.2727272727272727,
+        0.6727272727272727
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 26,
+        "tied": 29,
+        "lfg": 0
+      },
+      "paired_exact_messages": {
+        "both": 29,
+        "last_only": 26,
+        "lfg_only": 0,
+        "neither": 0
+      }
+    },
+    {
+      "condition": "noise",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.06534090909090909,
+      "message_recovery": 0.6909090909090909,
+      "bit_accuracy_ci95": [
+        0.04002028363305818,
+        0.10107443290844298
+      ],
+      "message_recovery_ci95": [
+        0.46551724137931033,
+        0.8888888888888888
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 55,
+        "tied": 0,
+        "lfg": 0
+      },
+      "paired_exact_messages": {
+        "both": 0,
+        "last_only": 38,
+        "lfg_only": 0,
+        "neither": 17
+      }
+    },
+    {
+      "condition": "compression",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.027769886363636365,
+      "message_recovery": 0.38181818181818183,
+      "bit_accuracy_ci95": [
+        -0.00046253551136363555,
+        0.0658532954197304
+      ],
+      "message_recovery_ci95": [
+        0.18333333333333332,
+        0.5849056603773585
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 37,
+        "tied": 3,
+        "lfg": 15
+      },
+      "paired_exact_messages": {
+        "both": 3,
+        "last_only": 22,
+        "lfg_only": 1,
+        "neither": 29
+      }
+    },
+    {
+      "condition": "blur",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.050390625,
+      "message_recovery": 0.8727272727272727,
+      "bit_accuracy_ci95": [
+        0.029985920149309724,
+        0.08055805407072368
+      ],
+      "message_recovery_ci95": [
+        0.75,
+        0.9649122807017544
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 54,
+        "tied": 1,
+        "lfg": 0
+      },
+      "paired_exact_messages": {
+        "both": 1,
+        "last_only": 48,
+        "lfg_only": 0,
+        "neither": 6
+      }
+    },
+    {
+      "condition": "drop",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.11747159090909091,
+      "message_recovery": 0.01818181818181818,
+      "bit_accuracy_ci95": [
+        0.07780539772727273,
+        0.15696623149671052
+      ],
+      "message_recovery_ci95": [
+        0.0,
+        0.057692307692307696
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 46,
+        "tied": 1,
+        "lfg": 8
+      },
+      "paired_exact_messages": {
+        "both": 0,
+        "last_only": 1,
+        "lfg_only": 0,
+        "neither": 54
+      }
+    },
+    {
+      "condition": "insert",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.2610795454545455,
+      "message_recovery": 0.10909090909090909,
+      "bit_accuracy_ci95": [
+        0.21672510224823668,
+        0.3022265986689815
+      ],
+      "message_recovery_ci95": [
+        0.034482758620689655,
+        0.20408163265306123
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 54,
+        "tied": 0,
+        "lfg": 1
+      },
+      "paired_exact_messages": {
+        "both": 0,
+        "last_only": 6,
+        "lfg_only": 0,
+        "neither": 49
+      }
+    },
+    {
+      "condition": "clip",
+      "metric": "paired_difference_first_minus_second",
+      "bit_accuracy": 0.21257102272727274,
+      "message_recovery": 0.6,
+      "bit_accuracy_ci95": [
+        0.18426590970317397,
+        0.2449516470642999
+      ],
+      "message_recovery_ci95": [
+        0.4181439393939394,
+        0.7647058823529411
+      ],
+      "prompt_clusters": 15,
+      "videos": 55,
+      "video_map_trials": 55,
+      "map_seeds": [
+        0
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 0,
+      "methodology": "Percentile95% prompt-cluster bootstrap; whole clusters resampled with replacement; all their videos/maps retained; paired comparisons share the resampled clusters",
+      "limitation": "One cluster cannot support an interval; few clusters yield unstable intervals. No independence assumption across bits or maps.",
+      "paired_bit_wins": {
+        "last": 55,
+        "tied": 0,
+        "lfg": 0
+      },
+      "paired_exact_messages": {
+        "both": 0,
+        "last_only": 33,
+        "lfg_only": 0,
+        "neither": 22
+      }
+    }
+  ],
+  "additional_report_sha256": [
+    "a178f0acf95c09d08bd177c3cac971449695c6c39484401d155f56c0f4aec8b1",
+    "3f9cd603205329b886240de9d0ea4fe71c7bed662b4bf9faf05e1c607753ec03",
+    "0e8cd493485a75e1b7ce8b682ef8feb852e063ebb7d49b2aa3461fa3dc7cc757",
+    "69c5b0b8d7915ab94cce63c413949d01eb21f5892ac313ed72d696bba39b0876",
+    "6d647fbc3629e81301de270e29d105ef5e701b49600e51353bebc6987e687d1c",
+    "7d801adbbb4de4510de80d9f1734f17c493ccdefac72b1b1ba6cee44c7f0827d",
+    "785af235e9e9e1fcc98e9a1b3acc289fcbb50738f1f35d1095945aa678c780da",
+    "16d9214de756864c0f2d37b2f494f642c029e300bda7322287b1c5fefaaaa2c6",
+    "ac261560201cc3247560ce51f379f8607acd31c01a86bacf722ff70231ef66bb",
+    "0a3c6e4ab28a66d290a6f4dd2d6e7d5b146219d0adb128a5c168a690744fca92",
+    "b0ed7a4e59313395a9335e7ddcc605dc2702434e6e2efe5c7a936ed0afe96ced"
+  ],
+  "report_sha256": "923ea81e2a095b132ef657b844fbd5d390b36f42b7ece311cf921ceb9f4ea3f2"
+}

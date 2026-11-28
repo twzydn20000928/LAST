@@ -7,7 +7,7 @@ available VideoShield and VideoMark measurements. Run from the repository root.
 
 ```bash
 python -m last.clean_table --family hunyuan --disjoint-snapshots \
-  --reports results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_slice291.json results/hunyuan_t2v_primary14.json results/hunyuan_t2v_paired_primary_015.json results/hunyuan_t2v_primary_slice014.json \
+  --reports results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_primary_slice291.json results/hunyuan_t2v_primary14.json results/hunyuan_t2v_paired_primary_015.json results/hunyuan_t2v_primary_slice014.json \
     results/hunyuan_i2v_videoshield_first2_complete.json results/hunyuan_i2v_videoshield_slice291.json results/hunyuan_t2v_videomark_first40.json \
     results/hunyuan_i2v_sigmark_first1_partial.json results/hunyuan_i2v_sigmark_videomark_paper291.json \
   --quality results/hunyuan_i2v_quality_six_dimensions_last.json \
@@ -67,7 +67,7 @@ To rebuild the measured LAST, LFG and native baseline rows of Table 2 with attac
 
 ```bash
 python -m last.robustness_table --disjoint-snapshots --reports \
-  results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json \
+  results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_053.json \
   results/hunyuan_i2v_primary_slice291.json \
   results/hunyuan_t2v_primary14.json results/hunyuan_t2v_paired_primary_015.json results/hunyuan_t2v_primary_slice014.json \
   results/wan22_i2v_primary14.json results/wan22_i2v_paired_primary_014.json \
@@ -537,17 +537,18 @@ python tools/paired_deletion_fidelity.py \
   --pair results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_paired_fidelity_slice050.json \
   --pair results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_paired_fidelity_slice051.json \
   --pair results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_paired_fidelity_slice052.json \
+  --pair results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_paired_fidelity_slice053.json \
   --pair results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_fidelity_040_043.json \
   --pair results/hunyuan_i2v_primary_slice291.json results/hunyuan_i2v_paired_fidelity_slice291.json
 ```
 
 ### Matched temporal attacks by backbone and input mode
 
-All entries are observed information-bit accuracy on the same frozen sample IDs for LAST and LFG. The pairs in each cell are LAST / LFG. Each sample contributes 512 bits per condition. The primary experiment plans 400 samples per pipeline. Hunyuan I2V includes paper-000 through paper-052 and paper-291.
+All entries are observed information-bit accuracy on the same frozen sample IDs for LAST and LFG. The pairs in each cell are LAST / LFG. Each sample contributes 512 bits per condition. The primary experiment plans 400 samples per pipeline. Hunyuan I2V includes paper-000 through paper-053 and paper-291.
 
 | Backbone and mode | Paired videos | Deletion | Insertion | Clip |
 |---|---:|---:|---:|---:|
-| Hunyuan I2V ([first 40](../results/hunyuan_i2v_primary40.json), [040–043](../results/hunyuan_i2v_primary_040_043.json), [044–045](../results/hunyuan_i2v_primary_044_045.json), [046](../results/hunyuan_i2v_primary_046.json), [047](../results/hunyuan_i2v_primary_047.json), [048](../results/hunyuan_i2v_primary_048.json), [049](../results/hunyuan_i2v_primary_049.json), [050](../results/hunyuan_i2v_primary_050.json), [051](../results/hunyuan_i2v_primary_051.json), [052](../results/hunyuan_i2v_primary_052.json), [291](../results/hunyuan_i2v_primary_slice291.json)) | 54 | 77.44% / 65.68% | 85.28% / 59.38% | 98.29% / 77.42% |
+| Hunyuan I2V ([first 40](../results/hunyuan_i2v_primary40.json), [040–043](../results/hunyuan_i2v_primary_040_043.json), [044–045](../results/hunyuan_i2v_primary_044_045.json), [046](../results/hunyuan_i2v_primary_046.json), [047](../results/hunyuan_i2v_primary_047.json), [048](../results/hunyuan_i2v_primary_048.json), [049](../results/hunyuan_i2v_primary_049.json), [050](../results/hunyuan_i2v_primary_050.json), [051](../results/hunyuan_i2v_primary_051.json), [052](../results/hunyuan_i2v_primary_052.json), [053](../results/hunyuan_i2v_primary_053.json), [291](../results/hunyuan_i2v_primary_slice291.json)) | 55 | 77.34% / 65.59% | 85.41% / 59.30% | 98.32% / 77.07% |
 | [hunyuan t2v](../results/hunyuan_t2v_primary14.json) + [014](../results/hunyuan_t2v_primary_slice014.json) + [015](../results/hunyuan_t2v_paired_primary_015.json) | 16 | 76.76% / 64.66% | 91.13% / 57.42% | 98.02% / 75.11% |
 | [wan22 i2v](../results/wan22_i2v_primary14.json) + [014](../results/wan22_i2v_paired_primary_014.json) | 15 | 66.09% / 65.31% | 84.41% / 56.81% | 95.16% / 77.12% |
 | [wan22 t2v](../results/wan22_t2v_primary14.json) + [014](../results/wan22_t2v_paired_primary_014.json) | 15 | 72.19% / 65.30% | 84.69% / 54.84% | 96.09% / 77.01% |
