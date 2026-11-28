@@ -98,6 +98,13 @@ python -m last.score_message --message "$mine/message.bin" --prediction "$mine/p
 
 生成的成片位于 `$mine/run/marked.mp4`，新密钥位于 `$mine/secret.key`。文字最多占 64 个 UTF-8 字节。需要写入任意 512 位数据时，可将 `--text` 换为 `--message-file` 并提供恰好 64 字节的文件。[图生视频与 Wan-2.2 用法](../README.md#generate-and-evaluate-your-own-video)
 
+如果写入的是二进制文件，接收方可以从预测中取回完整的 64 个字节，包括末尾的零。发送方持有原文件时，再用 `cmp` 逐字节核对。两文件相同会返回状态码 0，有差异会返回 1。
+
+```bash
+python -m last.cli unpack-message --prediction "$mine/prediction.json" --output "$mine/recovered.bin"
+cmp "$mine/message.bin" "$mine/recovered.bin"
+```
+
 例如，要检验自己生成的皮划艇视频在压缩、随机删帧后还能读回哪些位，接收方可以直接运行以下命令。两项攻击分别作用于同一原片，输出目录需为新目录。
 
 ```bash
