@@ -58,13 +58,16 @@ cat "$work/two-deletions/summary.md"
 | 公开示例的 GPU 实测 | 正确位数 | 比特准确率 | 整条消息恢复 |
 |---|---:|---:|---|
 | 随机删除 | 471/512 | 91.99% | 否 |
+| 插入 30 帧噪声 | 408/512 | 79.69% | 否 |
 | 连续删除 | 512/512 | 100% | 是 |
 
-这是同一条视频的一次对照。移除两个 `--condition` 参数并指定新的输出目录，可运行原片和全部六项主表攻击。附录的组合攻击可用 `--condition drop30_crf28` 单独测试。[原始评分](../results/public_sailboat_attacks.json) · [附录八项攻击设置](STRESS.md)
+上面的命令只执行两种删帧。要复测插帧一行，增加 `--condition insert` 并指定新的输出目录。移除全部 `--condition` 参数则运行原片和全部六项主表攻击。附录的组合攻击可用 `--condition drop30_crf28` 单独测试。[原始评分](../results/public_sailboat_attacks.json) · [附录八项攻击设置](STRESS.md)
 
 如果还生成了同一条件下的 LFG-WM 适配版视频，可用同一个 `last.check_video` 命令，把 `--method` 设为 `lfg`，传入 **LFG 自己的成片和密钥**。两次运行保持视频编号、攻击种子和攻击条件相同，分别指定新的输出目录。默认读端是 LAST，补跑时会沿用原来的读端。
 
 ### 核对删掉了哪些帧
+
+直接打开本次输出的 `summary.md`，点击攻击视频旁的 **edit record**。主表攻击记录中的 `removed_source_indices` 列出被删原帧，`received_to_source` 按播放顺序列出每个接收帧对应的原帧。编号从 0 开始，−1 表示新插入的噪声帧。附录攻击记录则给出各自的编辑参数，例如供帧视频的起始位置。
 
 比较两种写入方法时，给同一原始样本的两个版本传相同的 `--video-id` 和 `--map-seed`。同一攻击的编辑位置由这两项共同决定。若把方法名也拼进视频编号，即使种子相同，两条视频也可能删掉不同的帧。
 
@@ -92,7 +95,7 @@ python tools/deletion_chain_audit.py --summary "$work/two-deletions/summary.json
 python tools/deletion_chain_audit.py --summary "$work/two-deletions/summary.json" --condition clip
 ```
 
-`intact_original_groups` 表示受到攻击后仍连续保留的原始四帧组数。使用 CCTA 路径时，`selected_windows` 是读端选中的窗口数，其中四帧完整且组编号也正确的数量记为 `intact_correct_windows`。例如在 `paper-003` 的随机删帧样本中，原有 16 组全部被打断，读端选了两个跨组窗口，整串消息未恢复。上述命令会核对受攻击 MP4 的文件摘要，可直接复用已有预测。
+`intact_original_groups` 表示受到攻击后仍连续保留的原始四帧组数。使用 CCTA 路径时，`selected_windows` 是读端选中的窗口数，其中四帧完整且组编号也正确的数量记为 `intact_correct_windows`。例如在 `paper-003` 的随机删帧样本中，原有 16 组全部被打断，读端选了两个跨组窗口，整串消息未恢复。上述命令会核对受攻击 MP4 的文件摘要，可直接复用已有预测。 在公开帆船示例的 CPU 实测中，连续删除 30 帧后，原来的 16 组还有 8 组完整。读端选中的 3 组全部完整且编号正确，最终读对 512/512 位。新版报告还会核对实际编辑记录中的索引，索引与视频编号和种子确定的编辑不符时会报错。
 
 如果评测被打断，再次运行上面的命令时，保留相同的视频、密钥和模型参数，把两个 `--condition` 参数替换为 `--retry-from "$work/two-deletions/summary.json"`，并将输出目录改为新的 `"$work/two-deletions-retry"`。程序会根据原记录只补跑失败或尚未完成的条件。原目录保存已有结果，新目录保存补跑结果。
 

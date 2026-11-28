@@ -93,6 +93,13 @@ def single_video(summary_path, condition):
     received_hash = file_hash(directory / row["received_video"])
     prediction = json.loads((directory / row["prediction"]).read_bytes())
     mapping = attack_map(summary["video_id"], condition, summary["map_seed"])
+    if "attack_record" in row:
+        record = json.loads((directory / row["attack_record"]).read_bytes())
+        if (record["received_sha256"] != received_hash
+                or record["condition"] != condition or record["video_id"] != summary["video_id"]
+                or record["seed"] != summary["map_seed"] or record["received_to_source"] != mapping
+                or record["removed_source_indices"] != sorted(set(range(65)) - set(mapping))):
+            raise ValueError("Saved edit record differs from the received MP4 or requested frame map")
     if (received_hash != row["received_sha256"] or received_hash != prediction["video_sha256"]
             or row["frames"] != len(mapping) or prediction["frames"] != len(mapping)):
         raise ValueError("Received MP4, prediction and edit summary disagree")
