@@ -627,6 +627,20 @@ python -m pip install --no-deps -e .
 python -m pip check
 ```
 
+To use LAST away from the source checkout, you can install a wheel in the
+environment with the matching dependencies above. Build it from the repository root:
+
+```bash
+python -m pip wheel --no-deps . --wheel-dir dist
+python -m pip install --no-deps --force-reinstall dist/last_watermark-0.1.0-py3-none-any.whl
+```
+
+The installed package provides `last prepare-video`, `python -m last.smoke`,
+`python -m last.extract` and `python -m last.check_video` from any working
+directory. Pass paths to your own files and model checkpoints. The paper
+manifests, archived measurements and example MP4 are distributed in the
+repository.
+
 The following checks validate the paper runtime and run the test suite in the full environment.
 
 ```bash
