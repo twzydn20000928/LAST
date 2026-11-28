@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--message", type=Path, help="Optional original 64 bytes for scoring after blind extraction")
     parser.add_argument("--family", choices=["hunyuan", "wan22"], required=True)
     parser.add_argument("--progress", action="store_true", help="Report candidate windows on stderr")
-    parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda", help="Device for blind extraction")
+    parser.add_argument("--device", choices=["cuda", "cpu"], help="Extraction device (defaults to the previous device on retry, otherwise cuda)")
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--video-id", required=True)
     parser.add_argument("--map-seed", type=int, choices=range(5))
@@ -102,6 +102,8 @@ def main():
             parser.error("Retry requires the same scoring message or the same unscored mode")
         if args.map_seed is not None and args.map_seed != previous["map_seed"]:
             parser.error("Retry must use the previous map seed")
+        if args.device is None:
+            args.device = previous.get("device")
         args.map_seed = previous["map_seed"]
         prior_threads = previous.get("demo_codec_threads")
         if prior_threads is False and args.demo_codec_threads:
@@ -117,6 +119,8 @@ def main():
         if "natural30" in previous["requested"] and "natural30" not in conditions:
             # The completed insertion stays in the original directory.
             args.donor_reference = None
+    if args.device is None:
+        args.device = "cuda"
     if args.map_seed is None:
         args.map_seed = 0
     if ("natural30" in conditions) != (args.donor_reference is not None):

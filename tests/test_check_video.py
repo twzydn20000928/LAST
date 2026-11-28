@@ -141,7 +141,7 @@ def test_interruption_and_retry_preserve_completed_predictions(tmp_path, monkeyp
 
     monkeypatch.setattr(check_video, "run_module", run)
     monkeypatch.setattr(check_video.os, "umask", lambda mode: None)
-    monkeypatch.setattr(sys, "argv", base + ["--map-seed", "2", "--demo-codec-threads",
+    monkeypatch.setattr(sys, "argv", base + ["--device", "cpu", "--map-seed", "2", "--demo-codec-threads",
                                              "--output", str(first), "--condition", completed, "--condition", "drop"])
     with pytest.raises(KeyboardInterrupt):
         check_video.main()
@@ -154,6 +154,7 @@ def test_interruption_and_retry_preserve_completed_predictions(tmp_path, monkeyp
     monkeypatch.setattr(sys, "argv", retry)
     check_video.main()
     assert calls == ["attack_video", "extract"]
+    assert json.loads((second / "summary.json").read_bytes())["device"] == "cpu"
     assert json.loads((second / "summary.json").read_bytes())["requested"] == ["drop"]
     assert (first / "summary.json").read_bytes() == original_summary
     key.write_bytes(b"x" * 32)
