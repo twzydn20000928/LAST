@@ -78,6 +78,12 @@ For `--condition natural30`, supply `--donor-reference /path/to/unmarked.mp4`
 with at least 30 frames at the same resolution. Each edit starts from the
 original video. [All eight Table 15 edits](docs/STRESS.md)
 
+On this demo, `--condition duplicate30` and `--condition interpolate30` each
+produced 95 frames. The four-thread CPU reader recovered 497/512 and 499/512
+bits respectively, taking about 56 minutes per edit under shared load. Both
+whole messages had errors. The two edits used 18 of the same 30 insertion
+positions at map seed 0. [Verified CPU results](results/public_sailboat_cpu_insertions.json)
+
 To display the decoded message from the original MP4, run:
 
 ```bash
