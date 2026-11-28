@@ -3,15 +3,16 @@ import pytest
 from last.writer_replay import digest, validate_source
 
 
-def test_source_replay_rejects_replaced_endpoint(tmp_path):
+@pytest.mark.parametrize("replaced", ["endpoint.pt", "reference.mp4"])
+def test_source_replay_rejects_replaced_artifact(tmp_path, replaced):
     r = dict(status='completed', method='last', family='hunyuan')
-    for name, field in [('endpoint.pt','endpoint_sha256'), ('codes.pt','codebook_sha256'), ('marked.mp4','marked_sha256')]:
+    for name, field in [('endpoint.pt','endpoint_sha256'), ('codes.pt','codebook_sha256'), ('marked.mp4','marked_sha256'), ('reference.mp4','reference_sha256')]:
         (tmp_path / name).write_bytes(name.encode())
         r[field] = digest(tmp_path / name)
     (tmp_path / 'receipt.json').write_text(json.dumps(r))
     assert validate_source(tmp_path) == r
-    (tmp_path / 'endpoint.pt').write_bytes(b'different endpoint')
-    with pytest.raises(ValueError, match='endpoint.pt'):
+    (tmp_path / replaced).write_bytes(b'different artifact')
+    with pytest.raises(ValueError, match=replaced):
         validate_source(tmp_path)
 
 

@@ -17,8 +17,11 @@ def validate_source(run):
     r = json.loads((run / 'receipt.json').read_text())
     if r.get('status') not in ('completed', 'generated') or r.get('method') != 'last':
         raise ValueError('Require a completed LAST endpoint generation')
-    for name, field in [('endpoint.pt', 'endpoint_sha256'), ('codes.pt', 'codebook_sha256'),
-                        ('marked.mp4', 'marked_sha256')]:
+    artifacts = [('endpoint.pt', 'endpoint_sha256'), ('codes.pt', 'codebook_sha256'),
+                 ('marked.mp4', 'marked_sha256')]
+    if 'reference_sha256' in r:
+        artifacts.append(('reference.mp4', 'reference_sha256'))
+    for name, field in artifacts:
         if not r.get(field) or digest(run / name) != r[field]:
             raise ValueError('Missing or mismatched source artifact: ' + name)
     if r['family'] not in ('hunyuan', 'wan22'):

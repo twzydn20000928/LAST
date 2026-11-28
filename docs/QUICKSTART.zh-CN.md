@@ -118,8 +118,10 @@ cat "$mine/attacks/summary.md"
 
 ```bash
 python -m last.score_message --summary "$mine/attacks/summary.json" \
-  --message "$mine/message.bin" --show-errors --padded-text
+  --message "$mine/message.bin" --show-errors
 ```
+
+若原消息是用 `--text` 写入的 UTF-8 文字，可在上述评分命令中加上 `--padded-text`，分别查看文字和末尾补零部分的正确位数。
 
 ### 测量水印引起的画面变化
 
