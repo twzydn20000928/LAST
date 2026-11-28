@@ -471,6 +471,14 @@ For paper-028, all five natural-insertion MP4s were regenerated from the marked 
 
 For the 33-video prefix through paper-032, all 165 deletion-map pairs shared the source digest and the same 35 retained frame indices. All 330 received MP4s matched their acquisition digests. At CRF28 the reader recovered fewer bits on 163 maps, the same number on one and more on one. Averaging the five map differences within each video, all 33 videos lost correct bits. The median per-video loss was 50.2 of 512 bits, with a range of 28.8 to 115.4 bits. Use the video as the independent unit.
 
+Extending this comparison through paper-073 gives 74 videos and 370 paired
+maps. The audit matched all 740 edited MP4s to their recorded digests and
+checked both encoder settings. Each pair retained the same 35 frames from
+the same source. After averaging the five maps within each video, all 74
+videos lost correct bits at CRF 28 versus CRF 18. The median loss was 59.0
+bits out of 512 (smallest 21.8, largest 144.6). The fractional values
+come from averaging five integer counts.
+
 For the first 30 videos, 31 of 150 random 30-frame deletion trials left no intact source group. These trials recovered 12,110/15,872 bits and zero full messages. The 119 trials with at least one intact source group recovered 48,608/60,928 bits and three full messages. The subsets are defined by the frozen edit maps before considering decoder predictions. The same video can occur in both subsets. The Table 15 deletion diagnostic reports the underlying counts under recovery_by_intact_group_availability.
 
 ### First 60 videos across eight temporal edits
