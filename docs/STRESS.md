@@ -543,6 +543,12 @@ To inspect the 60 seed-zero comparisons on CPU, add
 60-video command above and omit `--format markdown`. The JSON field
 `primary_seed_zero_comparison` contains both counts for each received MP4.
 
+Through paper-074, all 75 seed-zero MP4 digests and individual correct-bit
+counts matched the primary experiment. These shared trials contribute
+29,725/38,400 correct bits and one exact message. On the same videos,
+seeds 1–4 contribute 118,961/153,600 correct bits and two exact messages.
+The full five-seed subset therefore contains 375 distinct deletion trials.
+
 ### Deletion followed by stronger compression on one video
 
 On the sailboat example, retaining the same 35 frames and encoding with H.264
