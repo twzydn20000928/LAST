@@ -75,6 +75,8 @@ Open `summary.md` in the output directory to see received frames, correct bits, 
 
 Elapsed seconds cover creation of the attacked clip (when requested), loading the reader, extraction and optional scoring on your machine. The clean condition reads the input directly. Formal efficiency comparisons use the separate timing protocol.
 
+Open **edit record** beside an attacked clip to inspect the edit actually applied. For primary attacks, element `j` of `received_to_source` gives the original frame index of received frame `j` (both start at zero). A value of `-1` denotes an inserted noise frame. `removed_source_indices` lists the deleted frames. Supplementary attacks record their own parameters, such as the start of a donor segment. Blind extraction reads the MP4 without the edit record.
+
 | Condition | Received frames | Correct bits out of 512 |
 |---|---:|---:|
 | `clean` | 65 | 512 |

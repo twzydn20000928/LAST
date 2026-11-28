@@ -47,6 +47,8 @@ def render_attack_table(summary):
             files.append("input MP4")
         if row.get("prediction"):
             files.append(f"[prediction]({row['prediction']})")
+        if row.get("attack_record"):
+            files.append(f"[edit record]({row['attack_record']})")
         elapsed = f"{row['elapsed_seconds']:.2f}" if "elapsed_seconds" in row else "—"
         lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {decoding} | {', '.join(files) or '—'} | {elapsed} |")
     return "\n".join(lines) + "\n"
@@ -171,11 +173,13 @@ def main():
                            *(["--donor-reference", args.donor_reference] if condition == "natural30" else []),
                            *(["--demo-codec-threads"] if args.demo_codec_threads else []))
                 received = directory / "received.mp4"
+                row["attack_record"] = (directory / "attack.json").relative_to(args.output).as_posix()
             elif condition != "clean":
                 received = args.output / (condition + ".mp4")
                 run_module("attack_video", "--video", args.video, "--video-id", args.video_id,
-                           "--condition", condition, "--map-seed", args.map_seed, "--output", received,
+                           "--condition", condition, "--map-seed", args.map_seed, "--output", received, "--record-edit",
                            *(["--demo-codec-threads"] if args.demo_codec_threads else []))
+                row["attack_record"] = received.with_suffix(".attack.json").name
             if condition != "clean":
                 row["received_video"] = received.relative_to(args.output).as_posix()
             prediction = args.output / (condition + "-prediction.json")
