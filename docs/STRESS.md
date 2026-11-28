@@ -464,6 +464,8 @@ The [63-video extension](../results/table15-first63.md) also includes paper-060 
 
 Among its 315 random 30-frame deletions, 60 left no complete original four-frame group. The reader recovered 23,033/30,720 bits and 0/60 whole messages on those edits. On the 255 edits with at least one intact group it recovered 103,255/130,560 bits and 3/255 whole messages. Frame identities are used only for this retrospective grouping. Rebuild the counts with `tools/stress_deletion_alignment.py` and the same two report patterns. The [custom-text example](../results/custom_text_endpoint_cpu_drop.json) separately illustrates a deletion with no intact group.
 
+The [current Table 15](../results/table15-observed.md) includes every archived full-video report. Rebuild it from the repository root with `PYTHONPATH=src python tools/stress_recovery_table.py --reports results/stress_paper*_forty_maps.json --format markdown` in Bash. Each video contributes five maps per attack.
+
 The [65-video snapshot](../results/table15-first65.md) includes paper-000 through paper-064, with 325 edits per attack. To rebuild it, extend the second filename pattern in the command below to `results/stress_paper06[0-4]_forty_maps.json`.
 
 The [64-video table](../results/table15-first64.md) adds paper-063, giving 320 edits per attack and 2,560 scored edits across eight attacks. Rebuild it on CPU from the published counts:
