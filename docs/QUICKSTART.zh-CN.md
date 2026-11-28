@@ -103,6 +103,17 @@ python -m last.score_message --summary "$mine/attacks/summary.json" \
   --message "$mine/message.bin" --show-errors --padded-text
 ```
 
+### 测量水印引起的画面变化
+
+如果想同时测量画质，首次执行上面的 `last.smoke` 命令时去掉 `--marked-only`。程序运行一次扩散采样，再分别解码写入前后的潜变量，在同一输出目录生成 `reference.mp4` 和 `marked.mp4`。在 CPU 上比较这两个成片：
+
+```bash
+python -m last.quality --reference "$mine/run/reference.mp4" \
+  --marked "$mine/run/marked.mp4" --output "$mine/paired-quality.json"
+```
+
+输出记录两条 MP4 的 SHA-256 摘要，便于确认评分对应同一次生成。PSNR 衡量像素误差，SSIM 衡量局部结构相似度，两者越高表示越接近参考画面。下面的中文消息回写样例使用回写目录里的配对参考，逐帧复算得到 PSNR 30.049 dB、SSIM 0.93070。这两项衡量画面保真度，闪烁等动态变化还需单独评价。
+
 ### 在同一段生成内容上更换消息
 
 首次运行 `last.smoke` 时加上 `--save-endpoint`，并保留其私有输出目录。这样会额外保存扩散采样结束时的潜变量。之后可以沿用相同画面内容、模型和密钥，替换 64 字节消息，再次解码并导出新的水印 MP4，省去重新运行 50 步扩散采样的时间。只有最终 MP4 时，请使用前面的提取流程。
