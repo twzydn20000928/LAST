@@ -327,6 +327,36 @@ than `compression` use CRF 18. The implementation draws each inserted RGB
 channel value uniformly from 0 to 255. The default temporal map seed is 0;
 use the same video ID and map seed across methods to reproduce the edit positions.
 
+### Embed from your own Python pipeline
+
+For the supported Hunyuan and Wan-2.2 settings, request the final normalized
+latent from the generator with `output_type="latent", return_dict=False`
+and take element `[0]` as `endpoint`. For one 65-frame, 512 × 512 video its
+shape is `(1, 16, 17, 64, 64)` in batch, channel, time, height, width order.
+Given the sender's 32-byte `key` and 64-byte binary `message`, use the same
+writer functions as the paper entry point:
+
+```python
+import numpy as np
+import torch
+from last.carriers import codebook
+from last.coding import BCH512
+from last.elmc import embed
+
+codes = torch.from_numpy(codebook(key))  # Reuse for videos with this key.
+bits = np.unpackbits(np.frombuffer(message, dtype=np.uint8), bitorder="big")
+signs = BCH512().encode(bits).astype(np.float32) * 2 - 1
+with torch.inference_mode():
+    marked_endpoint = embed(endpoint, codes, signs)
+```
+
+Pass `marked_endpoint` through the pipeline's usual latent denormalization,
+VAE decode and video export. Hunyuan divides by the VAE scaling factor;
+Wan multiplies by the per-channel latent standard deviation and adds the
+per-channel mean. The [generation code](src/last/smoke.py) shows both paths.
+The receiver uses the exported MP4 and its matching key and VAE with
+[`last.extract`](#read-your-own-marked-mp4).
+
 ### Test attacks on one MP4
 
 To score attacks on a standalone marked MP4 with a known 64-byte payload,
