@@ -564,6 +564,8 @@ assert last.keys() == lfg.keys()
 print(Counter((last[key], lfg[key]) for key in last))
 ```
 
+The [November 28 inventory](../results/quality_input_coverage_nov28.json) covers six methods or reference arms in all four pipelines. Hunyuan T2V VideoMark has 20/20 inputs for both Camera Motion and Complex Landscape. The landscape inputs span paper-020 through paper-039; the official landscape score is pending. Hunyuan I2V LAST and its reference have complete inputs for seven of 18 dimensions. The inventory can be rebuilt with the command below using all default methods.
+
 The [November 25 input inventory](../results/quality_input_coverage_nov25.json)
 records available and expected videos for each dimension before semantic
 scoring. LAST and its reference had complete inputs for six Hunyuan I2V,
