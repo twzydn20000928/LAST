@@ -641,6 +641,14 @@ directory. Pass paths to your own files and model checkpoints. The paper
 manifests, archived measurements and example MP4 are distributed in the
 repository.
 
+A CPU run from an installed wheel processed the sailboat demo with
+`--condition drop45 --map-seed 0` after removing the original message
+from the reader inputs. The 20 retained frames contained no complete
+original four-frame group. The reader scanned 17 windows. Separate scoring
+found 272/512 correct bits and the message did not decode as UTF-8.
+The edit and blind read took 9.8 minutes on four shared-server CPU threads.
+[Recorded result and retained frame indices](results/public_sailboat_wheel_drop45.json)
+
 The following checks validate the paper runtime and run the test suite in the full environment.
 
 ```bash
