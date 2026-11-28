@@ -16,6 +16,15 @@ Choose your [installation](#install-on-linux-with-python-310) and workflow below
 
 To inspect measurements without downloading a checkpoint, open the [three-video LAST and LFG comparison](results/quickstart-three-videos.md) or the [five-method single-sample comparison](results/five-method-paper291.md).
 
+To recompute the three-video table before installing any packages, run this from
+the repository root with Python 3. The command reads the archived per-video
+measurements using only the standard library.
+
+```bash
+PYTHONPATH=src python3 -S tools/matched_primary_methods.py --family hunyuan --mode i2v \
+  --methods last lfg --first 3 --reports results/hunyuan_i2v_primary24.json
+```
+
 ### Read the sailboat demo
 
 For the reproducible sailboat example, run the following from the repository
@@ -376,14 +385,7 @@ All six edited MP4 files matched the outputs of the standalone CPU attack comman
 See the per-condition JSON files in `$LAST_EXAMPLE_DIR/run/attacks/` for
 `correct_bits`, `total_bits` and `exact_message` on completed reads.
 
-View the [three-video LAST and LFG results](results/quickstart-three-videos.md)
-for all seven conditions. To rebuild the table on CPU, run:
-
-```bash
-PYTHONPATH=src python tools/matched_primary_methods.py --family hunyuan --mode i2v \
-  --methods last lfg --first 3 --reports results/hunyuan_i2v_primary24.json
-```
-
+The [three-video comparison](results/quickstart-three-videos.md) can be rebuilt with the standard-library command under [Use LAST on one video](#use-last-on-one-video).
 Each cell shows correct bits out of 1,536 and complete messages out of three.
 The preview reads existing measurements and requires all three videos for each condition.
 For the LAST inputs, the [attack replay record](results/quickstart_three_attack_replay.json)

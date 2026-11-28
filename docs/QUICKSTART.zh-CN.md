@@ -2,6 +2,17 @@
 
 如果只想看论文设置下的效果，可以直接打开[三个样本的七条件比较](../results/quickstart-three-videos.md)。如果想亲自验证，仓库附带一条 65 帧、512 × 512 的水印视频。下面从这条视频开始，全程在仓库根目录运行 Linux Bash 命令。
 
+## 先用 CPU 复算已有结果
+
+如果只想核对论文数据，从仓库根目录执行以下命令即可。只用 Python 标准库，无需下载模型或安装 PyTorch。
+
+```bash
+PYTHONPATH=src python3 -S tools/matched_primary_methods.py --family hunyuan --mode i2v \
+  --methods last lfg --first 3 --reports results/hunyuan_i2v_primary24.json
+```
+
+它从逐视频记录汇总冻结清单的前三条视频，每条包含七种条件。以随机删帧（drop）为例，LAST 共读对 1,121/1,536 位，括号里的 0/3 表示三条视频均有消息位出错。这次计算只读取已有记录。要从真实 MP4 重新提取，可以继续下面的步骤。公开帆船原片在共享服务器上用四个 CPU 线程提取约 38 分钟。
+
 ## 1. 读出公开视频里的文字
 
 准备 Python 3.10 环境。只做提取和攻击时，安装读端依赖即可。
