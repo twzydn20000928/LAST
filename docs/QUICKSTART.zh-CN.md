@@ -62,6 +62,27 @@ cat "$work/two-deletions/summary.md"
 
 这是同一条视频的一次对照。移除两个 `--condition` 参数并指定新的输出目录，可运行原片和全部六项主表攻击。附录的组合攻击可用 `--condition drop30_crf28` 单独测试。[原始评分](../results/public_sailboat_attacks.json) · [附录八项攻击设置](STRESS.md)
 
+### 核对删掉了哪些帧
+
+比较两种写入方法时，给同一原始样本的两个版本传相同的 `--video-id` 和 `--map-seed`。同一攻击的编辑位置由这两项共同决定。若把方法名也拼进视频编号，即使种子相同，两条视频也可能删掉不同的帧。
+
+下面从该次运行的摘要重建原片帧号，无需重新提取。输出从 0 开始编号。例如保留序列以 `0, 2` 开头，表示收到的前两帧分别来自原片第 1 和第 3 帧。此映射供实验核对，盲提取时只读取受攻击的视频。
+
+```bash
+python - "$work/two-deletions/summary.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+from last.temporal import attack_map
+
+run = json.loads(Path(sys.argv[1]).read_text())
+for condition in ("drop", "clip"):
+    kept = attack_map(run["video_id"], condition, run["map_seed"])
+    removed = sorted(set(range(65)).difference(kept))
+    print(condition, "保留原帧号", kept, "移除原帧号", removed)
+PY
+```
+
 如果评测被打断，再次运行上面的命令时，保留相同的视频、密钥和模型参数，把两个 `--condition` 参数替换为 `--retry-from "$work/two-deletions/summary.json"`，并将输出目录改为新的 `"$work/two-deletions-retry"`。程序会根据原记录只补跑失败或尚未完成的条件。原目录保存已有结果，新目录保存补跑结果。
 
 ### 运行附录的八项攻击
