@@ -184,6 +184,12 @@ all 512 positions, including the 183 errors against the original payload. The
 lists the frame counts, recovered bits and MP4 hashes. All six edits were rebuilt
 with the standalone attack command using `--video-id paper-000 --map-seed 0`.
 
+For Wan-2.2 image-to-video, download `--name wan22_i2v` and select
+`--family wan22`. After contiguous deletion of 30 frames, the offline CPU
+reader recovered 487/512 bits on paper-000 in about 12.2 minutes using four
+threads. BCH decoding failed. The archived evaluation reports the same bit count.
+[Wan I2V clip result](results/wan22_i2v_cpu_clip.json)
+
 ```bash
 python -m last.extract --family hunyuan --model-dir /path/to/checkpoint \
   --video received.mp4 --key /private/secret.key --output /private/decoded.json
