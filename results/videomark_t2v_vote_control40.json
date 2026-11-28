@@ -1,0 +1,41 @@
+{
+  "videos": 40,
+  "predictions": 280,
+  "conditions": {
+    "clean": {
+      "videos": 40,
+      "matching_predictions": 11,
+      "exact_messages": 17
+    },
+    "noise": {
+      "videos": 40,
+      "matching_predictions": 20,
+      "exact_messages": 6
+    },
+    "compression": {
+      "videos": 40,
+      "matching_predictions": 23,
+      "exact_messages": 5
+    },
+    "blur": {
+      "videos": 40,
+      "matching_predictions": 16,
+      "exact_messages": 8
+    },
+    "drop": {
+      "videos": 40,
+      "matching_predictions": 25,
+      "exact_messages": 1
+    },
+    "insert": {
+      "videos": 40,
+      "matching_predictions": 29,
+      "exact_messages": 4
+    },
+    "clip": {
+      "videos": 40,
+      "matching_predictions": 19,
+      "exact_messages": 10
+    }
+  }
+}

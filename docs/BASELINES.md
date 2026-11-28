@@ -23,6 +23,19 @@ outputs from this control. The saved predictions establish the final candidate
 identity. Per-frame detection flags would be needed to establish whether all
 frames actually abstained. [Vote control](../results/videomark_paper291_vote_control.json)
 
+Across the first 40 Hunyuan T2V cases the same CPU comparison matched 11/40
+clean predictions, 25/40 random deletions, 29/40 insertions and 19/40 contiguous
+deletions. Each comparison used that video's own registration state. To repeat
+it with the native baseline environment and your trusted private run files:
+
+```bash
+python tools/videomark_vote_control.py --report results/hunyuan_t2v_videomark_first40.json \
+  --root "$NATIVE_RECOUNT_ROOT" --retry paper-038 noise "$NOISE_RETRY"
+```
+
+The root should contain the archived scored conditions for all 40 runs,
+including the recovered paper-038 files. [All seven conditions](../results/videomark_t2v_vote_control40.json)
+
 One historical native VideoShield Hunyuan I2V integration video has completed all
 seven actual MP4 conditions. `results/videoshield_seven_conditions_verified.json`
 records independently checked videos, native-state/extraction receipts, public
