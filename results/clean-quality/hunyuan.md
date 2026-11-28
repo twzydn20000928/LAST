@@ -6,8 +6,8 @@
 | VideoMark | No | Non-blind | 0.713 (40/400) | pending (2/18 dimensions) | 0.486 (1/400) | pending |
 | VideoShield | No | Non-blind | pending | pending | 1.000 (3/400) | pending |
 | SIGMark | No | Blind | pending | pending | 0.708 (2/400) | pending |
-| LFG | Yes | Blind | 0.966 (16/400) | pending | 0.974 (51/400) | pending (1/18 dimensions) |
-| LAST | Yes | Blind | 1.000 (16/400) | pending (1/18 dimensions) | 1.000 (51/400) | pending (6/18 dimensions) |
+| LFG | Yes | Blind | 0.966 (16/400) | pending | 0.975 (53/400) | pending (1/18 dimensions) |
+| LAST | Yes | Blind | 1.000 (16/400) | pending (1/18 dimensions) | 1.000 (53/400) | pending (6/18 dimensions) |
 
 Bit accuracy is pooled over 512 information bits per completed video. Counts below 400 indicate interim observations. V-score requires the full quality report.
 
@@ -15,8 +15,8 @@ Bit accuracy is pooled over 512 information bits per completed video. Counts bel
 
 | Mode | Method | Correct information bits | Entire messages recovered |
 |---|---|---:|---:|
-| I2V | LAST | 26112/26112 | 51/51 |
-| I2V | LFG | 25440/26112 | 27/51 |
+| I2V | LAST | 27136/27136 | 53/53 |
+| I2V | LFG | 26454/27136 | 28/53 |
 | I2V | SIGMark | 725/1024 | 0/2 |
 | I2V | VideoMark | 249/512 | 0/1 |
 | I2V | VideoShield | 1536/1536 | 3/3 |
