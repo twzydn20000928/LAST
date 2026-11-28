@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from last.models import file_hash
 from last.temporal import attack_map
 
 
@@ -83,14 +84,46 @@ def collect(root, report, condition="drop"):
                 window_types=window_types, videos=videos)
 
 
+def single_video(summary_path, condition):
+    summary = json.loads(summary_path.read_bytes())
+    row = summary["results"].get(condition, {})
+    if row.get("status") != "completed":
+        raise ValueError(f"No completed {condition} extraction in this summary")
+    directory = summary_path.parent
+    received_hash = file_hash(directory / row["received_video"])
+    prediction = json.loads((directory / row["prediction"]).read_bytes())
+    mapping = attack_map(summary["video_id"], condition, summary["map_seed"])
+    if (received_hash != row["received_sha256"] or received_hash != prediction["video_sha256"]
+            or row["frames"] != len(mapping) or prediction["frames"] != len(mapping)):
+        raise ValueError("Received MP4, prediction and edit summary disagree")
+    windows = {tuple(mapping[i:i + 4]) for i in range(len(mapping) - 3)}
+    intact = sum(tuple(range(start, start + 4)) in windows for start in range(1, 65, 4))
+    result = dict(video_id=summary["video_id"], condition=condition, map_seed=summary["map_seed"],
+                  received_frames=len(mapping), intact_original_groups=intact,
+                  total_original_groups=16, route=prediction["route"], received_sha256=received_hash)
+    if prediction["route"] == "ccta":
+        support, types = window_support(summary["video_id"], mapping, prediction["chains"], prediction["groups"])
+        result.update(selected_windows=prediction["groups"], intact_correct_windows=support[4], window_types=types)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--report", type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--summary", type=Path, help="One last.check_video summary with saved predictions and edited MP4s")
+    inputs.add_argument("--report", type=Path)
+    parser.add_argument("--root", type=Path, help="Primary run root for a cohort report")
     parser.add_argument("--condition", choices=("drop","clip","insert"), default="drop")
     args = parser.parse_args()
-    report = args.report.read_bytes()
-    result = collect(args.root, json.loads(report), args.condition)
-    result["condition"] = args.condition
-    result["report_sha256"] = hashlib.sha256(report).hexdigest()
+    if args.summary:
+        if args.root:
+            parser.error("--root is only used with --report")
+        result = single_video(args.summary, args.condition)
+    else:
+        if args.root is None:
+            parser.error("--report requires --root")
+        report = args.report.read_bytes()
+        result = collect(args.root, json.loads(report), args.condition)
+        result["condition"] = args.condition
+        result["report_sha256"] = hashlib.sha256(report).hexdigest()
     print(json.dumps(result, indent=2))

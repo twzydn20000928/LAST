@@ -83,6 +83,15 @@ for condition in ("drop", "clip"):
 PY
 ```
 
+要核对 LAST 实际选中的四帧窗口是否跨过原始时间组，可在盲提取完成后运行：
+
+```bash
+python tools/deletion_chain_audit.py --summary "$work/two-deletions/summary.json" --condition drop
+python tools/deletion_chain_audit.py --summary "$work/two-deletions/summary.json" --condition clip
+```
+
+`intact_original_groups` 表示受到攻击后仍连续保留的原始四帧组数。使用 CCTA 路径时，`selected_windows` 是读端选中的窗口数，其中四帧完整且组编号也正确的数量记为 `intact_correct_windows`。例如在 `paper-003` 的随机删帧样本中，原有 16 组全部被打断，读端选了两个跨组窗口，整串消息未恢复。上述命令会核对受攻击 MP4 的文件摘要，可直接复用已有预测。
+
 如果评测被打断，再次运行上面的命令时，保留相同的视频、密钥和模型参数，把两个 `--condition` 参数替换为 `--retry-from "$work/two-deletions/summary.json"`，并将输出目录改为新的 `"$work/two-deletions-retry"`。程序会根据原记录只补跑失败或尚未完成的条件。原目录保存已有结果，新目录保存补跑结果。
 
 ### 运行附录的八项攻击
