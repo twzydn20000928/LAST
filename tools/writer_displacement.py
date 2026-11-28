@@ -11,7 +11,7 @@ from last.elmc import embed
 from last.writer_replay import digest, validate_source
 
 
-def compare(run):
+def compare(run, temporal_profiles=False):
     source = validate_source(run)
     if source["fixed_target"]:
         raise ValueError("Expected the minimum-margin generation as the shared source")
@@ -28,6 +28,16 @@ def compare(run):
     codes = torch.load(run / "codes.pt", map_location="cpu", weights_only=True)
     message = np.load(run / "message.npy", allow_pickle=False)
     signs = BCH512().encode(message).astype(np.float32) * 2 - 1
+    if temporal_profiles:
+        if source["uniform_profile"]:
+            raise ValueError("Expected the primary nonuniform profile as the baseline")
+        profiles = {}
+        for name, uniform in (("primary", False), ("uniform", True)):
+            marked = embed(endpoint, codes, signs, mu=source["mu"], uniform=uniform)
+            delta = marked.double() - endpoint.double()
+            profiles[name] = delta[0, :, 1:].square().sum(dim=(0, 2, 3)).tolist()
+        return dict(case_sha256=source["case_sha256"], endpoint_sha256=source["endpoint_sha256"],
+                    base_margin=source["mu"], group_squared_l2=profiles)
     energy = {}
     for name, fixed_target in (("minimum_margin", False), ("fixed_target", True)):
         marked = embed(endpoint, codes, signs, mu=source["mu"], uniform=source["uniform_profile"],
@@ -40,7 +50,9 @@ def compare(run):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path, help="Paired writer minimum-margin directory")
+    parser.add_argument("--temporal-profiles", action="store_true",
+                        help="Measure per-group displacement for primary and uniform minimum-margin writing")
     args = parser.parse_args()
     torch.set_num_threads(2)
     with torch.inference_mode():
-        print(json.dumps(compare(args.run), indent=2, allow_nan=False))
+        print(json.dumps(compare(args.run, args.temporal_profiles), indent=2, allow_nan=False))

@@ -1078,6 +1078,18 @@ comparison the decoder and base margin stay fixed. The uniform variant sets
 all 16 message groups to 0.5. The default profile uses 0 for the first group,
 1 for the fourth and 0.5 for the other fourteen groups.
 
+Both profiles have a mean target margin of 0.5. On the 14 archived paired
+endpoints, the primary profile increased the total squared latent displacement
+by 2.16% to 5.21% relative to uniform writing (median 3.07%). The per-group
+displacements differed only in the first and fourth message groups. A zero
+margin in the first group still corrects coefficients with the wrong sign.
+This measures the change to the generation endpoint before decoding. Pixel
+fidelity and recovery after an edit require measurements on the rendered MP4s.
+[Per-video and per-group measurements](../results/hunyuan_i2v_temporal_profile_displacement14.json)
+
+To repeat the CPU measurement on one archived writer pair, run
+`python tools/writer_displacement.py --run /private/minimum-margin --temporal-profiles`.
+
 In the twelve equal-margin pairs, minimum-margin writing yielded higher
 PSNR and SSIM on every video. The per-video PSNR gains ranged from
 0.201 to 1.119 dB. Deletion recovery varied by sample: minimum-margin
