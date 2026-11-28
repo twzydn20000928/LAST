@@ -7,7 +7,7 @@ available VideoShield and VideoMark measurements. Run from the repository root.
 
 ```bash
 python -m last.clean_table --family hunyuan --disjoint-snapshots \
-  --reports results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_primary_054.json results/hunyuan_i2v_primary_slice291.json results/hunyuan_t2v_primary14.json results/hunyuan_t2v_paired_primary_015.json results/hunyuan_t2v_primary_slice014.json \
+  --reports results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_primary_054.json results/hunyuan_i2v_primary_055.json results/hunyuan_i2v_primary_slice291.json results/hunyuan_t2v_primary14.json results/hunyuan_t2v_paired_primary_015.json results/hunyuan_t2v_primary_slice014.json \
     results/hunyuan_i2v_videoshield_first2_complete.json results/hunyuan_i2v_videoshield_slice291.json results/hunyuan_t2v_videomark_first40.json \
     results/hunyuan_i2v_sigmark_first1_partial.json results/hunyuan_i2v_sigmark_videomark_paper291.json \
   --quality results/hunyuan_i2v_quality_six_dimensions_last.json \
@@ -67,7 +67,7 @@ To rebuild the measured LAST, LFG and native baseline rows of Table 2 with attac
 
 ```bash
 python -m last.robustness_table --disjoint-snapshots --reports \
-  results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_primary_054.json \
+  results/hunyuan_i2v_primary40.json results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_primary_044_045.json results/hunyuan_i2v_primary_046.json results/hunyuan_i2v_primary_047.json results/hunyuan_i2v_primary_048.json results/hunyuan_i2v_primary_049.json results/hunyuan_i2v_primary_050.json results/hunyuan_i2v_primary_051.json results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_primary_054.json results/hunyuan_i2v_primary_055.json \
   results/hunyuan_i2v_primary_slice291.json \
   results/hunyuan_t2v_primary14.json results/hunyuan_t2v_paired_primary_015.json results/hunyuan_t2v_primary_slice014.json \
   results/wan22_i2v_primary14.json results/wan22_i2v_paired_primary_014.json \
@@ -81,7 +81,7 @@ python -m last.robustness_table --disjoint-snapshots --reports \
   --output paired-table2
 ```
 
-LAST and LFG use the same sample IDs within each pipeline. The combined snapshots cover 56 Hunyuan I2V pairs, 16 Hunyuan T2V pairs, 15 Wan I2V pairs and 15 Wan T2V pairs. VideoShield has three Hunyuan I2V observations per condition and one Wan I2V observation for each of the seven conditions. On Wan I2V paper-000, contiguous removal retained 35 frames. VideoShield recovered 512/512 bits, LAST 487/512 and LFG 353/512. On Wan I2V paper-000, insertion adds 30 frames to the 65-frame video. VideoShield recovered 508/512 bits, LAST 377/512 and LFG 255/512. After the [original blur extraction failed](../results/wan22_i2v_videoshield_paper000_blur_attempt.json), a retry on the saved MP4 recovered 512/512 bits. VideoMark has 40 Hunyuan T2V observations for each of the seven conditions. SIGMark has two Hunyuan I2V clean and noise observations. Compression and blur have measured SIGMark scores on both samples. Contiguous removal has a measured score on paper-000. On the same random-deletion MP4, a retry completed four 9-frame, 50-step window inversions. The upstream ordering stage returned only missing frames, and interpolation raised an error before decoding. The paper-000 deletion observation therefore contributes zero scored bits. On paper-291 the deletion read recovered 241/512 bits. The rendered cell shows one failed video. In `counts.csv`, the `failed` column counts failed videos in the supplied snapshot; retries of the same video do not increase that count. A blank failure count means the source report did not provide it. The 95-frame insertion input was verified against the native extractor receipt. The original extraction and its retry ran out of GPU memory on the same MP4 after completing 2 and 56 window inversions, respectively. Neither attempt produced a payload. This case contributes one failed video and zero evaluated bits. The [two-attempt audit](../results/sigmark_paper000_insert_attempts.json) records both receipt hashes and the common video fingerprint. On Hunyuan I2V paper-000, contiguous removal retained 35 frames. VideoShield recovered 512/512 bits, LAST 502/512, LFG 358/512 and SIGMark 272/512. This comparison covers one matched sample. See the [retry receipt summary](../results/sigmark_paper000_drop_retry_failure.json). Across all methods the command produces 13 rows and 91 condition cells, each with its own coverage out of 400. For example, random deletion on the fourteen Wan
+LAST and LFG use the same sample IDs within each pipeline. The combined snapshots cover 57 Hunyuan I2V pairs, 16 Hunyuan T2V pairs, 15 Wan I2V pairs and 15 Wan T2V pairs. VideoShield has three Hunyuan I2V observations per condition and one Wan I2V observation for each of the seven conditions. On Wan I2V paper-000, contiguous removal retained 35 frames. VideoShield recovered 512/512 bits, LAST 487/512 and LFG 353/512. On Wan I2V paper-000, insertion adds 30 frames to the 65-frame video. VideoShield recovered 508/512 bits, LAST 377/512 and LFG 255/512. After the [original blur extraction failed](../results/wan22_i2v_videoshield_paper000_blur_attempt.json), a retry on the saved MP4 recovered 512/512 bits. VideoMark has 40 Hunyuan T2V observations for each of the seven conditions. SIGMark has two Hunyuan I2V clean and noise observations. Compression and blur have measured SIGMark scores on both samples. Contiguous removal has a measured score on paper-000. On the same random-deletion MP4, a retry completed four 9-frame, 50-step window inversions. The upstream ordering stage returned only missing frames, and interpolation raised an error before decoding. The paper-000 deletion observation therefore contributes zero scored bits. On paper-291 the deletion read recovered 241/512 bits. The rendered cell shows one failed video. In `counts.csv`, the `failed` column counts failed videos in the supplied snapshot; retries of the same video do not increase that count. A blank failure count means the source report did not provide it. The 95-frame insertion input was verified against the native extractor receipt. The original extraction and its retry ran out of GPU memory on the same MP4 after completing 2 and 56 window inversions, respectively. Neither attempt produced a payload. This case contributes one failed video and zero evaluated bits. The [two-attempt audit](../results/sigmark_paper000_insert_attempts.json) records both receipt hashes and the common video fingerprint. On Hunyuan I2V paper-000, contiguous removal retained 35 frames. VideoShield recovered 512/512 bits, LAST 502/512, LFG 358/512 and SIGMark 272/512. This comparison covers one matched sample. See the [retry receipt summary](../results/sigmark_paper000_drop_retry_failure.json). Across all methods the command produces 13 rows and 91 condition cells, each with its own coverage out of 400. For example, random deletion on the fourteen Wan
 I2V pairs gives 65.625% for LAST and 66.03% for LFG. The paired subsets can be
 smaller than the single-method runs because both methods must finish all attacks.
 Choose a fresh output directory on each invocation.
@@ -500,12 +500,12 @@ uses the same marked videos after 30 randomly selected frames were removed.
 
 | Pipeline | Paired videos | Mean PSNR (dB) | Mean SSIM | Correct bits after deletion (LAST / LFG) | Exact messages (LAST / LFG) |
 |---|---:|---:|---:|---:|---:|
-| Hunyuan I2V | 56 | 32.26 / 23.26 | 0.9362 / 0.7358 | 22,177 / 18,812 of 28,672 each | 1 / 0 |
+| Hunyuan I2V | 57 | 32.26 / 23.27 | 0.9361 / 0.7358 | 22,608 / 19,191 of 29,184 each | 1 / 0 |
 | Hunyuan T2V | 16 | 31.85 / 22.51 | 0.9364 / 0.7322 | 6,288 / 5,297 of 8,192 each | 0 / 0 |
 | Wan-2.2 I2V | 15 | 30.53 / 23.76 | 0.9401 / 0.8217 | 5,076 / 5,016 of 7,680 each | 0 / 0 |
 | Wan-2.2 T2V | 15 | 31.51 / 25.11 | 0.9477 / 0.8387 | 5,544 / 5,015 of 7,680 each | 0 / 0 |
 
-Across methods, the unmarked reference files matched byte for byte in 3/56,
+Across methods, the unmarked reference files matched byte for byte in 3/57,
 0/16, 15/15 and 15/15 cases respectively. The Hunyuan distortion values use
 method-specific references. These pixel-based measures describe fidelity to
 those references. For the official perceptual dimensions see [Quality](QUALITY.md).
@@ -539,17 +539,18 @@ python tools/paired_deletion_fidelity.py \
   --pair results/hunyuan_i2v_primary_052.json results/hunyuan_i2v_paired_fidelity_slice052.json \
   --pair results/hunyuan_i2v_primary_053.json results/hunyuan_i2v_paired_fidelity_slice053.json \
   --pair results/hunyuan_i2v_primary_054.json results/hunyuan_i2v_paired_fidelity_slice054.json \
+  --pair results/hunyuan_i2v_primary_055.json results/hunyuan_i2v_paired_fidelity_slice055.json \
   --pair results/hunyuan_i2v_primary_040_043.json results/hunyuan_i2v_fidelity_040_043.json \
   --pair results/hunyuan_i2v_primary_slice291.json results/hunyuan_i2v_paired_fidelity_slice291.json
 ```
 
 ### Matched temporal attacks by backbone and input mode
 
-All entries are observed information-bit accuracy on the same frozen sample IDs for LAST and LFG. The pairs in each cell are LAST / LFG. Each sample contributes 512 bits per condition. The primary experiment plans 400 samples per pipeline. Hunyuan I2V includes paper-000 through paper-054 and paper-291.
+All entries are observed information-bit accuracy on the same frozen sample IDs for LAST and LFG. The pairs in each cell are LAST / LFG. Each sample contributes 512 bits per condition. The primary experiment plans 400 samples per pipeline. Hunyuan I2V includes paper-000 through paper-055 and paper-291.
 
 | Backbone and mode | Paired videos | Deletion | Insertion | Clip |
 |---|---:|---:|---:|---:|
-| Hunyuan I2V ([first 40](../results/hunyuan_i2v_primary40.json), [040–043](../results/hunyuan_i2v_primary_040_043.json), [044–045](../results/hunyuan_i2v_primary_044_045.json), [046](../results/hunyuan_i2v_primary_046.json), [047](../results/hunyuan_i2v_primary_047.json), [048](../results/hunyuan_i2v_primary_048.json), [049](../results/hunyuan_i2v_primary_049.json), [050](../results/hunyuan_i2v_primary_050.json), [051](../results/hunyuan_i2v_primary_051.json), [052](../results/hunyuan_i2v_primary_052.json), [053](../results/hunyuan_i2v_primary_053.json), [054](../results/hunyuan_i2v_primary_054.json), [291](../results/hunyuan_i2v_primary_slice291.json)) | 56 | 77.35% / 65.61% | 85.67% / 59.48% | 98.35% / 77.09% |
+| Hunyuan I2V ([first 40](../results/hunyuan_i2v_primary40.json), [040–043](../results/hunyuan_i2v_primary_040_043.json), [044–045](../results/hunyuan_i2v_primary_044_045.json), [046](../results/hunyuan_i2v_primary_046.json), [047](../results/hunyuan_i2v_primary_047.json), [048](../results/hunyuan_i2v_primary_048.json), [049](../results/hunyuan_i2v_primary_049.json), [050](../results/hunyuan_i2v_primary_050.json), [051](../results/hunyuan_i2v_primary_051.json), [052](../results/hunyuan_i2v_primary_052.json), [053](../results/hunyuan_i2v_primary_053.json), [054](../results/hunyuan_i2v_primary_054.json), [055](../results/hunyuan_i2v_primary_055.json), [291](../results/hunyuan_i2v_primary_slice291.json)) | 57 | 77.47% / 65.76% | 85.66% / 59.61% | 98.33% / 77.28% |
 | [hunyuan t2v](../results/hunyuan_t2v_primary14.json) + [014](../results/hunyuan_t2v_primary_slice014.json) + [015](../results/hunyuan_t2v_paired_primary_015.json) | 16 | 76.76% / 64.66% | 91.13% / 57.42% | 98.02% / 75.11% |
 | [wan22 i2v](../results/wan22_i2v_primary14.json) + [014](../results/wan22_i2v_paired_primary_014.json) | 15 | 66.09% / 65.31% | 84.41% / 56.81% | 95.16% / 77.12% |
 | [wan22 t2v](../results/wan22_t2v_primary14.json) + [014](../results/wan22_t2v_paired_primary_014.json) | 15 | 72.19% / 65.30% | 84.69% / 54.84% | 96.09% / 77.01% |
@@ -557,11 +558,11 @@ All entries are observed information-bit accuracy on the same frozen sample IDs 
 For LAST, both deletion conditions leave 35 of 65 frames. To compare them
 within a video, subtract the `drop` correct-bit count from the `clip` count
 for the same backbone, mode and video ID in the linked reports (map seed 0).
-Contiguous deletion recovered more bits on 55/56 Hunyuan I2V videos (1 tied),
+Contiguous deletion recovered more bits on 56/57 Hunyuan I2V videos (1 tied),
 16/16 Hunyuan T2V, 15/15 Wan I2V and 15/15 Wan T2V videos. Median gains
-were 107.5, 101, 138 and 121 bits out of 512 in table order. Complete messages
+were 107, 101, 138 and 121 bits out of 512 in table order. Complete messages
 after random versus contiguous deletion numbered 1 versus 34, 0 versus 9,
-0 versus 5 and 0 versus 9, respectively. The 102 paired observations reuse
+0 versus 5 and 0 versus 9, respectively. The 103 paired observations reuse
 manifest prompts across pipelines. The comparison measures sensitivity to the
 edit pattern; it cannot isolate which reader operation caused the difference.
 
