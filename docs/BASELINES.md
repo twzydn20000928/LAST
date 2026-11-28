@@ -10,6 +10,19 @@ the final 65-frame inversion before exhausting GPU memory. All three
 received MP4s were retained and their digests verified. These failure stages
 describe runs on a shared L40. They do not measure the methods' bit accuracy.
 
+**Why four VideoMark cells have the same score on paper-291.** Upstream
+VideoMark assigns a vote of 0.5 to every bit of an undetected frame. It rounds
+the mean vote for each bit using `>= 0.5`, then selects the registered message
+with the smallest Levenshtein distance to that bit pattern. If every frame
+abstains, the resulting intermediate pattern contains 512 ones. In a CPU
+control using this run's registration state, that pattern had a unique closest
+candidate among 400. The candidate had 289 ones and matched the saved 64-byte
+predictions for compression, random deletion, insertion and contiguous deletion
+exactly. Each scored 237/512 bits. Clean, noise and blur selected different
+outputs from this control. The saved predictions establish the final candidate
+identity. Per-frame detection flags would be needed to establish whether all
+frames actually abstained. [Vote control](../results/videomark_paper291_vote_control.json)
+
 One historical native VideoShield Hunyuan I2V integration video has completed all
 seven actual MP4 conditions. `results/videoshield_seven_conditions_verified.json`
 records independently checked videos, native-state/extraction receipts, public

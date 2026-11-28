@@ -1,0 +1,39 @@
+{
+  "video_id": "paper-291",
+  "family": "hunyuan",
+  "mode": "i2v",
+  "method": "videomark",
+  "registered_candidates": 400,
+  "closest_candidates_for_all_ones": 1,
+  "source_sha256": "49a00eb06db360f2e3a706cfb3a1ccf9388da9993972c1cfb67699185be2b236",
+  "conditions": {
+    "clean": {
+      "ones": 243,
+      "matches_neutral_vote_prediction": false
+    },
+    "noise": {
+      "ones": 259,
+      "matches_neutral_vote_prediction": false
+    },
+    "compression": {
+      "ones": 289,
+      "matches_neutral_vote_prediction": true
+    },
+    "blur": {
+      "ones": 261,
+      "matches_neutral_vote_prediction": false
+    },
+    "drop": {
+      "ones": 289,
+      "matches_neutral_vote_prediction": true
+    },
+    "insert": {
+      "ones": 289,
+      "matches_neutral_vote_prediction": true
+    },
+    "clip": {
+      "ones": 289,
+      "matches_neutral_vote_prediction": true
+    }
+  }
+}
