@@ -1350,7 +1350,7 @@ python tools/matched_component_table.py --table4 \
   --archived-reread results/hunyuan_i2v_archived_reader_four.json
 ```
 
-The table reports bit accuracies, underlying counts and paired writer fidelity.
+The table reports bit accuracies, underlying counts, videos with complete 512-bit recovery, and paired writer fidelity.
 On random deletion, full LAST recovered 5,188/7,168 bits, the fixed-target
 writer 5,024, the reader without cross-group consistency 3,540, fixed-stride
 windows 4,696 and received-order grouping 3,781. The calibrated energy reader

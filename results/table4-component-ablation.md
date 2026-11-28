@@ -24,6 +24,16 @@ Correct information bits out of 7,168 per cell.
 | w/o SWS | 6909 | 6255 | 5906 | 6401 | 4696 | 5164 | 6122 |
 | w/o CCTA | 7168 | 6942 | 6740 | 7117 | 3781 | 3872 | 4821 |
 
+Videos with all 512 information bits correct, out of 14 per cell.
+
+| Variant | clean | noise | compression | blur | drop | insert | clip |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| LAST | 14 | 4 | 2 | 10 | 0 | 1 | 4 |
+| w/o MM | 14 | 5 | 2 | 8 | 0 | 1 | 2 |
+| w/o CGC | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| w/o SWS | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| w/o CCTA | 14 | 4 | 2 | 10 | 0 | 0 | 0 |
+
 | Writer | Mean PSNR (dB) | Mean SSIM |
 |---|---:|---:|
 | minimum-margin | 33.796 | 0.95116 |

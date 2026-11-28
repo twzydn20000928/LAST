@@ -139,12 +139,23 @@ if __name__ == "__main__":
     for v in variants:
         cells = [format(counts[v][c] / denominator, precision) for c in CONDITIONS]
         print("| " + (labels[v] if args.table4 else v) + " | " + " | ".join(cells) + " |")
+    per_video = {}
+    if args.table4 or args.paired_condition:
+        for writer in writers:
+            if writer["video_id"] in ids:
+                _, _, per_video[writer["video_id"]] = compare(reader, [writer], plan)
     if args.table4:
         print(f"\nCorrect information bits out of {denominator:,} per cell.\n")
         print("| Variant | " + " | ".join(CONDITIONS) + " |")
         print("|---" + "|---:" * len(CONDITIONS) + "|")
         for variant, label in labels.items():
             cells = [str(counts[variant][condition]) for condition in CONDITIONS]
+            print("| " + " | ".join([label, *cells]) + " |")
+        print(f"\nVideos with all 512 information bits correct, out of {len(ids)} per cell.\n")
+        print("| Variant | " + " | ".join(CONDITIONS) + " |")
+        print("|---" + "|---:" * len(CONDITIONS) + "|")
+        for variant, label in labels.items():
+            cells = [str(sum(one[variant][c] == 512 for one in per_video.values())) for c in CONDITIONS]
             print("| " + " | ".join([label, *cells]) + " |")
     print("\n| Writer | Mean PSNR (dB) | Mean SSIM |\n|---|---:|---:|")
     for variant in ("minimum-margin", "fixed-target"):
@@ -160,7 +171,7 @@ if __name__ == "__main__":
         print("|---|---:|---:|---:|")
         for writer in writers:
             if writer["video_id"] in ids:
-                _, _, single = compare(reader, [writer], plan)
+                single = per_video[writer["video_id"]]
                 for variant in gains:
                     gains[variant].append(single["full"][condition] - single[variant][condition])
                 margin = writer["variants"]["minimum-margin"]
