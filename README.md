@@ -98,6 +98,13 @@ differed at position 137 (zero-based, most significant bit first); both failed
 to recover the complete message. [CPU comparison](results/public_sailboat_cpu_drop.json)
 
 
+For an equal-length comparison, select `--condition clip` together with
+`--condition drop`. Both edits retain 35 frames. With map seed 0, the contiguous
+deletion removes original frames 23 through 52 (zero-based) and leaves eight of
+the original 16 four-frame groups intact. The scattered deletion leaves two.
+On this sailboat the CPU reader recovered 512/512 bits after contiguous deletion
+in 18.3 minutes and 472/512 after scattered deletion. [CPU clip result](results/public_sailboat_cpu_clip.json)
+
 You can score a saved prediction later on CPU, even if the original payload
 was unavailable during extraction. For the deletion example above:
 
