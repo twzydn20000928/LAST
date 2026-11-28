@@ -67,6 +67,21 @@ python -m last.stress --video /private/run/marked.mp4 --video-id paper-000 \
   --output /private/registered-stress/paper-000/natural30/map0
 ```
 
+### Prepare your own donor clip
+
+For a personal demonstration, select a different unmarked clip at least four
+seconds long. To use a landscape or portrait recording, the command below
+preserves its aspect ratio, crops a square from the center and retains at
+most 65 frames at 8 fps. Supply the resulting `donor.mp4` to
+`--donor-reference`. For the paper cohort use the registered donor assignment above.
+
+```bash
+ffmpeg="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')"
+"$ffmpeg" -nostdin -n -loglevel error -i /path/to/unmarked-recording.mp4 \
+  -map 0:v:0 -an -vf 'fps=8,scale=512:512:force_original_aspect_ratio=increase,crop=512:512,setsar=1' \
+  -frames:v 65 -threads 2 -c:v libx264 -crf 18 -pix_fmt yuv420p donor.mp4
+```
+
 For your own 65-frame marked MP4, you can supply a second, unmarked clip
 directly. It must have the same resolution and contain at least 30 frames.
 Choose a fresh output directory and pass the resulting MP4 to the blind reader:
