@@ -500,12 +500,12 @@ uses the same marked videos after 30 randomly selected frames were removed.
 
 | Pipeline | Paired videos | Mean PSNR (dB) | Mean SSIM | Correct bits after deletion (LAST / LFG) | Exact messages (LAST / LFG) |
 |---|---:|---:|---:|---:|---:|
-| Hunyuan I2V | 50 | 32.23 / 23.23 | 0.9357 / 0.7336 | 19,871 / 16,777 of 25,600 each | 1 / 0 |
+| Hunyuan I2V | 55 | 32.27 / 23.27 | 0.9363 / 0.7361 | 21,778 / 18,470 of 28,160 each | 1 / 0 |
 | Hunyuan T2V | 16 | 31.85 / 22.51 | 0.9364 / 0.7322 | 6,288 / 5,297 of 8,192 each | 0 / 0 |
 | Wan-2.2 I2V | 15 | 30.53 / 23.76 | 0.9401 / 0.8217 | 5,076 / 5,016 of 7,680 each | 0 / 0 |
 | Wan-2.2 T2V | 15 | 31.51 / 25.11 | 0.9477 / 0.8387 | 5,544 / 5,015 of 7,680 each | 0 / 0 |
 
-Across methods, the unmarked reference files matched byte for byte in 3/50,
+Across methods, the unmarked reference files matched byte for byte in 3/55,
 0/16, 15/15 and 15/15 cases respectively. The Hunyuan distortion values use
 method-specific references. These pixel-based measures describe fidelity to
 those references. For the official perceptual dimensions see [Quality](QUALITY.md).
@@ -515,8 +515,8 @@ rescored both marked outputs against the same reference, first using LAST's
 reference and then LFG's. Across 55 Hunyuan I2V pairs ([48 pairs](../results/hunyuan_i2v_shared_reference_psnr48.json), [paper-047](../results/hunyuan_i2v_shared_reference_psnr_047.json), [paper-048](../results/hunyuan_i2v_shared_reference_psnr_048.json) and [paper-049 through paper-053](../results/hunyuan_i2v_shared_reference_psnr_049_053.json)),
 the mean PSNRs for LAST / LFG were 32.272 / 23.266 dB using
 LAST's reference and 32.271 / 23.266 dB using LFG's. In
-[15 Hunyuan T2V pairs](../results/hunyuan_t2v_shared_reference_psnr15.json),
-both choices gave 31.823 / 22.492 dB to three decimals. LAST had higher
+16 Hunyuan T2V pairs ([first 15](../results/hunyuan_t2v_shared_reference_psnr15.json), [paper-015](../results/hunyuan_t2v_shared_reference_psnr_015.json)),
+both choices gave 31.852 / 22.512 dB to three decimals. LAST had higher
 PSNR on every case under either choice. Across individual marked videos,
 switching reference changed PSNR by at most 0.045 dB (I2V) and 0.006 dB
 (T2V). To repeat this check on the original MP4s, run
