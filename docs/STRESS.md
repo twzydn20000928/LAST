@@ -534,3 +534,26 @@ python -m last.check_video --video examples/public_demo/sailboat.mp4 --video-id 
   --message "$LAST_DEMO_DIR/message.bin" --condition drop30 --condition drop30_crf28 \
   --map-seed 0 --demo-codec-threads --device cpu --progress --output "$LAST_DEMO_DIR/compression-pair"
 ```
+
+### Two ways of inserting 30 frames
+
+Both edits turn 65 frames into 95. In the primary `insert` condition, 30
+uniform RGB noise frames occupy randomly sampled slots. In `natural30`, all
+30 frames come from one continuous unmarked donor clip and enter at one cut.
+For example, a cut between original frames 2 and 3 splits the group containing
+frames 1–4, while the group containing frames 5–8 stays intact.
+
+| Seed-zero edit on the same 64 Hunyuan I2V LAST videos | Correct information bits | Entire 512-bit message correct | Original four-frame groups still contiguous (out of 16) |
+|---|---:|---:|---:|
+| Scattered noise insertion | 28,065/32,768 (85.65%) | 7/64 | 1–10 observed, median 5 |
+| Continuous donor insertion | 32,768/32,768 (100%) | 64/64 | 15–16 by construction |
+
+To verify the counts on CPU, match the `source_sha256` in each of the 64
+[stress records](../results/) to the clean `video_sha256` for the same video
+in the [primary observations](../results/hunyuan_i2v_last_first100_robustness.json).
+Sum the primary `insert` counts and the stress `natural30` counts with seed 0.
+For the scattered edit, use [attack_map](../src/last/temporal.py) to count
+original groups (1–4, 5–8, …, 61–64) whose members remain consecutive.
+This count measures what survives the edit before extraction. Both frame
+content and placement differ between these protocols, so this comparison
+cannot isolate the effect of either factor.
