@@ -57,6 +57,18 @@ The demo flag fixes the H.264 encoder thread counts used to produce the
 recorded MP4s. With automatic settings, the output bytes can depend on the
 number of CPU cores available.
 
+To compare LAST with the repository's LFG-WM adaptation on one case, run
+`last.check_video` separately on each method's own marked MP4 and key. Use
+`--method last` for LAST (the default) and `--method lfg` for the LFG video.
+Keep the video ID, map seed and condition flags identical, and write each
+summary to a separate directory. Supply each original payload only for scoring.
+The LFG option uses the received-order reader for the native LFG carrier.
+On Wan-2.2 I2V paper-000, the CPU command rebuilt the archived random-deletion
+MP4 byte for byte and recovered 334/512 bits in 5.3 minutes. LAST recovered
+255/512 under the same deletion map on its own marked video. Both messages
+had errors. [LFG replay](results/wan22_i2v_lfg_cpu_drop.json) · [LAST replay](results/wan22_i2v_cpu_deletions.json)
+The LFG-C ablation has its own [controlled reader workflow](docs/ABLATIONS.md#shared-fusion-per-case-workflow).
+
 For all seven conditions, omit both `--condition` flags and choose a fresh
 output directory. Compare your `summary.json` with the [verified demo results](results/public_sailboat_attacks.json).
 Open `summary.md` in the output directory to see received frames, correct bits, bit accuracy and whole-message recovery for each requested condition. Without `--message`, the table shows the BCH decoding outcome alongside the unscored prediction. Successful decoding means the decoder found a codeword. Comparing it with the original payload establishes exact recovery.

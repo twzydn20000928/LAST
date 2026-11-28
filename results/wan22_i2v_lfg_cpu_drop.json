@@ -1,0 +1,22 @@
+{
+  "video_id": "paper-000",
+  "family": "wan22",
+  "mode": "i2v",
+  "method": "lfg",
+  "device": "cpu",
+  "condition": "drop",
+  "map_seed": 0,
+  "received_frames": 35,
+  "cpu_correct_bits": 334,
+  "archived_correct_bits": 334,
+  "total_bits": 512,
+  "exact_message": false,
+  "bch_success": false,
+  "route": "lfg_received_order",
+  "seconds": 319.63998770713806,
+  "source_sha256": "0fa2c19b407e454f0e8160509d295635c6e5841bf2126987d8eb311bfe755991",
+  "received_sha256": "62202189f243a088004efc420a85b8ca82b641465a88abfaa66ea9d3caf9b4f3",
+  "archived_attack_receipt_sha256": "5b7986191727a127555299d792508dfde1392ab23361d006cc60999e839acab4",
+  "prediction_receipt_sha256": "3d3fdafe02f145628e881fe86695534627b5ac2036dd9981c1bad7d8e67433de",
+  "scope": "Standalone four-thread CPU replay on the archived LFG adaptation video; the rebuilt received MP4 is byte-identical. Archived comparison is by correct-bit count."
+}

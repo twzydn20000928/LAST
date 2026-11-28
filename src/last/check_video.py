@@ -24,6 +24,8 @@ def render_attack_table(summary):
         "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message | BCH decoding | Files |",
         "|---|---|---:|---:|---:|---|---|---|",
     ]
+    if "method" in summary:
+        lines[:0] = [f"Watermark reader: {summary['method'].upper()}", ""]
     for condition in summary["requested"]:
         row = summary["results"].get(condition, {})
         status = row.get("status", "pending")
@@ -62,6 +64,8 @@ def main():
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--key", type=Path, required=True)
     parser.add_argument("--message", type=Path, help="Optional original 64 bytes for scoring after blind extraction")
+    parser.add_argument("--method", choices=["last", "lfg"],
+                        help="Watermark reader (default LAST, or the previous reader on retry)")
     parser.add_argument("--family", choices=["hunyuan", "wan22"], required=True)
     parser.add_argument("--progress", action="store_true", help="Report candidate windows on stderr")
     parser.add_argument("--device", choices=["cuda", "cpu"], help="Extraction device (defaults to the previous device on retry, otherwise cuda)")
@@ -104,6 +108,10 @@ def main():
             parser.error("Retry requires the same scoring message or the same unscored mode")
         if args.map_seed is not None and args.map_seed != previous["map_seed"]:
             parser.error("Retry must use the previous map seed")
+        previous_method = previous.get("method", "last")
+        if args.method is not None and args.method != previous_method:
+            parser.error("Retry requires the original watermark reader")
+        args.method = previous_method
         if args.device is None:
             args.device = previous.get("device")
         if args.memory_fraction is None:
@@ -123,6 +131,8 @@ def main():
         if "natural30" in previous["requested"] and "natural30" not in conditions:
             # The completed insertion stays in the original directory.
             args.donor_reference = None
+    if args.method is None:
+        args.method = "last"
     if args.device is None:
         args.device = "cuda"
     if args.map_seed is None:
@@ -140,7 +150,7 @@ def main():
         parser.error("--memory-fraction must be greater than 0 and at most 1")
     os.umask(0o077)
     args.output.mkdir(parents=True, exist_ok=False)
-    summary = dict(video_id=args.video_id, family=args.family, device=args.device, memory_fraction=args.memory_fraction,
+    summary = dict(video_id=args.video_id, method=args.method, family=args.family, device=args.device, memory_fraction=args.memory_fraction,
                    demo_codec_threads=args.demo_codec_threads, map_seed=args.map_seed,
                    source_sha256=source_hash, retry_key_tag=retry_tag, scoring_payload_tag=scoring_tag,
                    requested=conditions, results={})
@@ -166,7 +176,7 @@ def main():
             if condition != "clean":
                 row["received_video"] = received.relative_to(args.output).as_posix()
             prediction = args.output / (condition + "-prediction.json")
-            run_module("extract", "--video", received, "--key", args.key, "--family", args.family,
+            run_module("extract", "--method", args.method, "--video", received, "--key", args.key, "--family", args.family,
                        "--model-dir", args.model_dir, "--device", args.device, "--output", prediction,
                        "--memory-fraction", args.memory_fraction, *(["--progress"] if args.progress else []))
             receipt = json.loads(prediction.read_bytes())
