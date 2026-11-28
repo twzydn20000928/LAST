@@ -17,10 +17,12 @@ def main():
     p.add_argument('--uniform-profile',action='store_true',help='Supplement control: all sixteen message groups use mu; main default remains non-uniform')
     p.add_argument('--save-endpoint',action='store_true',help='Keep the private normalized endpoint for separate CUDA-event embedding timing')
     p.add_argument('--marked-only', action='store_true', help='For LAST applications, skip decoding and exporting the unmarked reference')
+    p.add_argument('--write-only', action='store_true', help='Return after exporting LAST video files; skip the internal clean extraction')
     p.add_argument('--lfg-alpha',type=float,default=.15)
     p.add_argument('--lfg-final-steps',type=int,choices=[5,10,20],default=10)
     a=p.parse_args()
     if a.marked_only and a.method != 'last':p.error('--marked-only applies only to LAST')
+    if a.write_only and a.method != 'last':p.error('--write-only applies only to LAST')
     if not np.isfinite(a.mu) or a.mu<0:p.error('--mu must be finite and nonnegative')
     if a.method!='last' and (a.mu!=.5 or a.fixed_target or a.uniform_profile):p.error('Margin options apply only to LAST')
     if a.save_endpoint and a.method!='last':p.error('--save-endpoint applies only to LAST')
@@ -28,8 +30,10 @@ def main():
     if a.method not in ('lfg','lfg-c') and (a.lfg_alpha!=.15 or a.lfg_final_steps!=10):p.error('LFG options apply only to LFG')
     if bool(a.key)!=bool(a.message):p.error('--key and --message must be supplied together')
     os.umask(0o077);a.output.mkdir(parents=True,exist_ok=True);out=a.output/'receipt.json'
-    if out.exists() and json.loads(out.read_text()).get('status')=='completed':
+    if out.exists() and json.loads(out.read_text()).get('status') in ('completed', 'generated'):
         prior=json.loads(out.read_text())
+        if prior['status'] == 'generated' and not a.write_only:
+            raise ValueError('This run has no clean prediction; use last.extract on marked.mp4 or choose a new output directory')
         if prior.get('marked_only', False) != a.marked_only:
             raise ValueError('Output was created with a different reference setting; use a new directory')
         if a.save_endpoint and (not (a.output/'endpoint.pt').is_file() or prior.get('endpoint_sha256')!=hashlib.sha256((a.output/'endpoint.pt').read_bytes()).hexdigest()):raise ValueError('Completed run has no verified saved endpoint; use a new output directory')
@@ -146,7 +150,15 @@ def main():
                 pixels=pipe.vae.decode(denorm(latent).float(),return_dict=False)[0];frames=pipe.video_processor.postprocess_video(pixels,output_type='pil')[0]
                 command=export_mp4(frames,a.output/f'{label}.mp4');r[label+'_codec_command']=command
                 del pixels,frames
-            del outputs,latent,z,marked;torch.cuda.empty_cache();r['status']='reading';save()
+            del outputs,latent,z,marked;torch.cuda.empty_cache()
+            if not a.marked_only:
+                r['reference_sha256'] = hashlib.sha256((a.output / 'reference.mp4').read_bytes()).hexdigest()
+            r['marked_sha256'] = hashlib.sha256((a.output / 'marked.mp4').read_bytes()).hexdigest()
+            if a.write_only:
+                r['status'] = 'generated'
+                save()
+                return
+            r['status']='reading';save()
             frames=load_mp4(a.output/'marked.mp4')
             if a.method=='lfg':
                 from .lfg import scores,align_received_frames
@@ -162,9 +174,7 @@ def main():
                 soft,meta=align(torch.stack(features) if features else torch.empty(0,1776),nodes,codes)
             predicted,dec=codec.decode(soft.cpu().numpy());np.save(a.output/'prediction.npy',predicted)
             r['rows']=[{'condition':'clean','correct_bits':int((predicted==bits).sum()),'total_bits':512,'exact_message':bool(np.array_equal(predicted,bits)),**dec,**meta}]
-            if not a.marked_only:
-                r['reference_sha256'] = hashlib.sha256((a.output / 'reference.mp4').read_bytes()).hexdigest()
-            r['marked_sha256']=hashlib.sha256((a.output/'marked.mp4').read_bytes()).hexdigest();r['status']='completed';save()
+            r['status']='completed';save()
     except BaseException:r.update(status='failed',error=traceback.format_exc());save();raise
 
 if __name__=='__main__':main()

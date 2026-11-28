@@ -34,7 +34,7 @@ def main():
     if a.run is not None:
         receipt_path = a.run / 'receipt.json'
         receipt = json.loads(receipt_path.read_bytes())
-        if receipt.get('status') != 'completed' or not all(receipt.get(k + '_sha256') for k in paths):
+        if receipt.get('status') not in ('completed', 'generated') or not all(receipt.get(k + '_sha256') for k in paths):
             p.error('Expected a completed run with reference and marked MP4 fingerprints')
         if a.output.exists() or a.output.is_symlink():
             p.error('Choose a new output file for the verified run')

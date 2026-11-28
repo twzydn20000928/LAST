@@ -7,6 +7,25 @@ import pytest
 from last import smoke
 
 
+def test_writer_only_receipt_does_not_satisfy_clean_evaluation(tmp_path, monkeypatch):
+    case = tmp_path / "case.json"
+    case.write_text('{"prompt":"Example"}')
+    video = tmp_path / "marked.mp4"
+    video.write_bytes(b"marked")
+    receipt = dict(status="generated", marked_only=True, rows=[], family="hunyuan", mode="t2v",
+                   case_sha256=hashlib.sha256(case.read_bytes()).hexdigest(),
+                   marked_sha256=hashlib.sha256(video.read_bytes()).hexdigest())
+    (tmp_path / "receipt.json").write_text(json.dumps(receipt))
+    args = ["last.smoke", "--case", str(case), "--output", str(tmp_path), "--family", "hunyuan",
+            "--mode", "t2v", "--model-dir", str(tmp_path), "--marked-only"]
+    monkeypatch.setattr(sys, "argv", args + ["--write-only"])
+    smoke.main()
+    assert not (tmp_path / "prediction.npy").exists()
+    monkeypatch.setattr(sys, "argv", args)
+    with pytest.raises(ValueError, match="no clean prediction"):
+        smoke.main()
+
+
 def test_completed_image_run_detects_same_path_new_contents(tmp_path, monkeypatch):
     image = tmp_path / "condition.png"
     image.write_bytes(b"original conditioning bytes")

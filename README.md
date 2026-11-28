@@ -251,10 +251,12 @@ Run the following commands after replacing the paths with your own:
 python -m last.smoke --family hunyuan --mode i2v --model-dir /path/to/checkpoint \
   --case "$LAST_EXAMPLE_DIR/case.json" --key "$LAST_EXAMPLE_DIR/secret.key" \
   --message "$LAST_EXAMPLE_DIR/message.bin" --output "$LAST_EXAMPLE_DIR/run" \
-  --memory-gib 12 --offload sequential --marked-only
+  --memory-gib 12 --offload sequential --marked-only --write-only
 ```
 
-The distributable video is `$LAST_EXAMPLE_DIR/run/marked.mp4`. On the receiving
+The distributable video is `$LAST_EXAMPLE_DIR/run/marked.mp4`. With `--write-only`,
+the sender stops after video export and records `generated` in the receipt.
+Omit this flag to measure clean recovery on the sender. On the receiving
 machine, set `RECEIVED_MP4` to the saved or transferred video and `LAST_KEY` to
 the matching key. The receiver needs the matching VAE and a new output
 directory. The following commands read the video and recover the text:

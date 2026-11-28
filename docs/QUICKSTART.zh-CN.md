@@ -79,7 +79,7 @@ mine="$HOME/last-my-video"
 python -m last.models --name hunyuan_t2v --directory "$model" --download --verify-manifest configs/checkpoint_files.json
 python -m last.cli prepare-video --output "$mine" --prompt "A yellow kayak moves across a quiet lake" --seed 42 --text "我的第一段视频"
 python -m last.smoke --family hunyuan --mode t2v --model-dir "$model" --case "$mine/case.json" \
-  --key "$mine/secret.key" --message "$mine/message.bin" --output "$mine/run" --memory-gib 8 --offload sequential --marked-only
+  --key "$mine/secret.key" --message "$mine/message.bin" --output "$mine/run" --memory-gib 8 --offload sequential --marked-only --write-only
 python -m last.extract --family hunyuan --model-dir "$model" --video "$mine/run/marked.mp4" \
   --key "$mine/secret.key" --output "$mine/prediction.json"
 python -m last.score_message --message "$mine/message.bin" --prediction "$mine/prediction.json"

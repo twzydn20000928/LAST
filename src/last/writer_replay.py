@@ -15,7 +15,7 @@ def digest(path):
 
 def validate_source(run):
     r = json.loads((run / 'receipt.json').read_text())
-    if r.get('status') != 'completed' or r.get('method') != 'last':
+    if r.get('status') not in ('completed', 'generated') or r.get('method') != 'last':
         raise ValueError('Require a completed LAST endpoint generation')
     for name, field in [('endpoint.pt', 'endpoint_sha256'), ('codes.pt', 'codebook_sha256'),
                         ('marked.mp4', 'marked_sha256')]:
