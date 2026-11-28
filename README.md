@@ -138,7 +138,9 @@ python -m last.score_message --message "$LAST_DEMO_DIR/message.bin" \
 To score every saved prediction from one run after receiving the original payload,
 use the same command with `--summary`. Keep the prediction files beside the
 summary. This CPU command verifies each prediction's recorded MP4 digest and
-frame count, then prints scores for the completed edits:
+frame count, then prints scores for the completed edits. New summaries also
+record the prediction file's SHA-256 so that mixing two reads of the same
+video is detected before scoring.
 
 ```bash
 python -m last.score_message --message "$LAST_DEMO_DIR/message.bin" \

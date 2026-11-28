@@ -1,5 +1,6 @@
 """Evaluate primary and supplementary attacks on a standalone marked MP4 without a generation run."""
 import argparse
+import hashlib
 import hmac
 import json
 import os
@@ -186,9 +187,10 @@ def main():
             run_module("extract", "--method", args.method, "--video", received, "--key", args.key, "--family", args.family,
                        "--model-dir", args.model_dir, "--device", args.device, "--output", prediction,
                        "--memory-fraction", args.memory_fraction, *(["--progress"] if args.progress else []))
-            receipt = json.loads(prediction.read_bytes())
+            raw_prediction = prediction.read_bytes()
+            receipt = json.loads(raw_prediction)
             row.update(frames=receipt["frames"], received_sha256=receipt["video_sha256"],
-                       prediction=prediction.name)
+                       prediction=prediction.name, prediction_sha256=hashlib.sha256(raw_prediction).hexdigest())
             if "bch_success" in receipt:
                 row["bch_success"] = receipt["bch_success"]
             if args.message is not None:

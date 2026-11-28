@@ -1,5 +1,6 @@
 """Score a blind LAST prediction against a known 512-bit message on CPU."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -46,7 +47,10 @@ def score_summary(path, expected, show_errors, padded_text=False):
         name = row.get("prediction", f"{condition}-prediction.json")
         if Path(name).name != name or name != f"{condition}-prediction.json":
             raise ValueError(f"Unexpected prediction filename for {condition}")
-        prediction = json.loads((path.parent / name).read_bytes())
+        raw = (path.parent / name).read_bytes()
+        if "prediction_sha256" in row and hashlib.sha256(raw).hexdigest() != row["prediction_sha256"]:
+            raise ValueError(f"Prediction file differs from the extraction saved for {condition}")
+        prediction = json.loads(raw)
         if prediction["video_sha256"] != row["received_sha256"] or prediction["frames"] != row["frames"]:
             raise ValueError(f"Prediction does not match the recorded video for {condition}")
         results[condition] = dict(status="completed", **score_prediction(expected, prediction, show_errors, padded_text))

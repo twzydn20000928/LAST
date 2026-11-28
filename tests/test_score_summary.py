@@ -1,4 +1,5 @@
 import json
+import hashlib
 
 import pytest
 
@@ -26,6 +27,7 @@ def test_rescore_matches_video_and_retains_incomplete_conditions(tmp_path, legac
     row = {"status": "completed", "frames": 35, "received_sha256": "video-A"}
     if not legacy:
         row["prediction"] = prediction.name
+        row["prediction_sha256"] = hashlib.sha256(prediction.read_bytes()).hexdigest()
     failed = {"status": "failed", "stage": "last.extract", "exit_code": 1}
     summary = {"video_id": "demo", "requested": ["drop", "clip", "blur"],
                "results": {"drop": row, "clip": failed}}
@@ -36,6 +38,14 @@ def test_rescore_matches_video_and_retains_incomplete_conditions(tmp_path, legac
     assert results["drop"]["wrong_bit_positions"] == [0]
     assert results["clip"] == failed
     assert results["blur"] == {"status": "pending"}
+    if not legacy:
+        original = prediction.read_bytes()
+        changed = json.loads(original)
+        changed["message_hex"] = bytes(64).hex()
+        prediction.write_text(json.dumps(changed))
+        with pytest.raises(ValueError, match="Prediction file differs"):
+            score_summary(path, bytes(64), False)
+        prediction.write_bytes(original)
     row["received_sha256"] = "video-B"
     path.write_text(json.dumps(summary))
     with pytest.raises(ValueError, match="does not match"):
