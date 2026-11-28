@@ -777,3 +777,16 @@ Each number counts correct information bits out of 512 on the same manifest case
 The SIGMark clip and VideoMark insertion attempts exhausted GPU memory during extraction. Both traces reported 18.31 MiB free on the shared L40. Neither produced a payload, so each contributes zero evaluated bits. The [attempt records](../results/paper291_native_temporal_oom.json) identify the received MP4 and both receipts for each run.
 
 VideoMark blur on paper-291 completed on the original blurred MP4 after an out-of-memory failure. The audit links the retry to the failed receipt by SHA256. Both attempts count as one video.
+
+To rebuild the VideoMark column from private run files, point `BLUR_RETRY`
+at the directory containing the completed `blur.json`. The acquisition
+directory still holds the original failed receipt, so scanning it alone gives
+five scored conditions. The following CPU recount includes all six archived
+predictions and verifies the link between the failed and successful attempts:
+
+```bash
+python tools/audit_videomark_prefix.py --root "$PRIMARY_RUNS" \
+  --manifest configs/primary_manifest.json --plan "$NATIVE_PLAN" \
+  --method videomark --family hunyuan --mode i2v --start-index 291 --count 1 \
+  --allow-incomplete --retry paper-291 blur "$BLUR_RETRY" --output videomark-paper291.json
+```
