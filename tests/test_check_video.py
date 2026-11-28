@@ -65,6 +65,8 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
     assert f"[MP4]({row['received_video']})" in table
     assert f"[prediction]({row['prediction']})" in table
     assert f"Watermark reader: {summary['method'].upper()}" in table
+    assert row["elapsed_seconds"] >= 0
+    assert f"| {row['elapsed_seconds']:.2f} |" in table
     expected_bch = condition == "natural30"
     assert row["bch_success"] is expected_bch
     assert ("| succeeded | [MP4]" if expected_bch else "| failed | [MP4]") in table

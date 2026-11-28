@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from .models import file_hash
@@ -21,8 +22,8 @@ def run_module(module, *args, capture=False):
 
 def render_attack_table(summary):
     lines = [
-        "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message | BCH decoding | Files |",
-        "|---|---|---:|---:|---:|---|---|---|",
+        "| Condition | Status | Received frames | Correct bits | Bit accuracy | Exact message | BCH decoding | Files | Elapsed (s) |",
+        "|---|---|---:|---:|---:|---|---|---|---:|",
     ]
     if "method" in summary:
         lines[:0] = [f"Watermark reader: {summary['method'].upper()}", ""]
@@ -46,7 +47,8 @@ def render_attack_table(summary):
             files.append("input MP4")
         if row.get("prediction"):
             files.append(f"[prediction]({row['prediction']})")
-        lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {decoding} | {', '.join(files) or '—'} |")
+        elapsed = f"{row['elapsed_seconds']:.2f}" if "elapsed_seconds" in row else "—"
+        lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {decoding} | {', '.join(files) or '—'} | {elapsed} |")
     return "\n".join(lines) + "\n"
 
 
@@ -159,6 +161,7 @@ def main():
     save_progress(args.output, summary)
     for condition in conditions:
         row = summary["results"][condition] = {}
+        started = time.perf_counter()
         try:
             received = args.video
             if condition in STRESS_CONDITIONS:
@@ -191,6 +194,7 @@ def main():
             row["status"] = "completed"
         except subprocess.CalledProcessError as exc:
             row.update(status="failed", stage=exc.cmd[2], exit_code=exc.returncode)
+        row["elapsed_seconds"] = time.perf_counter() - started
         save_progress(args.output, summary)
         print(condition, json.dumps(row), flush=True)
     if any(row["status"] == "failed" for row in summary["results"].values()):

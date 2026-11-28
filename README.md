@@ -73,6 +73,8 @@ For all seven conditions, omit both `--condition` flags and choose a fresh
 output directory. Compare your `summary.json` with the [verified demo results](results/public_sailboat_attacks.json).
 Open `summary.md` in the output directory to see received frames, correct bits, bit accuracy and whole-message recovery for each requested condition. Without `--message`, the table shows the BCH decoding outcome alongside the unscored prediction. Successful decoding means the decoder found a codeword. Comparing it with the original payload establishes exact recovery.
 
+Elapsed seconds cover creation of the attacked clip (when requested), loading the reader, extraction and optional scoring on your machine. The clean condition reads the input directly. Formal efficiency comparisons use the separate timing protocol.
+
 | Condition | Received frames | Correct bits out of 512 |
 |---|---:|---:|
 | `clean` | 65 | 512 |
