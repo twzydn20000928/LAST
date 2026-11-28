@@ -508,6 +508,25 @@ the final diffusion latent. ELMC changes only coefficients that do not meet the
 required signed margin along keyed orthogonal directions. Each temporal group
 has its own codebook. The frozen VAE decodes the latent into the released video.
 
+**Add LAST to an existing generator.** The [Python example](examples/endpoint_writer.py)
+accepts the normalized diffusion endpoint, a private 32-byte key and a 64-byte
+message. At the end of denoising, before your pipeline rescales the endpoint
+for the VAE, call the following from a repository checkout:
+
+```python
+from examples.endpoint_writer import mark_endpoint
+
+marked = mark_endpoint(endpoint, key, message)
+```
+
+Pass `marked` through the same latent rescaling, VAE decode and MP4 export
+that your pipeline normally applies to `endpoint`. The paper configuration
+expects `[batch, channels, latent time, height, width] = [1, 16, 17, 64, 64]`
+for one 65-frame, 512 × 512 video. Hunyuan and Wan use different VAE rescaling
+rules. The [generation runner](src/last/smoke.py) shows both. On the archived
+Hunyuan I2V endpoint for paper-003 the example reproduced the marked tensor
+element for element using the original message and a regenerated codebook.
+
 At extraction, candidate short windows are encoded directly by the frozen VAE.
 CCTA combines keyed responses with temporal and cross-group message consistency,
 then fuses evidence for BCH decoding. It does not run diffusion inversion or
