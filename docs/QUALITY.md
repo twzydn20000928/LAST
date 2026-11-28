@@ -621,7 +621,7 @@ python tools/export_quality_dimension.py --manifest configs/primary_manifest.jso
 
 This command verifies the pipeline, manifest, sample IDs, seed grouping and video bytes, then recounts applicability and the mean from the existing scores. For the published VideoMark camera run it returns 20 matched videos, 20 valid units and a mean of 0.20. Scorer and question provenance remain attached to the original scoring receipt.
 
-For Hunyuan I2V LAST, the [official Dynamic Spatial Relationship score](../results/hunyuan_i2v_quality_units/spatial_relationship_all20_last.json) is 0.25 over all 20 assigned clips. The MP4 hashes match the primary fidelity records. The [updated LAST summary](../results/hunyuan_i2v_quality_six_dimensions_last.json) covers six of 18 dimensions; the paired reference score for this dimension is pending.
+For Hunyuan I2V Dynamic Spatial Relationship, the [LAST scoring units](../results/hunyuan_i2v_quality_units/spatial_relationship_all20_last.json) and [unmarked reference units](../results/hunyuan_i2v_quality_units/spatial_relationship_all20_reference.json) agree on all 20 clips. Both means are 0.25. The video fingerprints match the primary fidelity records.
 
 ### Per-unit LAST and reference comparisons
 
@@ -641,18 +641,26 @@ the per-video means are 31.66 dB / 0.9382 for LAST and 22.68 dB / 0.7405
 for LFG. Each method is compared with its own reference. Three of the
 22 pairs have identical reference MP4 fingerprints across methods.
 
-For Hunyuan I2V Complex Landscape the two means agree. Among the 20
-matched videos, LAST scored higher on three, lower on three and equally
-on fourteen. Composition gave equal scores on all 20 videos. Diversity
-uses one scoring unit per prompt. LAST scored lower on each of three
-prompts, with a mean paired difference of −0.00939 across those prompts.
+The Hunyuan I2V subset has official scores on six of 18 dimensions. Diversity
+uses one scoring unit per prompt (20 videos each). The other five dimensions
+use one scoring unit per video.
+
+| Official dimension | LAST mean | Unmarked mean | Units where LAST scored higher / equal / lower |
+|---|---:|---:|---:|
+| Camera Motion | 0.25 | 0.35 | 0 / 18 / 2 |
+| Composition | 0.55 | 0.55 | 0 / 20 / 0 |
+| Diversity | 0.24548 | 0.25486 | 0 / 0 / 3 |
+| Complex Landscape | 0.13 | 0.13 | 3 / 14 / 3 |
+| Complex Plot | 0.08 | 0.07 | 1 / 19 / 0 |
+| Dynamic Spatial Relationship | 0.25 | 0.25 | 0 / 20 / 0 |
+
 The following command checks both MP4 fingerprints against the paired
 fidelity records before comparing the official scores. It excludes a
 pair from the difference if the scorer marked either unit inapplicable.
 
 ```bash
 units=results/hunyuan_i2v_quality_units
-for dim in camera_all20 composition_all20 plot_all20 landscape_all20 diversity_all60; do
+for dim in camera_all20 composition_all20 plot_all20 landscape_all20 diversity_all60 spatial_relationship_all20; do
   python tools/paired_quality_units.py --fidelity results/hunyuan_i2v_primary_fidelity_180.json \
     "$units/${dim}_last.json" "$units/${dim}_reference.json"
 done
