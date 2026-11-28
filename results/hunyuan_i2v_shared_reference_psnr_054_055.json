@@ -1,0 +1,35 @@
+{
+  "family": "hunyuan",
+  "mode": "i2v",
+  "manifest_sha256": "348a52a3d122da7d5895e99246b2cc1bd344133b770f32af3363b73249447b58",
+  "observations": [
+    {
+      "video_id": "paper-054",
+      "reference_rmse_8bit": 2.417916861090696,
+      "psnr_db_by_reference": {
+        "last": {
+          "last": 31.74818783595019,
+          "lfg": 23.176460430540644
+        },
+        "lfg": {
+          "last": 31.748295190018748,
+          "lfg": 23.177184575314307
+        }
+      }
+    },
+    {
+      "video_id": "paper-055",
+      "reference_rmse_8bit": 2.1605204548771364,
+      "psnr_db_by_reference": {
+        "last": {
+          "last": 32.12698229106244,
+          "lfg": 23.597820997171873
+        },
+        "lfg": {
+          "last": 32.128005129070246,
+          "lfg": 23.598225505722887
+        }
+      }
+    }
+  ]
+}
