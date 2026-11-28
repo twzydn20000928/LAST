@@ -24,6 +24,7 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
         (tmp_path / "donor.mp4").write_bytes(b"original donor")
         argv.extend(["--donor-reference", str(tmp_path / "donor.mp4")])
     if scored:
+        argv.extend(["--memory-fraction", "0.8"])
         message.write_bytes(bytes(64))
         argv.extend(["--message", str(message)])
 
@@ -43,6 +44,7 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
             dest.mkdir()
             (dest / "received.mp4").write_bytes(b"edited")
         else:
+            assert args[args.index("--memory-fraction") + 1] == (0.8 if scored else 0.20)
             assert args[args.index("--device") + 1] == "cpu"
             assert Path(args[args.index("--video") + 1]).read_bytes() == b"edited"
             dest.write_text(json.dumps(dict(frames=35, video_sha256="digest", bch_success=condition == "natural30")))
@@ -141,7 +143,7 @@ def test_interruption_and_retry_preserve_completed_predictions(tmp_path, monkeyp
 
     monkeypatch.setattr(check_video, "run_module", run)
     monkeypatch.setattr(check_video.os, "umask", lambda mode: None)
-    monkeypatch.setattr(sys, "argv", base + ["--device", "cpu", "--map-seed", "2", "--demo-codec-threads",
+    monkeypatch.setattr(sys, "argv", base + ["--device", "cpu", "--memory-fraction", "0.6", "--map-seed", "2", "--demo-codec-threads",
                                              "--output", str(first), "--condition", completed, "--condition", "drop"])
     with pytest.raises(KeyboardInterrupt):
         check_video.main()
@@ -154,6 +156,7 @@ def test_interruption_and_retry_preserve_completed_predictions(tmp_path, monkeyp
     monkeypatch.setattr(sys, "argv", retry)
     check_video.main()
     assert calls == ["attack_video", "extract"]
+    assert json.loads((second / "summary.json").read_bytes())["memory_fraction"] == 0.6
     assert json.loads((second / "summary.json").read_bytes())["device"] == "cpu"
     assert json.loads((second / "summary.json").read_bytes())["requested"] == ["drop"]
     assert (first / "summary.json").read_bytes() == original_summary

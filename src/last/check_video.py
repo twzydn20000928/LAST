@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--family", choices=["hunyuan", "wan22"], required=True)
     parser.add_argument("--progress", action="store_true", help="Report candidate windows on stderr")
     parser.add_argument("--device", choices=["cuda", "cpu"], help="Extraction device (defaults to the previous device on retry, otherwise cuda)")
+    parser.add_argument("--memory-fraction", type=float,
+                        help="PyTorch CUDA allocator limit as a fraction of total GPU memory (default 0.20)")
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--video-id", required=True)
     parser.add_argument("--map-seed", type=int, choices=range(5))
@@ -104,6 +106,8 @@ def main():
             parser.error("Retry must use the previous map seed")
         if args.device is None:
             args.device = previous.get("device")
+        if args.memory_fraction is None:
+            args.memory_fraction = previous.get("memory_fraction")
         args.map_seed = previous["map_seed"]
         prior_threads = previous.get("demo_codec_threads")
         if prior_threads is False and args.demo_codec_threads:
@@ -130,9 +134,13 @@ def main():
         parser.error("natural30 requires a separate unmarked donor; source and donor MP4s are identical")
     if donor_hash and args.retry_from and previous.get("donor_sha256", donor_hash) != donor_hash:
         parser.error("Retry donor differs from the original natural30 donor")
+    if args.memory_fraction is None:
+        args.memory_fraction = 0.20
+    if not 0 < args.memory_fraction <= 1:
+        parser.error("--memory-fraction must be greater than 0 and at most 1")
     os.umask(0o077)
     args.output.mkdir(parents=True, exist_ok=False)
-    summary = dict(video_id=args.video_id, family=args.family, device=args.device,
+    summary = dict(video_id=args.video_id, family=args.family, device=args.device, memory_fraction=args.memory_fraction,
                    demo_codec_threads=args.demo_codec_threads, map_seed=args.map_seed,
                    source_sha256=source_hash, retry_key_tag=retry_tag, scoring_payload_tag=scoring_tag,
                    requested=conditions, results={})
@@ -160,7 +168,7 @@ def main():
             prediction = args.output / (condition + "-prediction.json")
             run_module("extract", "--video", received, "--key", args.key, "--family", args.family,
                        "--model-dir", args.model_dir, "--device", args.device, "--output", prediction,
-                       *(["--progress"] if args.progress else []))
+                       "--memory-fraction", args.memory_fraction, *(["--progress"] if args.progress else []))
             receipt = json.loads(prediction.read_bytes())
             row.update(frames=receipt["frames"], received_sha256=receipt["video_sha256"],
                        prediction=prediction.name)

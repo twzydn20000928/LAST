@@ -204,7 +204,7 @@ python -m last.extract --family hunyuan --model-dir /path/to/checkpoint \
   --video received.mp4 --key /private/secret.key --output /private/decoded.json
 ```
 
-Both `last.extract` and `last.evaluate` default to a PyTorch allocator limit of
+`last.extract`, `last.check_video` and `last.evaluate` default to a PyTorch allocator limit of
 20% of total GPU memory. On a dedicated GPU, add `--memory-fraction 1` to
 allow the reader to use available memory up to the device capacity.
 
