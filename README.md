@@ -25,36 +25,7 @@ PYTHONPATH=src python3 -S tools/matched_primary_methods.py --family hunyuan --mo
   --methods last lfg --first 3 --reports results/hunyuan_i2v_primary24.json
 ```
 
-### Compare the same fourteen samples across generators
-
-To compare backbones before choosing one, the following CPU-only example uses
-the same 14 frozen manifest IDs (`paper-000` through `paper-013`) in each
-pipeline. Each cell below gives **LAST / LFG correct bits**, out of 7,168 per
-method, after random deletion, noise-frame insertion, or contiguous deletion.
-Each edit affects 30 frames of a 65-frame video.
-
-| Generator | Random deletion | Insertion | Contiguous deletion |
-|---|---:|---:|---:|
-| Hunyuan I2V | 5,365 / 4,680 | 6,321 / 4,177 | 7,039 / 5,300 |
-| Hunyuan T2V | 5,421 / 4,641 | 6,501 / 4,124 | 7,006 / 5,277 |
-| Wan-2.2 I2V | 4,704 / 4,733 | 6,051 / 4,055 | 6,796 / 5,511 |
-| Wan-2.2 T2V | 5,109 / 4,679 | 6,041 / 3,899 | 6,868 / 5,436 |
-
-Both methods recovered zero complete messages under random deletion in all
-four pipelines. To see whole-message counts for every attack and reproduce the
-table from archived measurements, run:
-
-```bash
-for family in hunyuan wan22; do
-  for mode in i2v t2v; do
-    report="results/${family}_${mode}_primary14.json"
-    if [ "$family/$mode" = hunyuan/i2v ]; then report=results/hunyuan_i2v_primary24.json; fi
-    echo "$family/$mode"
-    PYTHONPATH=src python3 -S tools/matched_primary_methods.py --family "$family" --mode "$mode" \
-      --methods last lfg --first 14 --reports "$report"
-  done
-done
-```
+For a matched comparison of temporal attacks, see [four generators on the same 14 samples](docs/REPORTING.md#compare-the-same-fourteen-samples-across-generators).
 
 ### Read the sailboat demo
 
@@ -87,6 +58,12 @@ python -m last.check_video --video "$SAILBOAT_MP4" --video-id sailboat-demo-v1 -
 The demo flag fixes the H.264 encoder thread counts used to produce the
 recorded MP4s. With automatic settings, the output bytes can depend on the
 number of CPU cores available.
+
+For one CPU-only trial, replace the two condition flags with
+`--device cpu --condition clip` and use a fresh output directory. This deletes
+30 consecutive frames. On the bundled clip the archived CPU prediction
+matched all 512 bits from the remaining 35 frames. Randomly deleting the same
+number of frames (`drop`) recovered 471/512 bits in the demo results.
 
 To compare LAST with the repository's LFG-WM adaptation on one case, run
 `last.check_video` separately on each method's own marked MP4 and key. Use
