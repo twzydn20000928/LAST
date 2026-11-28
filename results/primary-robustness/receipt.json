@@ -29,7 +29,7 @@
     "results/hunyuan_i2v_sigmark_videomark_paper291.json": "b66f96a35bf2ca47f28b330c5c725da1e956734a399193016b1a528c15012787",
     "results/hunyuan_t2v_videomark_first40.json": "2bb8fcac92dfb3211ae1c034d6f62c9e1647e18728a9ab18e125f8b0d5506ad8"
   },
-  "source_sha256": "d943597b408a56db8657e1ac17605f4ddffadd25acef001116057442f3c62235",
+  "source_sha256": "a8b476181b0191ecd93e629b2a74ed617dcd00ae6ea1683b53fc89d8d3b875f6",
   "disjoint_snapshots": true,
   "scope": "Formatting only; no new measurements or comparability validation"
 }
