@@ -7,8 +7,8 @@ I2V uses an input image and prompt. T2V uses a text prompt. Drop removes 30 rand
 
 | Family | Mode | Method | clean | noise | compression | blur | drop | insert | clip |
 |---|---|---|---|---|---|---|---|---|---|
-| hunyuan | i2v | last | 100.00% [partial]; 49/400 | 99.11% [partial]; 49/400 | 97.85% [partial]; 49/400 | 99.79% [partial]; 49/400 | 77.83% [partial]; 49/400 | 85.96% [partial]; 49/400 | 98.65% [partial]; 49/400 |
-| hunyuan | i2v | lfg | 97.36% [partial]; 49/400 | 92.28% [partial]; 49/400 | 94.51% [partial]; 49/400 | 94.55% [partial]; 49/400 | 65.44% [partial]; 49/400 | 59.30% [partial]; 49/400 | 77.72% [partial]; 49/400 |
+| hunyuan | i2v | last | 100.00% [partial]; 50/400 | 99.04% [partial]; 50/400 | 97.69% [partial]; 50/400 | 99.73% [partial]; 50/400 | 77.62% [partial]; 50/400 | 85.70% [partial]; 50/400 | 98.58% [partial]; 50/400 |
+| hunyuan | i2v | lfg | 97.38% [partial]; 50/400 | 92.31% [partial]; 50/400 | 94.52% [partial]; 50/400 | 94.55% [partial]; 50/400 | 65.54% [partial]; 50/400 | 59.46% [partial]; 50/400 | 77.60% [partial]; 50/400 |
 | hunyuan | i2v | sigmark | 70.80% [partial]; 2/400 | 49.22% [partial]; 2/400 | 49.90% [partial]; 2/400 | 57.91% [partial]; 2/400 | 47.07% [partial]; 1/400 (1 failed) | unscored [partial]; 0/400 (2 failed) | 53.12% [partial]; 1/400 (1 failed) |
 | hunyuan | i2v | videomark | 48.63% [partial]; 1/400 | 49.02% [partial]; 1/400 | 46.29% [partial]; 1/400 | 49.80% [partial]; 1/400 | 46.29% [partial]; 1/400 | unscored [partial]; 0/400 (1 failed) | 46.29% [partial]; 1/400 |
 | hunyuan | i2v | videoshield | 100.00% [partial]; 3/400 | 99.74% [partial]; 3/400 | 99.87% [partial]; 3/400 | 100.00% [partial]; 3/400 | 100.00% [partial]; 3/400 | 98.96% [partial]; 3/400 | 99.54% [partial]; 3/400 |
