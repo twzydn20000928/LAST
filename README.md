@@ -299,6 +299,8 @@ cat "$LAST_RECEIVED/recovered.txt"
 ```
 
 For a binary payload, omit `--text` and save the output as `recovered.bin`.
+The [write-only round trip](results/public_sailboat_writeonly_roundtrip.json) regenerated the bundled MP4 byte for byte. A separate CPU process recovered all 512 bits and the original text using the received video, demo key and VAE.
+
 The public sailboat T2V example used this generation and blind reading sequence
 with its own prompt and payload. Decoding the prediction recovered the original
 35 UTF-8 bytes and its padded 512-bit payload exactly. The generation and

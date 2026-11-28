@@ -1,0 +1,23 @@
+{
+  "sample": "sailboat-demo-v1",
+  "family": "hunyuan",
+  "mode": "t2v",
+  "seed": 42,
+  "marked_only": true,
+  "marked_bytes": 1037009,
+  "candidate_windows": 62,
+  "cpu_extraction_seconds": 2188.6936542987823,
+  "cpu_threads": 4,
+  "scope": "One regenerated public demo on a shared L40. Blind extraction in a separate offline CPU process with only the VAE; the original payload was opened afterward for scoring.",
+  "status": "completed",
+  "writer_status": "generated",
+  "writer_rows": 0,
+  "marked_sha256": "e1dd2c7554c903a85ae827d94320695f87cef7687fb4b32e494daa94576c5fe3",
+  "matches_previous_public_mp4": true,
+  "frames": 65,
+  "reader_device": "cpu",
+  "cpu_correct_bits": 512,
+  "total_bits": 512,
+  "bch_success": true,
+  "exact_message": true
+}
