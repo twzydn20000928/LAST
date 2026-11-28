@@ -16,7 +16,9 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
-def report(minimum, fixed, *, uniform_profile=False):
+def report(minimum, fixed, *, uniform_profile=False, deletion_only=False):
+    if deletion_only and not uniform_profile:
+        raise ValueError("Deletion-only reports require a temporal profile pair")
     minimum, fixed = Path(minimum), Path(fixed)
     left, right = read(minimum/'receipt.json'), read(fixed/'receipt.json')
     if any(r.get('status') != 'completed' or r.get('method') != 'last' for r in (left, right)):
@@ -60,7 +62,7 @@ def report(minimum, fixed, *, uniform_profile=False):
         if quality_definition is None: quality_definition = quality['definition']
         if quality['definition'] != quality_definition: raise ValueError('Quality definitions differ')
         rows = []
-        for condition in CONDITIONS:
+        for condition in (('drop',) if deletion_only else CONDITIONS):
             path = folder/'attacks'/(condition+'.json'); row = read(path)
             if row.get('status') != 'completed' or row.get('condition') != condition or row.get('method') != 'last':
                 raise ValueError('Incomplete or mismatched condition')
@@ -95,9 +97,13 @@ def main():
     variants = p.add_mutually_exclusive_group(required=True)
     variants.add_argument('--fixed', type=Path)
     variants.add_argument('--uniform', type=Path, help='Compare temporal profiles with minimum-margin writing in both arms')
+    p.add_argument('--deletion-only', action='store_true',
+                   help='Audit only the Table 16 deletion condition in a uniform-profile comparison')
     a = p.parse_args()
+    if a.deletion_only and a.uniform is None:
+        p.error('--deletion-only requires --uniform')
     if a.output.exists(): p.error('Output exists; preserve previous audit')
-    value = report(a.minimum, a.uniform or a.fixed, uniform_profile=a.uniform is not None)
+    value = report(a.minimum, a.uniform or a.fixed, uniform_profile=a.uniform is not None, deletion_only=a.deletion_only)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(value, indent=2), encoding='utf-8')
 

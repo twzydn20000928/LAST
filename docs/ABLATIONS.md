@@ -1085,9 +1085,11 @@ writer, reuse the same saved endpoint, codebook, message and reference video:
 python -m last.writer_replay --run /private/minimum-margin --model-dir /models/hunyuan-i2v \
   --uniform-profile --output /private/uniform-profile
 python -m last.quality --marked /private/uniform-profile/marked.mp4 --reference /private/uniform-profile/reference.mp4 --output /private/uniform-profile/quality.json
-python -m last.evaluate --run /private/uniform-profile --family hunyuan --video-id paper-071 --model-dir /models/hunyuan-i2v
-python -m last.writer_pair_report --minimum /private/minimum-margin --uniform /private/uniform-profile --output profile-pair.json
+python -m last.evaluate --run /private/uniform-profile --family hunyuan --video-id paper-071 --model-dir /models/hunyuan-i2v --condition drop
+python -m last.writer_pair_report --minimum /private/minimum-margin --uniform /private/uniform-profile --deletion-only --output profile-pair.json
 ```
+
+Table 16 uses the deletion result and paired fidelity. The minimum-margin source directory must also contain its audited deletion result and quality measurement. If its deletion result is missing, run the same evaluation command with `--run /private/minimum-margin` first. For a seven-condition diagnostic, omit `--condition drop` from both evaluations and `--deletion-only` from the audit.
 
 Use the source video's manifest ID in the evaluation command. In this
 comparison the decoder and base margin stay fixed. The uniform variant sets
