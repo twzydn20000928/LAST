@@ -583,3 +583,51 @@ donor matched the frozen plan and the SHA-256 of its separately generated
 unmarked reference MP4 in the paired quality record. The audit found 64
 distinct donor IDs. In every trial the donor bytes differed from both the
 marked source and the marked version of the donor.
+
+### How much does the deleted frame selection matter on one video?
+
+The first 73 Hunyuan I2V LAST videos (paper-000 through paper-072) each have
+five preassigned edits per condition. For each video, subtract the lowest
+correct-bit count across its five edits from the highest. The table gives
+the median of these 73 within-video differences. Each message has 512 bits.
+
+| Randomly deleted frames out of 65 | Median difference in correct bits | Smallest–largest difference | Videos recovering the whole message on some but not all five edits |
+|---:|---:|---:|---:|
+| 10 | 30 | 0–79 | 35/73 |
+| 20 | 55 | 0–129 | 4/73 |
+| 30 | 82 | 24–220 | 2/73 |
+| 45 | 111 | 16–215 | 0/73 |
+
+For example, deleting 30 frames from paper-000 gave 371, 372, 415, 404 and
+357 correct bits at seeds 0 through 4. Every edit retained 35 frames. A
+reader reproducing a single edit can use the same seed to check an exact
+condition, or run all five to measure sensitivity to frame selection.
+None of the 73 videos recovered a whole message on any of its five
+45-frame deletions.
+
+Recompute this subset from the repository root with Python 3 alone:
+
+```python
+import json
+from pathlib import Path
+from statistics import median
+
+reports = []
+for i in range(73):
+    path = Path(f"results/stress_paper{i:03d}_forty_maps.json")
+    report = json.loads(path.read_bytes())
+    assert report["video_id"] == f"paper-{i:03d}"
+    reports.append(report)
+
+for attack in ("drop10", "drop20", "drop30", "drop45"):
+    ranges, mixed, ever_exact = [], 0, 0
+    for report in reports:
+        rows = sorted((r["seed"], r["correct_bits"]) for r in report["rows"]
+                      if r["attack"] == attack)
+        assert [seed for seed, _ in rows] == list(range(5))
+        bits = [count for _, count in rows]
+        ranges.append(max(bits) - min(bits))
+        mixed += min(bits) < 512 == max(bits)
+        ever_exact += max(bits) == 512
+    print(attack, median(ranges), min(ranges), max(ranges), mixed, ever_exact)
+```
