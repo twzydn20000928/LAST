@@ -178,6 +178,23 @@ python -m last.writer_replay --run "$mine/run" --model-dir "$model" \
 
 对同一成片运行 `--condition drop --video-id paper-003 --map-seed 0`，随机删除 30 帧后只读对 270/512 位。正文读对 87/168 位，补零区域读对 183/344 位，输出无法解码为有效的 UTF-8 文本。这个例子有 344 位补零，即使始终输出零也能碰对 429/512 位。评估文字应用时应同时检查解出的文字，比较方法时使用论文冻结的消息。[删帧实测记录](../results/custom_text_endpoint_cpu_drop.json)
 
+### 在自己的同一条视频上比较写入强度
+
+如果首次生成时加了 `--save-endpoint`，可以复用终点、密钥和消息，单独改变写入的基础间隔 `mu`。间隔越大，对相应秘密方向上的系数要求越高。下面在同一条视频上分别用论文扫描中的 0.25 和 0.5 写入，再用相同的随机删帧位置评测，无需重新运行扩散采样。
+
+```bash
+for mu in 0.25 0.5; do
+  out="$mine/replay-mu-$mu"
+  python -m last.writer_replay --run "$mine/run" --model-dir "$model" --mu "$mu" --output "$out"
+  python -m last.check_video --video "$out/marked.mp4" --video-id kayak-42 --condition drop \
+    --map-seed 0 --family hunyuan --model-dir "$model" --key "$mine/secret.key" \
+    --message "$mine/message.bin" --output "$out/drop-check"
+  cat "$out/drop-check/summary.md"
+done
+```
+
+首次生成时若同时导出了无水印参考视频，还可在上述循环内运行 `python -m last.quality --run "$out" --output "$out/quality.json"` 比较两档强度的画质。每一档都需要重新解码和提取。复算论文已有的五档强度曲线只需读取归档数据，见[强度扫描实验](ABLATIONS.md#completed-development-margin-sweep)。
+
 ## 在 CPU 上核对已有结果
 
 仓库里有 Hunyuan 和 Wan-2.2 的逐样本记录。以下命令只需 Python 3.10，可直接在仓库根目录运行。每张表都取冻结清单的前三个样本，列出 LAST 和 LFG 在原片及六项攻击下分别读对多少位。每格分母为 3 × 512 = 1536 位，括号内给出完整恢复的消息数。

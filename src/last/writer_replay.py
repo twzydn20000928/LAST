@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import time
@@ -46,6 +47,7 @@ def main():
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--model-dir', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--mu', type=float, help='Base watermark margin; defaults to the saved writer margin')
     p.add_argument('--fixed-target', action='store_true')
     p.add_argument('--uniform-profile', action='store_true',
                    help='Use the same margin in all message groups (supplementary Table 16)')
@@ -53,6 +55,8 @@ def main():
     p.add_argument('--device', choices=['cpu', 'cuda'], default='cuda')
     p.add_argument('--message-file', type=Path, help='Replace the source payload with exactly 64 binary bytes')
     a = p.parse_args()
+    if a.mu is not None and (not math.isfinite(a.mu) or a.mu < 0):
+        p.error('--mu must be finite and nonnegative')
     payload = a.message_file.read_bytes() if a.message_file is not None else None
     if payload is not None and len(payload) != 64:
         p.error('--message-file requires exactly 64 bytes')
@@ -66,6 +70,8 @@ def main():
     os.umask(0o077)
     a.output.mkdir(parents=True, exist_ok=False)
     r = {k: source[k] for k in ('family', 'mode', 'settings', 'seed', 'case_sha256', 'method', 'mu', 'uniform_profile')}
+    if a.mu is not None:
+        r.update(mu=a.mu, source_mu=source['mu'])
     r['uniform_profile'] = a.uniform_profile or source['uniform_profile']
     r.update(status='starting', rows=[], fixed_target=a.fixed_target,
              model_directory=str(a.model_dir), source_sha256=digest(__file__),
@@ -106,7 +112,7 @@ def main():
         vae = cls.from_pretrained(a.model_dir, subfolder='vae', torch_dtype=torch.float32, local_files_only=True).to(a.device)
         vae.enable_tiling()
         with torch.inference_mode():
-            marked = embed(z.to(a.device).float(), codes, signs, mu=source['mu'],
+            marked = embed(z.to(a.device).float(), codes, signs, mu=r['mu'],
                            fixed_target=a.fixed_target, uniform=r['uniform_profile'])
             if source['family'] == 'hunyuan':
                 latent = marked / vae.config.scaling_factor
