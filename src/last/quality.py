@@ -36,8 +36,8 @@ def main():
         receipt = json.loads(receipt_path.read_bytes())
         if receipt.get('status') != 'completed' or not all(receipt.get(k + '_sha256') for k in paths):
             p.error('Expected a completed run with reference and marked MP4 fingerprints')
-        if a.output.resolve() == receipt_path.resolve():
-            p.error('Choose an output separate from the generation receipt')
+        if a.output.exists() or a.output.is_symlink():
+            p.error('Choose a new output file for the verified run')
         paths = {k: a.run / (k + '.mp4') for k in paths}
     if any(a.output.resolve() == path.resolve() for path in paths.values()):
         p.error('Choose an output separate from the input videos')
@@ -46,5 +46,8 @@ def main():
         p.error('An MP4 differs from the generation receipt')
     result = fidelity(load_mp4(paths['reference']), load_mp4(paths['marked']))
     result.update(**hashes, scope='paired fidelity, not V-score or temporal perceptual quality')
-    a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2));print(json.dumps(result))
+    a.output.parent.mkdir(parents=True, exist_ok=True)
+    with a.output.open('x' if receipt is not None else 'w', encoding='utf-8') as stream:
+        json.dump(result, stream, indent=2)
+    print(json.dumps(result))
 if __name__=='__main__':main()
