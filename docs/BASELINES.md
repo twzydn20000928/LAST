@@ -1,8 +1,6 @@
 # Baseline contracts and implementation provenance
 
-The primary comparison must keep512information bits and the frozen generation
-configuration. Different native redundancy mechanisms are not described as an
-equal-coded-length comparison. Baseline integration is still in progress.
+The primary comparison fixes the generation settings and the 512 information bits. Each method uses its own redundancy mechanism. For a quick comparison on one Hunyuan I2V input, the [five-method results](../results/five-method-paper291.md) report correct bits and exact messages for conditions with five completed reads.
 
 One historical native VideoShield Hunyuan I2V integration video has completed all
 seven actual MP4 conditions. `results/videoshield_seven_conditions_verified.json`
@@ -53,10 +51,9 @@ python -m last.evaluate --family hunyuan --model-dir /path/to/checkpoint \
 The adapter generates an unmarked reference and a guided video with reset RNG
 and identical initial noise. It is an integration/quality runner, not a timing
 runner: its total duration includes both generations. Native LFG readout is
-selected from the generation receipt. GPU integration remains under validation;
-mathematical tests alone do not establish baseline fidelity or robustness.
+selected from the generation receipt. The [three-video comparison](../results/quickstart-three-videos.md) records seven real MP4 conditions for this adaptation alongside LAST.
 
-## Other primary baselines (pending integration)
+## Installing the VideoShield, VideoMark and SIGMark adapters
 
 The shared comparison source is SIGMark-release commit
 `3713243f2e002cb21bbc3da896094d39b2b528c9`. Its VideoShield/VideoMark classes
@@ -411,7 +408,7 @@ the original archived videos, add `--report` with their earlier paired primary
 report to also check its baseline counts and file fingerprints. Independent
 generations can produce different MP4 fingerprints.
 
-### Wan-2.2 native-carrier integration (real-video validation pending)
+### Running native carriers on Wan-2.2
 
 `last.baseline_generate` now accepts `--family wan22` for the three native
 initial-noise carriers. It retains their original512-bit message/state handling,
@@ -420,8 +417,7 @@ with50-step flow-UniPC, guidance5, shift5, bfloat16 generation and float32 VAE.
 Wan's per-channel latent mean/std are restored before decoding; Hunyuan keeps
 its scalar VAE scaling and Euler/CFG6/shift7 defaults.
 
-Channel normalization roundtrip and registry tests pass, but real Wan
-native-carrier GPU generation and extraction have not been validated.
+For Wan I2V paper-000, the [VideoShield primary results](../results/wan22_i2v_videoshield_paper000_seven_conditions.json) and the [VideoMark integration recount](../results/wan22_i2v_videomark_seven_recounts_paper000.json) cover all seven conditions on real MP4s. Each report identifies its generation source. The Wan SIGMark adapter requires separate validation.
 Native efficiency adapters remain Hunyuan-only. The single-case integration
 runner accepts an explicit family and forwards it to generation and extraction:
 
