@@ -564,6 +564,14 @@ assert last.keys() == lfg.keys()
 print(Counter((last[key], lfg[key]) for key in last))
 ```
 
+The [November 28 scoring backlog](../results/quality-score-gaps-nov28.md) lists every fully supplied dimension awaiting an official score. It joins the input inventory with the same dimension reports used for Table 1. The nine rows cover 180 video evaluations. To rebuild this list from the repository root using only the Python standard library:
+
+```bash
+PYTHONPATH=src python3 -S tools/quality_score_gaps.py --inventory results/quality_input_coverage_nov28.json \
+  --scores results/camera_motion/*_quality.json results/hunyuan_i2v_quality_six_dimensions_*.json \
+  results/hunyuan_t2v_videomark_quality.json results/hunyuan_i2v_lfg_camera_quality.json
+```
+
 The [November 28 inventory](../results/quality_input_coverage_nov28.json) covers six methods or reference arms in all four pipelines. Hunyuan T2V VideoMark has 20/20 inputs for both Camera Motion and Complex Landscape. The landscape inputs span paper-020 through paper-039; the official evaluator scored all 20. The input metadata and all 20 MP4 fingerprints match the archived run, so the [per-video scores](../results/hunyuan_t2v_videomark_landscape_units.json) can be reused. Their mean is 0.17. Hunyuan I2V LAST and its reference have complete inputs for seven of 18 dimensions. The inventory can be rebuilt with the command below using all default methods.
 
 The [November 25 input inventory](../results/quality_input_coverage_nov25.json)
