@@ -38,4 +38,3 @@ def edit(frames,attack,video_id,seed=0,donor=None):
             if i in pairs:output.append(midpoint(f,frames[i+1]))
         return output,dict(midpoint_pairs=sorted(pairs))
     raise ValueError(attack)
-
