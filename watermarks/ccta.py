@@ -1,8 +1,8 @@
 """Truth-free candidate-chain scoring and documented energy-spacing fallback."""
 import torch
 
-def energy_fallback(corr, nodes, group_frames=4, hypothesis_scores=None, normalized_fusion=False):
-    scores=corr.abs().mean(-1) if hypothesis_scores is None else hypothesis_scores
+def energy_fallback(corr, nodes, group_frames=4):
+    scores=corr.abs().mean(-1)
     if scores.shape!=corr.shape[:2] or not torch.isfinite(scores).all():raise ValueError('Invalid hypothesis scores')
     energy, ids = scores.max(-1); slots={}
     for segment in sorted({n['segment'] for n in nodes}):
@@ -24,23 +24,17 @@ def energy_fallback(corr, nodes, group_frames=4, hypothesis_scores=None, normali
             a=previous[a]
     if not slots:
         a,g=divmod(int(scores.argmax()),corr.shape[1]);slots[g]=a
-    if normalized_fusion:
-        values=[corr[a,g]/corr[a,g].norm().clamp_min(1e-8) for g,a in slots.items()]
-        return torch.stack(values).mean(0), {'route':'calibrated_energy_spacing','groups':len(slots),
-            'selected':[{'candidate':a,'group':g,'start':nodes[a]['start'],'segment':nodes[a]['segment'],'score':float(scores[a,g])} for g,a in sorted(slots.items())]}
     return sum(corr[a,g] for g,a in slots.items()), {'route':'energy_spacing','groups':len(slots)}
 
-def align(features, nodes, codes, reader='ccta', group_frames=4):
+def align(features, nodes, codes, group_frames=4):
     if len(nodes)==0:return torch.zeros(codes.shape[1]),{'route':'no_evidence','groups':0}
     corr=torch.einsum('nd,gmd->ngm',features.float(),codes.to(features.device).float())
-    return align_correlations(corr,nodes,reader,group_frames)
+    return align_correlations(corr,nodes,group_frames)
 
-def align_correlations(corr,nodes,reader='ccta',group_frames=4):
+def align_correlations(corr,nodes,group_frames=4):
     if group_frames<1:raise ValueError('Positive group duration required')
     if corr.ndim!=3 or corr.shape[0]!=len(nodes):raise ValueError('Correlation/node mismatch')
     if not nodes:return torch.zeros(corr.shape[-1]),{'route':'no_evidence','groups':0}
-    if reader=='energy':return energy_fallback(corr,nodes,group_frames)
-    if reader!='ccta':raise ValueError(reader)
     selected=[]
     for segment in sorted({n['segment'] for n in nodes}):
         lookup={n['start']:i for i,n in enumerate(nodes) if n['segment']==segment and n['end']-n['start']==group_frames-1}

@@ -33,7 +33,7 @@ def margin_profile(mu=.5, groups=16, device="cpu"):
     if groups >= 4: p[3] = 2 * mu
     return p
 
-def embed(latents, codes, signs, mu=.5, fixed_target=False, uniform=False):
+def embed(latents, codes, signs, mu=.5):
     if latents.shape != (1,16,17,64,64): raise ValueError("Expected normalized65-frame512-square latents")
     z = latents.float(); c = codes.to(device=z.device, dtype=torch.float32)
     if c.shape != (16,592,1776): raise ValueError("Wrong protocol codebook")
@@ -41,8 +41,8 @@ def embed(latents, codes, signs, mu=.5, fixed_target=False, uniform=False):
     if b.shape != (592,) or not bool(torch.all((b==1)|(b==-1))): raise ValueError("Expected592 signs")
     groups = z[0,:,1:].permute(1,0,2,3)
     f = selected(transform(groups)); r = torch.einsum('gmd,gd->gm',c,f)
-    p = torch.full((16,),mu,device=z.device) if uniform else margin_profile(mu,device=z.device)
-    delta = p[:,None]*b-r if fixed_target else b*torch.relu(p[:,None]-r*b)
+    p = margin_profile(mu,device=z.device)
+    delta = b*torch.relu(p[:,None]-r*b)
     update = torch.einsum('gmd,gm->gd',c,delta)
     result = z.clone();result[0,:,1:] += transform(scatter(update),inverse=True).permute(1,0,2,3)
     return result
