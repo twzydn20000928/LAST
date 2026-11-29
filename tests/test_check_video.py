@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -160,6 +161,7 @@ def test_interruption_and_retry_preserve_completed_predictions(tmp_path, monkeyp
     monkeypatch.setattr(sys, "argv", retry)
     check_video.main()
     assert calls == ["attack_video", "extract"]
+    assert json.loads((second / "summary.json").read_bytes())["parent_summary_sha256"] == hashlib.sha256(original_summary).hexdigest()
     assert json.loads((second / "summary.json").read_bytes())["method"] == "lfg"
     assert json.loads((second / "summary.json").read_bytes())["memory_fraction"] == 0.6
     assert json.loads((second / "summary.json").read_bytes())["device"] == "cpu"

@@ -103,7 +103,8 @@ def main():
                                   + args.message.read_bytes(), "sha256").hex()
     conditions = list(STRESS_CONDITIONS) if args.table15 else list(dict.fromkeys(args.condition or CONDITIONS))
     if args.retry_from:
-        previous = json.loads(args.retry_from.read_bytes())
+        parent_bytes = args.retry_from.read_bytes()
+        previous = json.loads(parent_bytes)
         if (previous["source_sha256"], previous["video_id"], previous["family"]) != (
                 source_hash, args.video_id, args.family):
             parser.error("Retry requires the same source MP4, video ID and model family")
@@ -161,6 +162,8 @@ def main():
                    requested=conditions, results={})
     if donor_hash:
         summary["donor_sha256"] = donor_hash
+    if args.retry_from:
+        summary["parent_summary_sha256"] = hashlib.sha256(parent_bytes).hexdigest()
     save_progress(args.output, summary)
     for condition in conditions:
         row = summary["results"][condition] = {}

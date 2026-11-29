@@ -99,7 +99,7 @@ python tools/deletion_chain_audit.py --summary "$work/two-deletions/summary.json
 
 `intact_original_groups` 表示受到攻击后仍连续保留的原始四帧组数。使用 CCTA 路径时，`selected_windows` 是读端选中的窗口数，其中四帧完整且组编号也正确的数量记为 `intact_correct_windows`。例如在 `paper-003` 的随机删帧样本中，原有 16 组全部被打断，读端选了两个跨组窗口，整串消息未恢复。上述命令会核对受攻击 MP4 的文件摘要，可直接复用已有预测。 在公开帆船示例的 CPU 实测中，连续删除 30 帧后，原来的 16 组还有 8 组完整。读端选中的 3 组全部完整且编号正确，最终读对 512/512 位。新版报告还会核对实际编辑记录中的索引，索引与视频编号和种子确定的编辑不符时会报错。
 
-如果评测被打断，再次运行上面的命令时，保留相同的视频、密钥和模型参数，把两个 `--condition` 参数替换为 `--retry-from "$work/two-deletions/summary.json"`，并将输出目录改为新的 `"$work/two-deletions-retry"`。程序会根据原记录只补跑失败或尚未完成的条件。原目录保存已有结果，新目录保存补跑结果。
+如果评测被打断，再次运行上面的命令时，保留相同的视频、密钥和模型参数，把两个 `--condition` 参数替换为 `--retry-from "$work/two-deletions/summary.json"`，并将输出目录改为新的 `"$work/two-deletions-retry"`。程序会根据原记录只补跑失败或尚未完成的条件。原目录保存已有结果，新目录保存补跑结果。补跑的 `summary.json` 包含 `parent_summary_sha256`，可与 `sha256sum "$work/two-deletions/summary.json"` 的第一列核对，确认是哪一次运行留下的待补条件。
 
 ### 运行附录的八项攻击
 
