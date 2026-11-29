@@ -1,6 +1,9 @@
-# LAST
+# LAST: Training-Free and Inversion-Free Watermarking for Video Diffusion with Cross-Group Temporal Alignment
 
-Training-free watermarking for HunyuanVideo and Wan 2.2. LAST embeds a 512-bit message at the final diffusion step (ELMC) and reads it from the exported video with a frozen VAE and temporal alignment (CCTA).
+Use LAST to generate a watermarked video with HunyuanVideo or Wan 2.2, recover its 512-bit message, and test recovery after spatial or temporal edits.
+
+- **Endpoint Latent-Frequency Margin Coding (ELMC)** writes the message into the final video latent before the VAE decodes it into frames.
+- **Cross-Group Consistency Temporal Alignment (CCTA)** compares candidate frame windows across time groups. The reader encodes the received video with a frozen VAE and uses the secret key to recover the message without diffusion inversion.
 
 ## Install
 
