@@ -22,11 +22,15 @@ def load_vae(model, family):
 def generate(model, family, prompt, image, seed, key, payload, output):
     from diffusers import (FlowMatchEulerDiscreteScheduler, HunyuanVideoImageToVideoPipeline,
                            HunyuanVideoPipeline, UniPCMultistepScheduler, WanImageToVideoPipeline, WanPipeline)
-    vae = load_vae(model, family)
     if family == "hunyuan":
         cls = HunyuanVideoImageToVideoPipeline if image else HunyuanVideoPipeline
     else:
         cls = WanImageToVideoPipeline if image else WanPipeline
+    declared = cls.load_config(model, local_files_only=True).get("_class_name")
+    if declared != cls.__name__:
+        raise ValueError(f"Checkpoint declares {declared!r}; expected {cls.__name__}. "
+                         "Check --family, --model and whether --image is supplied.")
+    vae = load_vae(model, family)
     pipe = cls.from_pretrained(model, vae=vae, torch_dtype=torch.bfloat16, local_files_only=True)
     if family == "hunyuan":
         pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(pipe.scheduler.config, shift=7)
