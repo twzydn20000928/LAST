@@ -6,7 +6,7 @@
 | VideoMark | No | Non-blind | 0.713 (40/400) | pending (2/18 dimensions) | 0.486 (1/400) | pending |
 | VideoShield | No | Non-blind | pending | pending | 1.000 (3/400) | pending |
 | SIGMark | No | Blind | pending | pending | 0.708 (2/400) | pending |
-| LFG | Yes | Blind | 0.966 (16/400) | pending | 0.979 (96/400) | pending (1/18 dimensions) |
+| LFG | Yes | Blind | 0.966 (16/400) | pending | 0.979 (96/400) | pending (2/18 dimensions) |
 | LAST | Yes | Blind | 1.000 (16/400) | pending (1/18 dimensions) | 1.000 (96/400) | pending (6/18 dimensions) |
 
 Bit accuracy is pooled over 512 information bits per completed video. Counts below 400 indicate interim observations. V-score requires the full quality report.

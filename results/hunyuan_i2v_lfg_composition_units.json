@@ -1,0 +1,197 @@
+{
+  "family": "hunyuan",
+  "mode": "i2v",
+  "method": "lfg",
+  "dimension": "Composition",
+  "manifest_sha256": "348a52a3d122da7d5895e99246b2cc1bd344133b770f32af3363b73249447b58",
+  "expected_units": 20,
+  "valid_units": 20,
+  "not_applicable_units": 0,
+  "unit": "video",
+  "mean": 0.5399999999999999,
+  "all_applicable": true,
+  "receipt_sha256": "df1e656162b9a53f08be79e91b88cac8194e7dace70be38905f23a69fee71b97",
+  "raw_sha256": "7fbe45854eb3b9d580cc89cf7dbdcc771376763dfa21bf212aa1f0e254d31f64",
+  "units": [
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-060",
+          "mp4_sha256": "133cf57ef81fceb664574c17f1f61f660c7a07a1b78df351ffd96a7997383816"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-061",
+          "mp4_sha256": "e153e1f28415efdd583fdc217118958f439359c668483a965f8129cf5c599eb6"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-062",
+          "mp4_sha256": "c44007f702878034212efc2e381ea52888a45541a7c19c02201cb9f3b89fa03a"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-063",
+          "mp4_sha256": "8ed4ed8c9484baf02fa19fa144e4aad63b6ac3fb7a3d1c1a0c1fd164d4f8b42c"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-064",
+          "mp4_sha256": "07ccd14aa324a5d0eaebec14dbbb9b9fcb1e3db4ad71f1613435c0580e30b3ed"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-065",
+          "mp4_sha256": "dd8796bedcba9404c827d86f73925aa6022f7a56922c9e9b75e6aea385dd4491"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-066",
+          "mp4_sha256": "76073b12e0f1e3b73a5fdcbb7bf838b97e306d7bb004df71c5b47c8984b4928c"
+        }
+      ]
+    },
+    {
+      "score": 0.5,
+      "videos": [
+        {
+          "video_id": "paper-067",
+          "mp4_sha256": "fd2c9c6623f08fc45dbb8970251f18674701b1a351ca01eb62cc5035c909a183"
+        }
+      ]
+    },
+    {
+      "score": 0.8,
+      "videos": [
+        {
+          "video_id": "paper-068",
+          "mp4_sha256": "f70c26861f13d0a1bdb16560fa776ca7516d211043647e5ebb95de4b2cb9bc33"
+        }
+      ]
+    },
+    {
+      "score": 0.8,
+      "videos": [
+        {
+          "video_id": "paper-069",
+          "mp4_sha256": "2539b75f76815ae009398ddc39c8fb83538579e23fa8cceb9fb35a2a446faa12"
+        }
+      ]
+    },
+    {
+      "score": 0.6,
+      "videos": [
+        {
+          "video_id": "paper-070",
+          "mp4_sha256": "69301bcea9200added9e24c3166b81dca35fbaec352e1e182485304cd7a5758a"
+        }
+      ]
+    },
+    {
+      "score": 0.6,
+      "videos": [
+        {
+          "video_id": "paper-071",
+          "mp4_sha256": "72e207b214874b7e1bf9c5c53f90cedf442c81313162834b6a23ab81774d3e99"
+        }
+      ]
+    },
+    {
+      "score": 1.0,
+      "videos": [
+        {
+          "video_id": "paper-072",
+          "mp4_sha256": "de9f7f4440893714ddad8153a724538801a6d57e33d8a23c0c94780252514cbe"
+        }
+      ]
+    },
+    {
+      "score": 1.0,
+      "videos": [
+        {
+          "video_id": "paper-073",
+          "mp4_sha256": "8bc1d02cc5f2c5bf2173cfdfd8986228d853276b41e77ea59e4c2a60162859db"
+        }
+      ]
+    },
+    {
+      "score": 1.0,
+      "videos": [
+        {
+          "video_id": "paper-074",
+          "mp4_sha256": "24be44875fa165c6033f6a3686e92f6fa38ebb13c42e51b66eaabfcbd46820cf"
+        }
+      ]
+    },
+    {
+      "score": 1.0,
+      "videos": [
+        {
+          "video_id": "paper-075",
+          "mp4_sha256": "194f7cacf161f4f46ab389182fd3b87cf12529027c6bcb7761c80b14d6b73b1d"
+        }
+      ]
+    },
+    {
+      "score": 0.0,
+      "videos": [
+        {
+          "video_id": "paper-076",
+          "mp4_sha256": "5a2068efbb2867049500cf1c7c221d049993eb3f3c00d34a75e29cfd65be923e"
+        }
+      ]
+    },
+    {
+      "score": 0.0,
+      "videos": [
+        {
+          "video_id": "paper-077",
+          "mp4_sha256": "52d9cbc1cb322f39148a8ae514e6026b8c1a027c08f4867b563c96bf562064c1"
+        }
+      ]
+    },
+    {
+      "score": 0.0,
+      "videos": [
+        {
+          "video_id": "paper-078",
+          "mp4_sha256": "baf79f7769b93064c70c93f4fef21d329828d2c1ddf79df505d5740ad491c085"
+        }
+      ]
+    },
+    {
+      "score": 0.0,
+      "videos": [
+        {
+          "video_id": "paper-079",
+          "mp4_sha256": "2880cba6987fa6f259eaf713a34a1452a96ebfc349593c23c9d762b236d658b5"
+        }
+      ]
+    }
+  ]
+}

@@ -564,12 +564,12 @@ assert last.keys() == lfg.keys()
 print(Counter((last[key], lfg[key]) for key in last))
 ```
 
-The [November 29 scoring backlog](../results/quality-score-gaps-nov29.md) lists every fully supplied dimension awaiting an official score. It joins the input inventory with the same dimension reports used for Table 1. The eleven rows cover 220 video evaluations. Hunyuan I2V LFG now has all 20 inputs for each of Complex Landscape, Complex Plot and Composition. To rebuild this list from the repository root using only the Python standard library:
+The [November 29 scoring backlog](../results/quality-score-gaps-nov29.md) lists every fully supplied dimension awaiting an official score. It joins the input inventory with the same dimension reports used for Table 1. The ten rows cover 200 video evaluations. Hunyuan I2V LFG still has 20 inputs awaiting scores for each of Complex Landscape and Complex Plot. Its completed [Composition scoring units](../results/hunyuan_i2v_lfg_composition_units.json) average 0.54, compared with 0.55 each for LAST and the unmarked reference across the same five prompts and four seeds. LAST and LFG tie on 19 videos, and LAST scores higher on one. To rebuild this list from the repository root using only the Python standard library:
 
 ```bash
 PYTHONPATH=src python3 -S tools/quality_score_gaps.py --inventory results/quality_input_coverage_nov29.json \
   --scores results/camera_motion/*_quality.json results/hunyuan_i2v_quality_six_dimensions_*.json \
-  results/hunyuan_t2v_videomark_quality.json results/hunyuan_i2v_lfg_camera_quality.json
+  results/hunyuan_t2v_videomark_quality.json results/hunyuan_i2v_lfg_quality.json
 ```
 
 The [November 28 inventory](../results/quality_input_coverage_nov28.json) covers six methods or reference arms in all four pipelines. Hunyuan T2V VideoMark has 20/20 inputs for both Camera Motion and Complex Landscape. The landscape inputs span paper-020 through paper-039; the official evaluator scored all 20. The input metadata and all 20 MP4 fingerprints match the archived run, so the [per-video scores](../results/hunyuan_t2v_videomark_landscape_units.json) can be reused. Their mean is 0.17. Hunyuan I2V LAST and its reference have complete inputs for seven of 18 dimensions. The inventory can be rebuilt with the command below using all default methods.
