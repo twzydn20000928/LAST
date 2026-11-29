@@ -52,6 +52,14 @@ def render_attack_table(summary):
             files.append(f"[edit record]({row['attack_record']})")
         elapsed = f"{row['elapsed_seconds']:.2f}" if "elapsed_seconds" in row else "—"
         lines.append(f"| {condition} | {status} | {row.get('frames', '—')} | {bits} | {accuracy} | {exact} | {decoding} | {', '.join(files) or '—'} | {elapsed} |")
+    raw_scores = [(name, summary["results"].get(name, {})) for name in summary["requested"]]
+    raw_scores = [(name, row) for name, row in raw_scores if "raw_information_correct" in row]
+    if raw_scores:
+        lines.extend(["", "| Condition | Correct before BCH | Correct after BCH | Changed information bits |",
+                      "|---|---:|---:|---:|"])
+        for name, row in raw_scores:
+            lines.append(f"| {name} | {row['raw_information_correct']}/{row['total_bits']} | "
+                         f"{row['correct_bits']}/{row['total_bits']} | {row['changed_information_bits']} |")
     return "\n".join(lines) + "\n"
 
 
@@ -73,6 +81,7 @@ def main():
                         help="Watermark reader (default LAST, or the previous reader on retry)")
     parser.add_argument("--family", choices=["hunyuan", "wan22"], required=True)
     parser.add_argument("--progress", action="store_true", help="Report candidate windows on stderr")
+    parser.add_argument("--include-pre-bch", action="store_true", help="Save the information-bit decisions before error correction")
     parser.add_argument("--device", choices=["cuda", "cpu"], help="Extraction device (defaults to the previous device on retry, otherwise cuda)")
     parser.add_argument("--memory-fraction", type=float,
                         help="PyTorch CUDA allocator limit as a fraction of total GPU memory (default 0.20)")
@@ -105,6 +114,7 @@ def main():
     if args.retry_from:
         parent_bytes = args.retry_from.read_bytes()
         previous = json.loads(parent_bytes)
+        args.include_pre_bch = args.include_pre_bch or previous.get("include_pre_bch", False)
         if (previous["source_sha256"], previous["video_id"], previous["family"]) != (
                 source_hash, args.video_id, args.family):
             parser.error("Retry requires the same source MP4, video ID and model family")
@@ -162,6 +172,8 @@ def main():
                    requested=conditions, results={})
     if donor_hash:
         summary["donor_sha256"] = donor_hash
+    if args.include_pre_bch:
+        summary["include_pre_bch"] = True
     if args.retry_from:
         summary["parent_summary_sha256"] = hashlib.sha256(parent_bytes).hexdigest()
     save_progress(args.output, summary)
@@ -189,7 +201,8 @@ def main():
             prediction = args.output / (condition + "-prediction.json")
             run_module("extract", "--method", args.method, "--video", received, "--key", args.key, "--family", args.family,
                        "--model-dir", args.model_dir, "--device", args.device, "--output", prediction,
-                       "--memory-fraction", args.memory_fraction, *(["--progress"] if args.progress else []))
+                       "--memory-fraction", args.memory_fraction, *(["--progress"] if args.progress else []),
+                       *(["--include-pre-bch"] if args.include_pre_bch else []))
             raw_prediction = prediction.read_bytes()
             receipt = json.loads(raw_prediction)
             row.update(frames=receipt["frames"], received_sha256=receipt["video_sha256"],
