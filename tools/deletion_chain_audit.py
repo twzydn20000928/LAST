@@ -91,7 +91,10 @@ def single_video(summary_path, condition):
         raise ValueError(f"No completed {condition} extraction in this summary")
     directory = summary_path.parent
     received_hash = file_hash(directory / row["received_video"])
-    prediction = json.loads((directory / row["prediction"]).read_bytes())
+    prediction_bytes = (directory / row["prediction"]).read_bytes()
+    if "prediction_sha256" in row and hashlib.sha256(prediction_bytes).hexdigest() != row["prediction_sha256"]:
+        raise ValueError("Saved prediction differs from the completed extraction")
+    prediction = json.loads(prediction_bytes)
     mapping = attack_map(summary["video_id"], condition, summary["map_seed"])
     if "attack_record" in row:
         record = json.loads((directory / row["attack_record"]).read_bytes())
