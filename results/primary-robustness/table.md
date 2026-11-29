@@ -9,7 +9,7 @@ I2V uses an input image and prompt. T2V uses a text prompt. Drop removes 30 rand
 |---|---|---|---|---|---|---|---|---|---|
 | hunyuan | i2v | last | 100.00% [partial]; 57/400 | 99.02% [partial]; 57/400 | 97.51% [partial]; 57/400 | 99.76% [partial]; 57/400 | 77.47% [partial]; 57/400 | 85.66% [partial]; 57/400 | 98.33% [partial]; 57/400 |
 | hunyuan | i2v | lfg | 97.62% [partial]; 57/400 | 92.55% [partial]; 57/400 | 94.80% [partial]; 57/400 | 94.85% [partial]; 57/400 | 65.76% [partial]; 57/400 | 59.61% [partial]; 57/400 | 77.28% [partial]; 57/400 |
-| hunyuan | i2v | sigmark | 70.80% [partial]; 2/400 | 49.22% [partial]; 2/400 | 49.90% [partial]; 2/400 | 57.91% [partial]; 2/400 | 47.07% [partial]; 1/400 (1 failed) | unscored [partial]; 0/400 (2 failed) | 53.12% [partial]; 1/400 (1 failed) |
+| hunyuan | i2v | sigmark | 70.80% [partial]; 2/400 | 49.22% [partial]; 2/400 | 49.90% [partial]; 2/400 | 57.91% [partial]; 2/400 | 47.07% [partial]; 1/400 (1 failed) | unscored [partial]; 0/400 (2 failed) | 52.83% [partial]; 2/400 |
 | hunyuan | i2v | videomark | 48.63% [partial]; 1/400 | 49.02% [partial]; 1/400 | 46.29% [partial]; 1/400 | 49.80% [partial]; 1/400 | 46.29% [partial]; 1/400 | 46.29% [partial]; 1/400 | 46.29% [partial]; 1/400 |
 | hunyuan | i2v | videoshield | 100.00% [partial]; 3/400 | 99.74% [partial]; 3/400 | 99.87% [partial]; 3/400 | 100.00% [partial]; 3/400 | 100.00% [partial]; 3/400 | 98.96% [partial]; 3/400 | 99.54% [partial]; 3/400 |
 | hunyuan | t2v | last | 100.00% [partial]; 16/400 | 99.00% [partial]; 16/400 | 97.25% [partial]; 16/400 | 99.76% [partial]; 16/400 | 76.76% [partial]; 16/400 | 91.13% [partial]; 16/400 | 98.02% [partial]; 16/400 |

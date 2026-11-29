@@ -1,7 +1,7 @@
 {
   "scope": "Hunyuan I2V paper-291 native predictions recounted from archived bytes",
   "manifest_sha256": "348a52a3d122da7d5895e99246b2cc1bd344133b770f32af3363b73249447b58",
-  "recount_sha256": "de6882ea8092608631e25fcf801187e3550b46c87f8ee82d070ea1cef95fe03b",
+  "recount_sha256": "335716ef78838372b727ccd2cc7370fa190d14518c17cb321cd8d7538dd3ff49",
   "sample_ids": [
     "paper-291"
   ],
@@ -117,16 +117,16 @@
       "method": "sigmark",
       "condition": "clip",
       "expected": 1,
-      "completed": 0,
+      "completed": 1,
       "missing": 0,
-      "failed": 1,
-      "correct_bits": 0,
-      "total_bits": 0,
+      "failed": 0,
+      "correct_bits": 269,
+      "total_bits": 512,
+      "observed_bit_accuracy": 0.525390625,
+      "final_bit_accuracy": 0.525390625,
       "exact_messages": 0,
-      "complete": false,
-      "observed_bit_accuracy": null,
-      "final_bit_accuracy": null,
-      "observed_message_recovery": null
+      "observed_message_recovery": 0,
+      "complete": true
     },
     {
       "family": "hunyuan",
@@ -323,6 +323,22 @@
       "exact_message": false,
       "video_sha256": "0ecf0fb5bce2eadf7b5f310820b07f16c0466bd91a72233d38b8a3514e13a37e",
       "receipt_sha256": "03a305fd1d75f9e7a2df8e1f95ec058c30690e83486f194f8c6ed3d67ab11228"
+    },
+    {
+      "family": "hunyuan",
+      "mode": "i2v",
+      "method": "sigmark",
+      "video_id": "paper-291",
+      "run": "hunyuan/i2v/sigmark/paper-291",
+      "condition": "clip",
+      "map_seed": 0,
+      "status": "completed",
+      "correct_bits": 269,
+      "total_bits": 512,
+      "exact_message": false,
+      "video_sha256": "025fd626ec64da591e98e81b840be34eba8c1e26505092e8c1968287da96206a",
+      "receipt_sha256": "41b4a67a6822ccbd5ffc07f5bdd4cafe890fa41dbc5c3a3ab112923d7bd885cf",
+      "retry_of_sha256": "e5a508fd402b4019eb5b650f330e0da88fd952b0cb9c2260777d01abdcb87ad3"
     },
     {
       "family": "hunyuan",

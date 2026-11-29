@@ -774,9 +774,9 @@ Each number counts correct information bits out of 512 on the same manifest case
 | blur | 512 | 493 | 248 | 255 | 512 |
 | drop | 250 | 320 | 241 | 237 | 512 |
 | insert | 370 | 286 | Failed | 237 | 499 |
-| clip | 466 | 349 | Failed | 237 | 505 |
+| clip | 466 | 349 | 269 | 237 | 505 |
 
-The original SIGMark clip and VideoMark insertion attempts exhausted GPU memory during extraction. The [original attempt records](../results/paper291_native_temporal_oom.json) identify the received MP4 and receipts. A VideoMark retry on the same 95-frame insertion MP4 completed and recovered 237/512 bits. Its 64 prediction bytes matched those from random deletion and contiguous deletion on this sample. SIGMark insertion and clip remain unscored.
+The original SIGMark clip and VideoMark insertion attempts exhausted GPU memory during extraction. The [original attempt records](../results/paper291_native_temporal_oom.json) identify the received MP4 and receipts. A VideoMark retry on the same 95-frame insertion MP4 completed and recovered 237/512 bits. Its 64 prediction bytes matched those from random deletion and contiguous deletion on this sample. A SIGMark clip retry recovered 269/512 bits. Its historical extraction receipt lacked a prediction digest. The separate recount verified the saved prediction against the scoring receipt. SIGMark insertion remains unscored.
 
 VideoMark blur on paper-291 completed on the original blurred MP4 after an out-of-memory failure. The audit links the retry to the failed receipt by SHA256. Both attempts count as one video.
 

@@ -1,0 +1,56 @@
+{
+  "video_id": "paper-003",
+  "map_seed": 0,
+  "source_sha256": "03bedd33e848e2abeb879ef1b5de84f49fa44dc324c726af55a7f8ffb11b25f7",
+  "payload": "complement of original paper-003 payload",
+  "conditions": {
+    "noise": {
+      "frames": 65,
+      "correct_bits": 512,
+      "total_bits": 512,
+      "exact_message": true,
+      "received_sha256": "8f776703a13ff57692543e4063af2ad00bd49711a68aaddab3dd3e88f68ae05a",
+      "prediction_sha256": "b48ff077eaf7499860a5bc4c991e1d8db86e6dfd2e5b470181da0cdc2542a0ea"
+    },
+    "compression": {
+      "frames": 65,
+      "correct_bits": 502,
+      "total_bits": 512,
+      "exact_message": false,
+      "received_sha256": "ba7ffb7d278c33a72a9d57ab14942004756e2625e6702697fdb47193bf36a187",
+      "prediction_sha256": "4c569a387ed2b0098095ea351079db77fbe79b964df5f75e6b87ea28eb82db0a"
+    },
+    "blur": {
+      "frames": 65,
+      "correct_bits": 512,
+      "total_bits": 512,
+      "exact_message": true,
+      "received_sha256": "57f7646cb883c0a3d3a1a8f1b86aaf617a75acbec8577f9f7177068230e77d31",
+      "prediction_sha256": "13e9b9f89e627868417f1b75c4cb69dea502556aa5d6ee5a7aee721f490aa8e6"
+    },
+    "drop": {
+      "frames": 35,
+      "correct_bits": 238,
+      "total_bits": 512,
+      "exact_message": false,
+      "received_sha256": "6aa65116deedca7e99a44ee046186e3b879cc853610b370f7b3d232fe675fc67",
+      "prediction_sha256": "75b13d6a84c4509d94b43193af7bc0d69318ded9746d44dd4a6891b401a0060b"
+    },
+    "insert": {
+      "frames": 95,
+      "correct_bits": 482,
+      "total_bits": 512,
+      "exact_message": false,
+      "received_sha256": "78d1232275de6092b26f939cf727bc9e9ec9e2b7adb7eb0eb6330673f2e3b594",
+      "prediction_sha256": "f93149f38fa795080a51304624e3a964ed9e221f171f8d37d35c8c856eeeafac"
+    },
+    "clip": {
+      "frames": 35,
+      "correct_bits": 500,
+      "total_bits": 512,
+      "exact_message": false,
+      "received_sha256": "b2ef1659d91ca00e133005d38ca2127ee4ada70f30406826d1563df2b572cc7f",
+      "prediction_sha256": "99e7e87a3131899809aab2300c2aa261339855cdfaa9f333ff389fbd21089af5"
+    }
+  }
+}

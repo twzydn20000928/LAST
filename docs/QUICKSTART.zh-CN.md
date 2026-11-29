@@ -160,6 +160,26 @@ python -m last.score_message --summary "$mine/attacks/summary.json" \
 
 例如，公开帆船视频的原消息占 35 字节，即 280 位文字和 232 位补零。重复 30 帧后，CPU 读对了 497/512 位，其中文字读对 272/280 位，补零读对 225/232 位，恢复的字节无法解码为 UTF-8。连续删除 30 帧时，这两部分全部恢复。要判断一条文本水印能否实际读出，可以同时查看 `exact_message` 和 `padded_text`。
 
+### 把写入操作接到已有生成代码里
+
+如果你已经能用 Hunyuan 或 Wan 生成视频，在最后一次去噪结束后取出潜变量 `endpoint`。论文配置下，它的形状是 `[1, 16, 17, 64, 64]`，分别对应批量、通道、潜时间、高和宽。下面两份文件可以沿用上一步生成的 32 字节密钥和 64 字节消息。从仓库根目录导入示例，在原程序调用 VAE 解码之前写入：
+
+```python
+from pathlib import Path
+from examples.endpoint_writer import mark_endpoint
+
+inputs = Path.home() / "last-my-video"
+marked = mark_endpoint(endpoint,
+                       (inputs / "secret.key").read_bytes(),
+                       (inputs / "message.bin").read_bytes())
+```
+
+随后用 `marked` 替换原程序送去缩放和解码的 `endpoint`。保留当前模型自己的缩放规则：Hunyuan 解码前除以 VAE 的 `scaling_factor`，Wan 使用逐通道的标准差和均值还原。两种调用都可在[生成代码](../src/last/smoke.py)中查看。成片导出后，用上面的 `last.extract` 读，再用 `last.score_message` 与原消息核对。
+
+在 Hunyuan 图生样本 `paper-003` 上，将原消息的 512 位全部取反后重新写入同一终点，独立读端从导出的 MP4 中读对了新消息的 512/512 位。[端到端记录](../results/endpoint_writer_replacement_paper003.json)
+
+用同一成片分别运行六项主攻击后，加噪和模糊各读对 512 位，压缩 502 位、随机删帧 238 位、插帧 482 位、连续删帧 500 位（每项 512 位）。六项都从原成片单独构造并重读 MP4。可用 `last.check_video` 省略 `--condition` 复跑七项条件（含原片）。[替换消息的逐项记录](../results/endpoint_writer_replacement_attacks_paper003.json)
+
 ### 测量水印引起的画面变化
 
 如果想同时测量画质，首次执行上面的 `last.smoke` 命令时去掉 `--marked-only`。程序运行一次扩散采样，再分别解码写入前后的潜变量，在同一输出目录生成 `reference.mp4` 和 `marked.mp4`。在 CPU 上比较这两个成片：
