@@ -303,6 +303,20 @@ chain. Denominators count selected windows; multiple windows can come from
 one video. This audit measures alignment on existing bits and videos without
 changing the blind decoder.
 
+Joining the drop and clip selections by video ID gives a within-video
+comparison at the same received length (35 frames). Here a hit means at least
+one intact four-frame window assigned to its correct source group.
+
+| Hit after random / contiguous deletion | Videos | Correct bits after random / contiguous deletion | Entire messages after random / contiguous deletion |
+|---|---:|---:|---:|
+| No / yes | 116 | 41,393 / 57,816 of 59,392 | 1 / 52 |
+| Yes / yes | 54 | 21,785 / 26,723 of 27,648 | 0 / 24 |
+
+All 170 contiguous deletions had a hit. Even within the 54 cases with a hit
+under both edits, the two recoveries differed. This grouping records the
+presence of a hit; it leaves the number and quality of the other windows
+uncontrolled.
+
 The same files also distinguish crossing a group boundary from assigning a
 wrong identity to an intact group. Under random deletion, 570/643 selected
 windows spanned source groups, 64 were intact and correctly identified, three
