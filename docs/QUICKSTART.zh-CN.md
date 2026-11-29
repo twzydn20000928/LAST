@@ -164,11 +164,11 @@ python -m last.score_message --summary "$mine/attacks/summary.json" \
 
 ### 把写入操作接到已有生成代码里
 
-如果你已经能用 Hunyuan 或 Wan 生成视频，在最后一次去噪结束后取出潜变量 `endpoint`。论文配置下，它的形状是 `[1, 16, 17, 64, 64]`，分别对应批量、通道、潜时间、高和宽。下面两份文件可以沿用上一步生成的 32 字节密钥和 64 字节消息。从仓库根目录导入示例，在原程序调用 VAE 解码之前写入：
+如果你已经能用 Hunyuan 或 Wan 生成视频，在最后一次去噪结束后取出潜变量 `endpoint`。论文配置下，它的形状是 `[1, 16, 17, 64, 64]`，分别对应批量、通道、潜时间、高和宽。下面两份文件可以沿用上一步生成的 32 字节密钥和 64 字节消息。在自己的生成程序里导入已安装的 LAST 包，在调用 VAE 解码之前写入：
 
 ```python
 from pathlib import Path
-from examples.endpoint_writer import mark_endpoint
+from last.writer import mark_endpoint
 
 inputs = Path.home() / "last-my-video"
 marked = mark_endpoint(endpoint,

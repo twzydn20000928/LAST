@@ -518,10 +518,10 @@ has its own codebook. The frozen VAE decodes the latent into the released video.
 **Add LAST to an existing generator.** The [Python example](examples/endpoint_writer.py)
 accepts the normalized diffusion endpoint, a private 32-byte key and a 64-byte
 message. At the end of denoising, before your pipeline rescales the endpoint
-for the VAE, call the following from a repository checkout:
+for the VAE, call the installed writer from your generation code:
 
 ```python
-from examples.endpoint_writer import mark_endpoint
+from last.writer import mark_endpoint
 
 marked = mark_endpoint(endpoint, key, message)
 ```
