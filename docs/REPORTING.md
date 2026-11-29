@@ -512,9 +512,9 @@ those references. For the official perceptual dimensions see [Quality](QUALITY.m
 
 **Sensitivity to the reference video.** We also decoded every frame and
 rescored both marked outputs against the same reference, first using LAST's
-reference and then LFG's. Across 57 Hunyuan I2V pairs ([48 pairs](../results/hunyuan_i2v_shared_reference_psnr48.json), [paper-047](../results/hunyuan_i2v_shared_reference_psnr_047.json), [paper-048](../results/hunyuan_i2v_shared_reference_psnr_048.json), [paper-049 through paper-053](../results/hunyuan_i2v_shared_reference_psnr_049_053.json) and [paper-054 and paper-055](../results/hunyuan_i2v_shared_reference_psnr_054_055.json)),
-the mean PSNRs for LAST / LFG were 32.260 / 23.270 dB using
-LAST's reference and 32.259 / 23.270 dB using LFG's. In
+reference and then LFG's. Across 96 Hunyuan I2V pairs ([48 pairs](../results/hunyuan_i2v_shared_reference_psnr48.json), [paper-047](../results/hunyuan_i2v_shared_reference_psnr_047.json), [paper-048](../results/hunyuan_i2v_shared_reference_psnr_048.json), [paper-049 through paper-053](../results/hunyuan_i2v_shared_reference_psnr_049_053.json) [paper-054 and paper-055](../results/hunyuan_i2v_shared_reference_psnr_054_055.json) and [paper-056 through paper-094](../results/hunyuan_i2v_shared_reference_psnr_056_094.json)),
+the mean PSNRs for LAST / LFG were 32.808 / 23.458 dB using
+LAST's reference and 32.808 / 23.458 dB using LFG's. In
 16 Hunyuan T2V pairs ([first 15](../results/hunyuan_t2v_shared_reference_psnr15.json), [paper-015](../results/hunyuan_t2v_shared_reference_psnr_015.json)),
 both choices gave 31.852 / 22.512 dB to three decimals. LAST had higher
 PSNR on every case under either choice. Across individual marked videos,
