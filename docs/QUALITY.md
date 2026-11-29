@@ -564,10 +564,10 @@ assert last.keys() == lfg.keys()
 print(Counter((last[key], lfg[key]) for key in last))
 ```
 
-The [November 28 scoring backlog](../results/quality-score-gaps-nov28.md) lists every fully supplied dimension awaiting an official score. It joins the input inventory with the same dimension reports used for Table 1. The nine rows cover 180 video evaluations. To rebuild this list from the repository root using only the Python standard library:
+The [November 29 scoring backlog](../results/quality-score-gaps-nov29.md) lists every fully supplied dimension awaiting an official score. It joins the input inventory with the same dimension reports used for Table 1. The eleven rows cover 220 video evaluations. Hunyuan I2V LFG now has all 20 inputs for each of Complex Landscape, Complex Plot and Composition. To rebuild this list from the repository root using only the Python standard library:
 
 ```bash
-PYTHONPATH=src python3 -S tools/quality_score_gaps.py --inventory results/quality_input_coverage_nov28.json \
+PYTHONPATH=src python3 -S tools/quality_score_gaps.py --inventory results/quality_input_coverage_nov29.json \
   --scores results/camera_motion/*_quality.json results/hunyuan_i2v_quality_six_dimensions_*.json \
   results/hunyuan_t2v_videomark_quality.json results/hunyuan_i2v_lfg_camera_quality.json
 ```
