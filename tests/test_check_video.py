@@ -25,7 +25,7 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
         (tmp_path / "donor.mp4").write_bytes(b"original donor")
         argv.extend(["--donor-reference", str(tmp_path / "donor.mp4")])
     if scored:
-        argv.extend(["--method", "lfg", "--memory-fraction", "0.8"])
+        argv.extend(["--method", "lfg", "--memory-fraction", "0.8", "--include-pre-bch"])
         message.write_bytes(bytes(64))
         argv.extend(["--message", str(message)])
 
@@ -34,7 +34,8 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
         calls.append(module)
         if module == "score_message":
             assert message in args and capture
-            return SimpleNamespace(stdout=json.dumps(dict(correct_bits=500, total_bits=512, bit_accuracy=500/512, exact_message=False)))
+            return SimpleNamespace(stdout=json.dumps(dict(correct_bits=500, total_bits=512, bit_accuracy=500/512, exact_message=False,
+                                                        raw_information_correct=498, changed_information_bits=2)))
         assert message not in args
         dest = Path(args[args.index("--output") + 1])
         if module == "attack_video":
@@ -45,6 +46,7 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
             dest.mkdir()
             (dest / "received.mp4").write_bytes(b"edited")
         else:
+            assert ("--include-pre-bch" in args) == scored
             assert args[args.index("--method") + 1] == ("lfg" if scored else "last")
             assert args[args.index("--memory-fraction") + 1] == (0.8 if scored else 0.20)
             assert args[args.index("--device") + 1] == "cpu"
@@ -66,6 +68,7 @@ def test_payload_only_reaches_optional_scorer(tmp_path, monkeypatch, scored, con
     assert f"[MP4]({row['received_video']})" in table
     assert f"[prediction]({row['prediction']})" in table
     assert f"Watermark reader: {summary['method'].upper()}" in table
+    assert ("498/512 | 500/512 | 2" in table) == scored
     assert row["elapsed_seconds"] >= 0
     assert f"| {row['elapsed_seconds']:.2f} |" in table
     expected_bch = condition == "natural30"
