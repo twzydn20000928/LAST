@@ -13,6 +13,10 @@ from watermarks.writer import mark_endpoint
 
 def load_vae(model, family):
     cls = AutoencoderKLHunyuanVideo if family == "hunyuan" else AutoencoderKLWan
+    declared = cls.load_config(model, subfolder="vae", local_files_only=True).get("_class_name")
+    if declared != cls.__name__:
+        raise ValueError(f"The vae/ directory declares {declared!r}; "
+                         f"--family {family} requires {cls.__name__}.")
     vae = cls.from_pretrained(model, subfolder="vae", torch_dtype=torch.float32, local_files_only=True)
     vae.enable_tiling()
     return vae
@@ -69,10 +73,13 @@ def generate(model, family, prompt, image, seed, key, payload, output):
 
 def recover(model, family, video, key, device):
     import numpy as np
+    from pathlib import Path
+    if not Path(video).is_file():
+        raise FileNotFoundError(video)
+    vae = load_vae(model, family).to(device)
     frames = load_mp4(video)
     if not frames or any(frame.size != (512, 512) for frame in frames):
         raise ValueError("Expected a nonempty 512 x 512 video")
-    vae = load_vae(model, family).to(device)
     scores, _ = extract(frames, vae, VideoProcessor(vae_scale_factor=8), family,
                         torch.from_numpy(codebook(key)), progress=True)
     bits, _ = BCH512().decode(scores.numpy())
