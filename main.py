@@ -35,10 +35,21 @@ def main():
         payload = args.message.read_bytes() if args.message else os.urandom(64)
         if len(payload) != 64:
             parser.error("The message must contain 64 bytes")
-        args.output.mkdir(parents=True)
-        (args.output / "secret.key").write_bytes(key)
-        (args.output / "message.bin").write_bytes(payload)
-        generate(args.model, args.family, args.prompt, args.image, args.seed, key, payload, args.output / "marked.mp4")
+        if not (args.model / "model_index.json").is_file():
+            parser.error("Generation requires a full Diffusers checkpoint with model_index.json")
+        if not torch.cuda.is_available():
+            parser.error("Generation requires a CUDA GPU")
+        from tempfile import TemporaryDirectory
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=args.output.parent) as staging:
+            bundle = Path(staging) / "bundle"
+            bundle.mkdir()
+            generate(args.model, args.family, args.prompt, args.image, args.seed, key, payload, bundle / "marked.mp4")
+            (bundle / "secret.key").write_bytes(key)
+            (bundle / "message.bin").write_bytes(payload)
+            if os.path.lexists(args.output):
+                parser.error("The output path was created during generation")
+            bundle.rename(args.output)
     else:
         payload = recover(args.model, args.family, args.video, key, args.device)
         args.output.parent.mkdir(parents=True, exist_ok=True)

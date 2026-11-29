@@ -32,9 +32,11 @@ Add `--device cpu` for CPU extraction. The reader needs the secret key and the m
 
 ## Generate with your own watermark
 
-With the complete local T2V checkpoint:
+Download the complete T2V checkpoint into the same directory, then generate a marked video:
 
 ```bash
+huggingface-cli download hunyuanvideo-community/HunyuanVideo \
+  --revision e8c2aaa66fe3742a32c11a6766aecbf07c56e773 --local-dir checkpoints/hunyuan
 python main.py generate --family hunyuan --model checkpoints/hunyuan \
   --prompt "A small boat sails across a lake" --seed 42 --output outputs/boat
 ```
