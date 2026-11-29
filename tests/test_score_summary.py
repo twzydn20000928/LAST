@@ -6,6 +6,15 @@ import pytest
 from last.score_message import score_prediction, score_summary
 
 
+def test_decoder_changes_are_counted_on_information_bits_only():
+    raw = bytes.fromhex("80" + "00" * 63)
+    final = bytes.fromhex("40" + "00" * 63)
+    result = score_prediction(bytes(64), {"message_hex": final.hex(),
+                              "pre_bch_information_hex": raw.hex()}, False)
+    assert result["raw_information_correct"] == result["correct_bits"] == 511
+    assert result["changed_information_bits"] == 2
+
+
 def test_padded_text_splits_utf8_bytes_from_padding():
     expected = "水".encode().ljust(64, b"\x00")
     recovered = bytearray(expected)

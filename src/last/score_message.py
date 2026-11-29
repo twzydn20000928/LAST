@@ -5,18 +5,30 @@ import json
 from pathlib import Path
 
 
+def differing_bits(a, b):
+    return sum(bin(x ^ y).count("1") for x, y in zip(a, b))
+
+
 def score_prediction(expected, receipt, show_errors, padded_text=False):
+    if len(expected) != 64:
+        raise ValueError("Expected a 64-byte original message")
     predicted = bytes.fromhex(receipt["message_hex"])
     if len(predicted) != 64:
         raise ValueError("Expected a 64-byte prediction")
-    errors = sum(bin(a ^ b).count("1") for a, b in zip(expected, predicted))
+    errors = differing_bits(expected, predicted)
     score = {"correct_bits": 512 - errors, "total_bits": 512,
              "bit_accuracy": (512 - errors) / 512, "exact_message": errors == 0}
+    if "pre_bch_information_hex" in receipt:
+        raw = bytes.fromhex(receipt["pre_bch_information_hex"])
+        if len(raw) != 64:
+            raise ValueError("Expected 512 pre-BCH information decisions")
+        score["raw_information_correct"] = 512 - differing_bits(expected, raw)
+        score["changed_information_bits"] = differing_bits(raw, predicted)
     if padded_text:
         body = expected.rstrip(b"\x00")
         body.decode("utf-8")
         body_bits = 8 * len(body)
-        body_errors = sum(bin(a ^ b).count("1") for a, b in zip(body, predicted))
+        body_errors = differing_bits(body, predicted[:len(body)])
         padding_bits = 512 - body_bits
         try:
             predicted.rstrip(b"\x00").decode("utf-8")
