@@ -16,4 +16,9 @@ def group_code(key: bytes, group: int, dimension=DIMENSION, bits=CODE_BITS):
     return np.ascontiguousarray(q.T, dtype=np.float32)
 
 def codebook(key, groups=16):
-    return np.stack([group_code(key, g) for g in range(groups)])
+    if groups < 1:
+        raise ValueError("At least one time group is required")
+    codes = np.empty((groups, CODE_BITS, DIMENSION), dtype=np.float32)
+    for group in range(groups):
+        codes[group] = group_code(key, group)
+    return codes
