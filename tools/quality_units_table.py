@@ -17,12 +17,17 @@ def recount(manifest_path, paths, primary=None, fidelity=None):
     clean = {}
     if primary is not None:
         from last.robustness_table import verify_observations
-        report = json.loads(primary.read_bytes())
-        if report.get("artifact_verification") is not True or report.get("manifest_sha256") != manifest_digest:
-            raise ValueError("Primary report must be audited against the same manifest")
-        verify_observations(report)
-        clean = {(r["family"], r["mode"], r["method"], r["video_id"]): r["video_sha256"]
-                 for r in report["audited_observations"] if r["condition"] == "clean"}
+        for path in ([primary] if isinstance(primary, Path) else primary):
+            report = json.loads(path.read_bytes())
+            if report.get("artifact_verification") is not True or report.get("manifest_sha256") != manifest_digest:
+                raise ValueError("Primary report must be audited against the same manifest")
+            verify_observations(report)
+            for row in report["audited_observations"]:
+                if row["condition"] == "clean":
+                    key = (row["family"], row["mode"], row["method"], row["video_id"])
+                    if key in clean:
+                        raise ValueError(f"Duplicate clean primary observation: {key}")
+                    clean[key] = row["video_sha256"]
     if fidelity is not None:
         if primary is not None:
             raise ValueError("Choose one source of MP4 fingerprints")
@@ -87,7 +92,8 @@ if __name__ == "__main__":
     parser.add_argument("--manifest", type=Path, default=Path("configs/primary_manifest.json"))
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--fidelity", type=Path, help="Verify marked and unmarked videos against LAST fidelity records")
-    source.add_argument("--primary", type=Path, help="Verify each scored MP4 against an audited clean primary observation")
+    source.add_argument("--primary", type=Path, action="append",
+                        help="Verify scored MP4s against audited clean observations; repeat for disjoint reports")
     parser.add_argument("units", type=Path, nargs="+")
     args = parser.parse_args()
     print(json.dumps(recount(args.manifest, args.units, args.primary, args.fidelity), indent=2, allow_nan=False))

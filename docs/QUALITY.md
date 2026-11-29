@@ -675,6 +675,17 @@ videos. On the remaining three, LFG scored one and LAST scored zero.
 Recount the [LFG scoring units](../results/hunyuan_i2v_lfg_camera_units.json)
 against the primary marked-video fingerprints with
 `python tools/quality_units_table.py results/hunyuan_i2v_lfg_camera_units.json --primary results/hunyuan_i2v_primary20.json`.
+
+To verify dimensions whose scored videos come from separate primary batches,
+pass each disjoint report once. This example checks the fingerprints of all
+40 LAST MP4s and recomputes Camera Motion (0.25) and Composition (0.55).
+
+```bash
+python tools/quality_units_table.py \
+  results/hunyuan_i2v_quality_units/{camera,composition}_all20_last.json \
+  --primary results/hunyuan_i2v_primary20.json \
+  --primary results/hunyuan_i2v_primary_056_094.json
+```
 This is one of the 18 dimensions in the overall V-score.
 
 ### Matched Hunyuan T2V camera motion
