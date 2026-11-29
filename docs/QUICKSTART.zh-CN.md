@@ -172,6 +172,8 @@ python -m last.score_message --summary "$mine/attacks/summary.json" \
 
 在同一视频上测试多个攻击时，也可给 `last.check_video` 加上 `--include-pre-bch`。同时提供 `--message` 时，`summary.md` 会逐项列出纠错前后的正确位数和改变的消息位数。若接收方只有密钥，可先保存预测，再由发送方用原消息运行上述 `last.score_message --summary` 命令。
 
+例如，Hunyuan 图生样本 `paper-000` 加噪后，纠错前读对 508/512 个消息位，纠错后读对 512/512 个。此时 `changed_information_bits` 为 4，而 `corrected_bits` 为 6，另外两处修改落在校验位上。同一样本随机删帧后，纠错前后均为 371/512，译码器报告失败，读端保留原始消息位预测。
+
 若原消息是用 `--text` 写入的 UTF-8 文字，可在上述评分命令中加上 `--padded-text`，分别查看文字和末尾补零部分的正确位数。
 
 例如，公开帆船视频的原消息占 35 字节，即 280 位文字和 232 位补零。重复 30 帧后，CPU 读对了 497/512 位，其中文字读对 272/280 位，补零读对 225/232 位，恢复的字节无法解码为 UTF-8。连续删除 30 帧时，这两部分全部恢复。要判断一条文本水印能否实际读出，可以同时查看 `exact_message` 和 `padded_text`。
