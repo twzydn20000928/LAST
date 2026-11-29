@@ -46,6 +46,8 @@ python main.py generate --family hunyuan --model checkpoints/hunyuan \
 
 The new directory contains `marked.mp4`, `secret.key` and `message.bin`. To supply your own, use `--key` (32 bytes) and `--message` (64 bytes). Keep your key private. For image-to-video, add `--image path/to/image.png` and choose its I2V checkpoint. For Wan 2.2, select `--family wan22` and the corresponding T2V or I2V model. Both use 50 sampling steps, 65 frames, 512 × 512 and 8 fps.
 
+Hunyuan uses flow-matching Euler sampling with shift 7 and guidance scale 6. Wan uses UniPC with flow sigmas, shift 5 and guidance scale 5. Both adapters load the diffusion model in bfloat16 and decode the marked latent with a float32 VAE.
+
 ## Test robustness
 
 Apply one attack, then run the same blind extraction on the edited MP4:

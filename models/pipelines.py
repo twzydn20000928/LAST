@@ -57,7 +57,7 @@ def generate(model, family, prompt, image, seed, key, payload, output):
         if component is not None:
             component.to("cpu")
             setattr(pipe, name, None)
-    vae.to("cuda")
+    vae.to(device="cuda", dtype=torch.float32)
     torch.cuda.empty_cache()
     latent = mark_endpoint(endpoint, key, payload)
     if family == "hunyuan":
