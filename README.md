@@ -63,4 +63,6 @@ python examples/score.py outputs/demo/expected.bin outputs/demo/drop.bin
 | duplicate30, interpolate30, natural30 | Duplicate, interpolate or insert 30 natural frames. For natural insertion add `--donor unmarked.mp4` |
 | drop30_crf28 | Randomly delete 30 frames and encode at CRF 28 |
 
-Use the same video ID and map seed (`--seed 0` through `4`) to compare temporal edits. A score of 511/512 means one information bit is wrong and the whole message was not recovered.
+Use the same video ID and map seed (`--seed 0` through `4`) to compare temporal edits.
+
+For reference, the research implementation recovered all 512 bits from the bundled sailboat on both CPU and NVIDIA L40. With the `drop` command above and its default seed 0, 35 frames remained. From that same edited MP4 it recovered 472/512 bits on CPU and 471/512 on the L40. Both runs recovered part of the message; only the clean runs recovered it exactly.
