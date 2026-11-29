@@ -543,25 +543,15 @@ overall V-score require separate measurements.
 
 On these 20 Camera Motion cases, all five videos satisfying the official criterion under LAST also satisfied it under LFG. Three additional videos satisfied it only under LFG; the other twelve scored zero under both methods. The reference from the LAST generation branch scored 7/20. The 20 videos comprise five prompts with four seeds each. This paired comparison measures adherence to the specified camera motion.
 
-After verifying the score files with the Table 1 workflow, reproduce the binary counts from the repository root:
+To compare LAST with LFG, run these commands from the repository root with
+Python 3. Each command checks the scored MP4 fingerprints and joins the two
+sets of observations by their frozen sample IDs before counting wins and ties.
 
-```python
-import json
-from collections import Counter
-from pathlib import Path
-
-root = Path("results")
-def camera_scores(path):
-    report = json.loads(path.read_bytes())
-    assert report["dimension"] == "Camera_Motion"
-    scores = {unit["videos"][0]["video_id"]: unit["score"] for unit in report["units"]}
-    assert len(scores) == 20 and set(scores.values()) <= {0, 1}
-    return scores
-
-last = camera_scores(root / "hunyuan_i2v_quality_units/camera_all20_last.json")
-lfg = camera_scores(root / "hunyuan_i2v_lfg_camera_units.json")
-assert last.keys() == lfg.keys()
-print(Counter((last[key], lfg[key]) for key in last))
+```bash
+PYTHONPATH=src python3 -S tools/paired_quality_units.py --primary results/hunyuan_i2v_primary20.json \
+  results/hunyuan_i2v_quality_units/camera_all20_last.json results/hunyuan_i2v_lfg_camera_units.json
+PYTHONPATH=src python3 -S tools/paired_quality_units.py --primary results/hunyuan_i2v_primary_056_094.json \
+  results/hunyuan_i2v_quality_units/composition_all20_last.json results/hunyuan_i2v_lfg_composition_units.json
 ```
 
 The [November 29 scoring backlog](../results/quality-score-gaps-nov29.md) lists every fully supplied dimension awaiting an official score. It joins the input inventory with the same dimension reports used for Table 1. The ten rows cover 200 video evaluations. Hunyuan I2V LFG still has 20 inputs awaiting scores for each of Complex Landscape and Complex Plot. Its completed [Composition scoring units](../results/hunyuan_i2v_lfg_composition_units.json) average 0.54, compared with 0.55 each for LAST and the unmarked reference across the same five prompts and four seeds. LAST and LFG tie on 19 videos, and LAST scores higher on one. To rebuild this list from the repository root using only the Python standard library:
