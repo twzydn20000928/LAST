@@ -37,6 +37,7 @@ Diversity uses prompt groups as scoring units. Other dimensions use videos.
 | I2V | LAST | Diversity | 0.2455 | 3/3 |
 | I2V | LAST | Dynamic_Spatial_Relationship | 0.2500 | 20/20 |
 | I2V | LFG | Camera_Motion | 0.4000 | 20/20 |
+| I2V | LFG | Composition | 0.5400 | 20/20 |
 | I2V | No-mark | Camera_Motion | 0.3500 | 20/20 |
 | I2V | No-mark | Complex_Landscape | 0.1300 | 20/20 |
 | I2V | No-mark | Complex_Plot | 0.0700 | 20/20 |
