@@ -4,3 +4,7 @@ __pycache__/
 outputs/
 checkpoints/
 *.key
+*.bin
+*.safetensors
+*.mp4
+!examples/sailboat.mp4
