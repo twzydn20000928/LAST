@@ -11,7 +11,7 @@ PYTHONPATH=src python3 -S tools/matched_primary_methods.py --family hunyuan --mo
   --methods last lfg --first 3 --reports results/hunyuan_i2v_primary24.json
 ```
 
-它从逐视频记录汇总冻结清单的前三条视频，每条包含七种条件。以随机删帧（drop）为例，LAST 共读对 1,121/1,536 位，括号里的 0/3 表示三条视频均有消息位出错。这次计算只读取已有记录。要从真实 MP4 重新提取，可以继续下面的步骤。公开帆船原片在共享服务器上用四个 CPU 线程提取约 38 分钟。
+它从逐视频记录汇总冻结清单的前三条视频，每条包含七种条件。以随机删帧（drop）为例，LAST 共读对 1,121/1,536 位，括号里的 0/3 表示三条视频均有消息位出错。这次计算只读取已有记录。要从真实 MP4 重新提取，可以继续下面的步骤。对同一条 65 帧原片，盲提取在共享 NVIDIA L40 上实测 86.4 秒，四线程 CPU 上实测 37.8 分钟，两端均读对 512/512 位。安装依赖和下载权重另计。[GPU 实测](../results/public_sailboat_minimal_cuda.json) · [CPU 实测](../results/public_sailboat_cpu_clean.json)
 
 ## 1. 读出公开视频里的文字
 
@@ -60,6 +60,8 @@ cat "$work/two-deletions/summary.md"
 | 随机删除 | 471/512 | 91.99% | 否 |
 | 插入 30 帧噪声 | 408/512 | 79.69% | 否 |
 | 连续删除 | 512/512 | 100% | 是 |
+
+随机删除后的同一份 35 帧 MP4，用四线程 CPU 提取读对 472/512 位，GPU 读对 471/512 位；两个设备的预测相差一位，均未恢复整串消息。[CPU 删帧实测](../results/public_sailboat_cpu_drop.json) · [GPU 删帧实测](../results/public_sailboat_minimal_cuda_drop.json)
 
 上面的命令只执行两种删帧。要复测插帧一行，增加 `--condition insert` 并指定新的输出目录。移除全部 `--condition` 参数则运行原片和全部六项主表攻击。附录的组合攻击可用 `--condition drop30_crf28` 单独测试。[原始评分](../results/public_sailboat_attacks.json) · [附录八项攻击设置](STRESS.md)
 

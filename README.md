@@ -63,7 +63,14 @@ For one CPU-only trial, replace the two condition flags with
 `--device cpu --condition clip` and use a fresh output directory. This deletes
 30 consecutive frames. On the bundled clip the archived CPU prediction
 matched all 512 bits from the remaining 35 frames. Randomly deleting the same
-number of frames (`drop`) recovered 471/512 bits in the demo results.
+number of frames (`drop`) recovered 472/512 bits on CPU and 471/512 on CUDA
+from the same received MP4. One predicted bit differed between devices.
+[CPU deletion result](results/public_sailboat_cpu_drop.json) · [CUDA deletion result](results/public_sailboat_minimal_cuda_drop.json)
+
+For the 65-frame original, blind extraction took 86.4 seconds on a shared
+NVIDIA L40 and 37.8 minutes with four CPU threads. Both recovered 512/512
+bits. These measurements exclude installing packages and downloading weights.
+[CUDA clean result](results/public_sailboat_minimal_cuda.json) · [CPU clean result](results/public_sailboat_cpu_clean.json)
 
 To compare LAST with the repository's LFG-WM adaptation on one case, run
 `last.check_video` separately on each method's own marked MP4 and key. Use
