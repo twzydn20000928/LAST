@@ -82,5 +82,9 @@ def recover(model, family, video, key, device):
         raise ValueError("Expected a nonempty 512 x 512 video")
     scores, _ = extract(frames, vae, VideoProcessor(vae_scale_factor=8), family,
                         torch.from_numpy(codebook(key)), progress=True)
-    bits, _ = BCH512().decode(scores.numpy())
+    bits, status = BCH512().decode(scores.numpy())
+    if status["bch_success"]:
+        print(f"BCH parity check passed ({status['corrected_bits']} corrected codeword bits).")
+    else:
+        print("BCH decoding failed. Returning the 512 uncorrected information bits.")
     return np.packbits(bits, bitorder="big").tobytes()

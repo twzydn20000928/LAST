@@ -28,7 +28,7 @@ python main.py extract --family hunyuan --model checkpoints/hunyuan \
 python examples/score.py outputs/demo/expected.bin outputs/demo/recovered.bin
 ```
 
-Add `--device cpu` for CPU extraction. The reader needs the secret key and the matching VAE. The expected message is used only by the scoring script.
+Add `--device cpu` for CPU extraction. The reader needs the secret key and the matching VAE. It reports the BCH parity-check result and writes a 64-byte prediction even when error correction fails. To check exact recovery, compare that file with the expected message using the scoring script.
 
 ## Generate with your own watermark
 
