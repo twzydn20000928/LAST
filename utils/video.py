@@ -1,35 +1,60 @@
-"""Explicit FFmpeg H.264 round trips; no in-memory result substituted for MP4."""
-from pathlib import Path
+"""Read RGB frames and publish completed H.264 videos."""
+import os
 import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import numpy as np
+
 
 def export_mp4(frames, path, crf=18, fps=8, *, demo_codec_threads=False):
     import imageio_ffmpeg
-    first=np.asarray(frames[0],dtype=np.uint8);h,w=first.shape[:2]
-    command=[imageio_ffmpeg.get_ffmpeg_exe(),'-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','pipe:0','-an','-c:v','libx264','-crf',str(crf),'-pix_fmt','yuv420p',str(path)]
-    if demo_codec_threads:
-        options = command.index("-crf")
-        command[options:options] = ["-threads", "16", "-x264-params", "lookahead_threads=2"]
-    process=subprocess.Popen(command,stdin=subprocess.PIPE)
-    try:
-        for frame in frames:
-            a=np.asarray(frame,dtype=np.uint8)
-            if a.shape!=first.shape:raise ValueError('Inconsistent frame shape')
-            process.stdin.write(a.tobytes())
-        process.stdin.close()
-        if process.wait()!=0:raise RuntimeError('FFmpeg export failed')
-    except BaseException:
-        process.kill();process.wait();raise
+
+    path = Path(path)
+    shape = np.asarray(frames[0]).shape
+    height, width = shape[:2]
+    with TemporaryDirectory(dir=path.parent) as staging:
+        encoded = Path(staging) / "encoded.mp4"
+        command = [
+            imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
+            "-r", str(fps), "-i", "pipe:0", "-an", "-c:v", "libx264",
+        ]
+        if demo_codec_threads:
+            command.extend(["-threads", "16", "-x264-params", "lookahead_threads=2"])
+        command.extend(["-crf", str(crf), "-pix_fmt", "yuv420p", str(encoded)])
+        with subprocess.Popen(command, stdin=subprocess.PIPE) as process:
+            try:
+                with process.stdin as stream:
+                    for frame in frames:
+                        pixels = np.asarray(frame, dtype=np.uint8)
+                        if pixels.shape != shape:
+                            raise ValueError("Inconsistent frame shape")
+                        stream.write(pixels.tobytes())
+            except BaseException:
+                process.kill()
+                raise
+            if process.wait() != 0:
+                raise RuntimeError("FFmpeg export failed")
+        # Publish only the complete MP4; a concurrent writer keeps its own output.
+        os.link(encoded, path)
     return command
+
 
 def load_mp4(path):
     import cv2
     from PIL import Image
-    cap=cv2.VideoCapture(str(path));frames=[]
-    while True:
-        ok,frame=cap.read()
-        if not ok:break
-        frames.append(Image.fromarray(cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)))
-    cap.release()
-    if not frames:raise ValueError(f'No decodable frames: {path}')
+
+    capture = cv2.VideoCapture(str(path))
+    frames = []
+    try:
+        while True:
+            ok, frame = capture.read()
+            if not ok:
+                break
+            frames.append(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+    finally:
+        capture.release()
+    if not frames:
+        raise ValueError(f"No decodable frames: {path}")
     return frames
