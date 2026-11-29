@@ -1,21 +1,6 @@
 __pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
+*.pyc
 .venv/
-build/
-dist/
-runs/
-models/
-data/
-*.pt
-*.safetensors
-*.npy
-*.npz
+outputs/
+checkpoints/
 *.key
-*.decoded.json
-.env
-*private*
-# CI acquires external sources and generates private native state locally.
-.ci-upstream/
-.ci-probes/
