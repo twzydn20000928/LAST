@@ -439,12 +439,12 @@ python tools/deletion_chain_audit.py --root /private/primary --report results/hu
 
 Both attacks retain 35 of the 65 frames. For random deletion, 6 of the 74 selected windows contained all four frames of their predicted group. For contiguous deletion, 136 of 147 did. The corresponding correct-bit counts sum to 8,122 and 10,592 out of 10,752. Each command checks the archived receipt digests and the frozen attack maps before classifying windows.
 
-### Hunyuan I2V paired differences on 96 videos
+### Hunyuan I2V paired differences on 98 videos
 
-The [96-video report](../results/hunyuan_i2v_intervals96.json) covers paper-000
-through paper-094 and paper-291 across 22 prompts. The table below gives
+The [98-video report](../results/hunyuan_i2v_intervals98.json) covers paper-000
+through paper-096 and paper-291 across 22 prompts. The table below gives
 accuracy differences with 95% intervals from 10,000 paired resamples of
-whole prompts. Across the 96 videos, the win/tie/loss counts for LAST versus LFG were 73/1/22 for random deletion, 93/0/3 for noise-frame insertion, 96/0/0 for contiguous removal.
+whole prompts. Across the 98 videos, the win/tie/loss counts for LAST versus LFG were 73/1/24 for random deletion, 95/0/3 for noise-frame insertion, 98/0/0 for contiguous removal.
 Intervals describe resampling within this observed subset of the 400-video plan.
 
 ```bash
@@ -462,8 +462,9 @@ python tools/paired_primary_intervals.py --report results/hunyuan_i2v_primary40.
   --additional-report results/hunyuan_i2v_primary_054.json \
   --additional-report results/hunyuan_i2v_primary_055.json \
   --additional-report results/hunyuan_i2v_primary_056_094.json \
+  --additional-report results/hunyuan_i2v_primary_095_096.json \
   --additional-report results/hunyuan_i2v_primary_slice291.json \
-  --output paired-intervals-96.json
+  --output paired-intervals-98.json
 ```
 
 ### Four paired subsets under temporal attacks
@@ -472,7 +473,7 @@ Entries give the mean paired bit-accuracy difference (LAST minus LFG, percentage
 
 | Pipeline | Paired videos / distinct prompts | Random deletion | Noise-frame insertion | Contiguous removal |
 |---|---:|---:|---:|---:|
-| Hunyuan I2V | 96 / 22 | +8.70 (5.04, 12.90) | +23.39 (20.39, 27.01) | +20.33 (17.98, 23.27) |
+| Hunyuan I2V | 98 / 22 | +8.30 (4.34, 12.90) | +23.43 (20.56, 27.00) | +20.22 (17.88, 23.24) |
 | Hunyuan T2V | 16 / 4 | +12.10 (6.31, 18.33) | +33.70 (28.42, 38.34) | +22.91 (18.38, 26.66) |
 | Wan-2.2 I2V | 15 / 4 | +0.78 (-8.59, 11.50) | +27.60 (18.79, 34.91) | +18.03 (9.83, 27.10) |
 | Wan-2.2 T2V | 15 / 4 | +6.89 (2.49, 11.91) | +29.84 (21.68, 37.36) | +19.09 (14.38, 24.47) |
