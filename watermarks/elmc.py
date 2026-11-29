@@ -15,6 +15,7 @@ def transform(z, inverse=False):
     return a.T @ z @ b if inverse else a @ z @ b.T
 
 def selected(spectrum):
+    # Keep 111 coefficients per channel: omit the first entry in the 8 x 14 band.
     block = spectrum[..., 8:16, 8:22]
     if block.shape[-3:] != (16, 8, 14):
         raise ValueError("Expected [...,16 channels,>=16,>=22] spectrum")
@@ -28,25 +29,42 @@ def scatter(v, height=64, width=64):
     return full
 
 def margin_profile(mu=.5, groups=16, device="cpu"):
-    p = torch.full((groups,), float(mu), device=device)
-    p[0] = 0
-    if groups >= 4: p[3] = 2 * mu
-    return p
+    """Use a zero signed margin in group 0 and twice the base margin in group 3."""
+    margins = torch.full((groups,), float(mu), device=device)
+    margins[0] = 0
+    if groups >= 4:
+        margins[3] = 2 * mu
+    return margins
+
 
 def embed(latents, codes, signs, mu=.5):
-    if latents.shape != (1,16,17,64,64): raise ValueError("Expected normalized65-frame512-square latents")
-    z = latents.float(); c = codes.to(device=z.device, dtype=torch.float32)
-    if c.shape != (16,592,1776): raise ValueError("Wrong protocol codebook")
-    b = torch.as_tensor(signs, device=z.device, dtype=torch.float32)
-    if b.shape != (592,) or not bool(torch.all((b==1)|(b==-1))): raise ValueError("Expected592 signs")
-    groups = z[0,:,1:].permute(1,0,2,3)
-    f = selected(transform(groups)); r = torch.einsum('gmd,gd->gm',c,f)
-    p = margin_profile(mu,device=z.device)
-    delta = b*torch.relu(p[:,None]-r*b)
-    update = torch.einsum('gmd,gm->gd',c,delta)
-    result = z.clone();result[0,:,1:] += transform(scatter(update),inverse=True).permute(1,0,2,3)
-    return result
+    """Enforce one signed correlation margin per group and BCH codeword bit."""
+    if latents.shape != (1, 16, 17, 64, 64):
+        raise ValueError("Expected normalized latents for a 65-frame, 512 x 512 video")
+    endpoint = latents.float()
+    codes = codes.to(device=endpoint.device, dtype=torch.float32)
+    if codes.shape != (16, 592, 1776):
+        raise ValueError("Expected 16 group codebooks with 592 directions of length 1776")
+    signs = torch.as_tensor(signs, device=endpoint.device, dtype=torch.float32)
+    if signs.shape != (592,) or not bool(torch.all((signs == 1) | (signs == -1))):
+        raise ValueError("Expected 592 codeword signs, each +1 or -1")
+
+    # Latent frame 0 is the causal prefix. Each later latent frame encodes one group.
+    groups = endpoint[0, :, 1:].permute(1, 0, 2, 3)
+    frequencies = selected(transform(groups))
+    correlations = torch.einsum("gmd,gd->gm", codes, frequencies)
+    margins = margin_profile(mu, device=endpoint.device)
+    # For a sign b and current projection r, add b * max(0, margin - b*r).
+    # A zero margin still corrects a projection pointing in the wrong direction.
+    correction = signs * torch.relu(margins[:, None] - correlations * signs)
+    band_update = torch.einsum("gmd,gm->gd", codes, correction)
+    latent_update = transform(scatter(band_update), inverse=True)
+    marked = endpoint.clone()
+    marked[0, :, 1:] += latent_update.permute(1, 0, 2, 3)
+    return marked
+
 
 def feature(normalized_five_frame_latents):
-    f = selected(transform(normalized_five_frame_latents[0,:,1].float()))
-    return f / (f.square().mean().sqrt() + 1e-8)
+    """Read the same frequency band from the latent group following the prefix."""
+    frequencies = selected(transform(normalized_five_frame_latents[0, :, 1].float()))
+    return frequencies / (frequencies.square().mean().sqrt() + 1e-8)
