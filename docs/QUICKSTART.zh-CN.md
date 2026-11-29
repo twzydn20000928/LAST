@@ -135,6 +135,16 @@ python -m last.score_message --message "$mine/message.bin" --prediction "$mine/p
 
 生成的成片位于 `$mine/run/marked.mp4`，新密钥位于 `$mine/secret.key`。文字最多占 64 个 UTF-8 字节。需要写入任意 512 位数据时，可将 `--text` 换为 `--message-file` 并提供恰好 64 字节的文件。[图生视频与 Wan-2.2 用法](../README.md#generate-and-evaluate-your-own-video)
 
+要让接收方用同一把私钥读取第二条视频，可以给第二个样本指定第一条视频的密钥。下面准备一个新提示词、种子和消息，并把它们放在单独的目录中。
+
+```bash
+second="$HOME/last-second-video"
+python -m last.cli prepare-video --output "$second" --key-file "$mine/secret.key" \
+  --prompt "A red kayak passes a stone bridge" --seed 43 --text "我的第二段视频"
+```
+
+随后用前面的生成命令，把其中的 `$mine` 换成 `$second`。接收方提取时可继续使用第一条视频的密钥。核对第二条视频的比特准确率时，使用 `$second/message.bin`。
+
 如果写入的是二进制文件，接收方可以从预测中取回完整的 64 个字节，包括末尾的零。发送方持有原文件时，再用 `cmp` 逐字节核对。两文件相同会返回状态码 0，有差异会返回 1。
 
 ```bash
