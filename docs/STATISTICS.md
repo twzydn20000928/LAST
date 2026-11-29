@@ -190,6 +190,34 @@ Run `python tools/deletion_group_survival.py --report results/hunyuan_i2v_paired
 For the supplementary PSNR and SSIM intervals, run `python tools/fidelity_intervals.py results/hunyuan_i2v_paired_fidelity_first13.json`. Use `--method lfg` for the LFG adaptation. Each video contributes one measurement against its own paired reference. The 10,000 draws sample entire prompt clusters with replacement and retain all videos for each drawn cluster. The current prefix spans only four prompts and cannot establish population-level precision. V-score requires separate dimension-level scoring.
 Primary deletion snapshot: `python tools/primary_deletion_errors.py --root /private/primary` scans original Hunyuan I2V LAST attack receipts and verifies the manifest case, primary frame map, marked MP4 and received MP4. The [observations](../results/hunyuan_i2v_primary_deletion_errors.json) cover 170 videos; eight legacy receipts lacked a recorded received-file hash and were excluded. Of 170, one recovered the whole message, 169 returned a wrong message with BCH failure, and none returned a wrong message with BCH success. Median post-decoding error was 130/512. Results from replayed extractions are tracked separately.
 On the same 170 primary deletion receipts, all 170 used the consistency-chain route. Among 643 selected windows, 154/87/166/172/64 had respectively 0/1/2/3/4 received frames from the predicted source group. Use `python tools/deletion_chain_audit.py --root /private/primary --report results/hunyuan_i2v_primary_deletion_errors.json` to recompute the [window counts](../results/hunyuan_i2v_primary_deletion_chains.json). Ground-truth frame indices are used only after blind extraction. A four-frame window with partial group support may still carry information; this histogram is separate from message recovery.
+
+Across these 170 videos, the random deletion left at least one intact original
+group on 137. On **83 of those 137** the blind reader selected no intact group
+with its correct identity. The other 54 had at least one such selection. On the
+remaining 33 videos every original group was broken by the edit. One full
+message was recovered in the 83-video subset, so partially supported windows
+can suffice for recovery in this cohort. These counts describe the frozen
+deletion map and existing predictions.
+
+To reproduce those three denominators from the public archive:
+
+```python
+import json
+from collections import Counter
+from pathlib import Path
+from last.temporal import attack_map
+
+report = json.loads(Path("results/hunyuan_i2v_primary_deletion_chains.json").read_bytes())
+counts = Counter()
+for row in report["videos"]:
+    mapping = attack_map(row["video_id"], "drop")
+    received = {tuple(mapping[i:i+4]) for i in range(len(mapping)-3)}
+    intact = any(tuple(range(i, i+4)) in received for i in range(1, 65, 4))
+    selected = row["support_histogram"].get("4", 0) > 0
+    counts[intact, selected] += 1
+print(counts)  # (intact group available, intact group selected with correct identity)
+```
+
 For Tables 10–11 on the 170-case deletion cohort, run `python tools/primary_message_tables.py --report results/hunyuan_i2v_primary_message_170.json`. This uses exactly the same sample identifiers for all seven conditions. To acquire the measurements from the original generated files use `--root /private/primary --cohort results/hunyuan_i2v_primary_deletion_errors.json --export new-counts.json`. Every row requires both MP4 hashes, its primary attack map and its original correction status. All 1,190 public observations contain pre- and post-decoding counts.
 
 To include all of the first 179 videos in Tables 10 and 11, run:
