@@ -1,0 +1,25 @@
+{
+  "sample": "sailboat-demo-v1",
+  "condition": "clip",
+  "device": "cpu",
+  "frames": 35,
+  "received_sha256": "e43d803ddb31c273e0a05e7a9751b6dcb71e9b55faff5f5a841b2306c24f7d96",
+  "prediction_receipt_sha256": "f46ec93eef603769383e9c7b77fd53babd9c1cf4d8ce036bdda98626d5239675",
+  "seconds": 1112.9935925006866,
+  "corrected_codeword_bits": 3,
+  "bch_success": true,
+  "correct_bits": 512,
+  "total_bits": 512,
+  "bit_accuracy": 1.0,
+  "exact_message": true,
+  "raw_information_correct": 509,
+  "changed_information_bits": 3,
+  "padded_text": {
+    "body_bits": 280,
+    "correct_body_bits": 280,
+    "padding_bits": 232,
+    "correct_padding_bits": 232,
+    "valid_utf8": true
+  },
+  "scope": "Blind extraction of a received MP4 using the installed LAST wheel. Ground truth supplied separately to score_message after extraction. CPU under shared load."
+}

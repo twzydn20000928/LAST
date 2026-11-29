@@ -141,6 +141,7 @@ deletion removes original frames 23 through 52 (zero-based) and leaves eight of
 the original 16 four-frame groups intact. The scattered deletion leaves two.
 On this sailboat the CPU reader recovered 512/512 bits after contiguous deletion
 in 18.3 minutes and 472/512 after scattered deletion. [CPU clip result](results/public_sailboat_cpu_clip.json)
+To inspect the effect of error correction, add `--include-pre-bch` and use a fresh output directory. On the same contiguous-deletion MP4, a separate CPU read recovered 509/512 information bits before BCH correction and 512/512 after it. [Before-and-after counts](results/public_sailboat_cpu_clip_pre_bch.json)
 
 You can score a saved prediction later on CPU, even if the original payload
 was unavailable during extraction. For the deletion example above:
