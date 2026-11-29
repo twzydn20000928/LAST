@@ -178,6 +178,18 @@ marked = mark_endpoint(endpoint,
 
 随后用 `marked` 替换原程序送去缩放和解码的 `endpoint`。保留当前模型自己的缩放规则：Hunyuan 解码前除以 VAE 的 `scaling_factor`，Wan 使用逐通道的标准差和均值还原。两种调用都可在[生成代码](../src/last/smoke.py)中查看。成片导出后，用上面的 `last.extract` 读，再用 `last.score_message` 与原消息核对。
 
+例如，Wan-2.2 的 16 个潜通道各有自己的均值和标准差。若你的生成器已给出归一化终点，且 VAE 与 `marked` 位于同一设备、按论文设置使用 float32 解码，可在解码位置使用下列代码。
+
+```python
+with torch.inference_mode():
+    mean = marked.new_tensor(pipe.vae.config.latents_mean).view(1, 16, 1, 1, 1)
+    std = marked.new_tensor(pipe.vae.config.latents_std).view(1, 16, 1, 1, 1)
+    pixels = pipe.vae.decode(marked * std + mean, return_dict=False)[0]
+    frames = pipe.video_processor.postprocess_video(pixels, output_type="pil")[0]
+```
+
+其中 `pipe` 是现有 Wan 生成管线，`torch` 为 PyTorch。若沿用管线原有的缩放与解码代码，只需把输入替换成 `marked`，确保同一组均值和标准差只用一次。
+
 在 Hunyuan 图生样本 `paper-003` 上，将原消息的 512 位全部取反后重新写入同一终点，独立读端从导出的 MP4 中读对了新消息的 512/512 位。[端到端记录](../results/endpoint_writer_replacement_paper003.json)
 
 用同一成片分别运行六项主攻击后，加噪和模糊各读对 512 位，压缩 502 位、随机删帧 238 位、插帧 482 位、连续删帧 500 位（每项 512 位）。六项都从原成片单独构造并重读 MP4。可用 `last.check_video` 省略 `--condition` 复跑七项条件（含原片）。[替换消息的逐项记录](../results/endpoint_writer_replacement_attacks_paper003.json)
